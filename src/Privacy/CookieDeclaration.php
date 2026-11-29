@@ -57,7 +57,9 @@ class CookieDeclaration
     {
         $atts = shortcode_atts(['lang' => '', 'heading' => PolicyHeading::DEFAULT_MODE, 'appearance' => 'auto'], $atts, 'pratcom_cookie_declaration');
 
-        $lang = PolicyLanguage::resolve((string) $atts['lang'], determine_locale());
+        $requested = PolicyLanguage::resolve((string) $atts['lang'], determine_locale());
+        $lang = PolicyLanguage::render_language($requested);
+        $notice = PolicyLanguage::fallback_notice($requested, $lang);
 
         $heading = PolicyHeading::sanitize_mode($atts['heading']);
         $appearance = CookieCards::sanitize_mode($atts['appearance']);
@@ -69,11 +71,11 @@ class CookieDeclaration
         ) {
             $html = $this->fetch_remote($lang);
             if ($html !== null) {
-                return PolicyHeading::apply($html, $heading);
+                return $notice . PolicyHeading::apply($html, $heading);
             }
         }
 
-        return PolicyHeading::apply(self::render_local($lang, $appearance), $heading);
+        return $notice . PolicyHeading::apply(self::render_local($lang, $appearance), $heading);
     }
 
     /**

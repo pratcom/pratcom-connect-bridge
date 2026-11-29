@@ -13,6 +13,9 @@ final class PolicyLanguage
     public static function requested_original(): string
     {
         $value = $_GET[self::ORIGINAL_QUERY] ?? '';
+        if (is_string($value) && $value === self::original_language()) {
+            return $value;
+        }
         return is_string($value)
             ? Langues::normaliser($value, code_exact: true, repli: '')
             : '';
@@ -24,9 +27,49 @@ final class PolicyLanguage
         if ($original !== '') {
             return $original;
         }
-        $lang = Langues::normaliser(strtolower($attribute), code_exact: true, repli: '', inclure_inactives: true);
-        // Une locale espagnole seule n'active pas la traduction de courtoisie.
+        $lang = self::language_attribute(strtolower($attribute));
+        // Une locale optionnelle seule n'active pas une langue de l'espace.
         return $lang !== '' ? $lang : Langues::depuis_locale($locale);
+    }
+
+    /** Preserve les attributs explicites de la base et accepte les langues servies. */
+    public static function language_attribute(string $attribute): string
+    {
+        $known = Langues::normaliser($attribute, code_exact: true, repli: '', inclure_inactives: true);
+        $config = Langues::configuration_espace();
+        return $known !== '' || in_array($attribute, $config['langues'], true) ? $attribute : '';
+    }
+
+    /** Le filtre peut retirer une traduction absente, jamais inventer son texte. */
+    public static function has_translation(string $lang): bool
+    {
+        $available = Langues::normaliser($lang, code_exact: true, repli: '', inclure_inactives: true) !== '';
+        return $available && (bool) apply_filters('pratcom_connect_policy_translation_available', true, $lang);
+    }
+
+    public static function render_language(string $requested): string
+    {
+        if (self::has_translation($requested)) {
+            return $requested;
+        }
+        return Langues::normaliser(self::original_language(), code_exact: true, inclure_inactives: true);
+    }
+
+    /** Ne jamais etiqueter un original avec le code de la traduction manquante. */
+    public static function fallback_notice(string $requested, string $rendered): string
+    {
+        if ($requested === $rendered) {
+            return '';
+        }
+        $messages = [
+            'fr' => 'La traduction demandée (%s) est indisponible. Le texte est affiché en %s.',
+            'en' => 'The requested translation (%s) is unavailable. The text is shown in %s.',
+            'es' => 'La traducción solicitada (%s) no está disponible. El texto se muestra en %s.',
+        ];
+        $lang = isset($messages[$requested]) ? $requested : $rendered;
+        $message = $messages[$lang] ?? $messages[Langues::PAR_DEFAUT];
+        return '<aside class="pratcom-policy-translation-unavailable" lang="' . esc_attr($lang) . '"><p>'
+            . esc_html(sprintf($message, $requested, $rendered)) . '</p></aside>';
     }
 
     public static function date_format(string $lang): string
@@ -47,7 +90,8 @@ final class PolicyLanguage
             $default = (string) get_option('WPLANG', Langues::PAR_DEFAUT);
         }
         $default = apply_filters('pratcom_connect_policy_original_language', $default);
-        return Langues::normaliser(is_string($default) ? $default : '');
+        $legacy = Langues::normaliser(is_string($default) ? $default : '');
+        return Langues::configuration_espace($legacy)['defaut'];
     }
 
     public static function notice(string $lang, string $role = 'privacy'): string
@@ -73,7 +117,7 @@ final class PolicyLanguage
         $url = add_query_arg(self::ORIGINAL_QUERY, $original, $url);
 
         return '<aside class="pratcom-policy-translation" lang="' . esc_attr($lang) . '"><p><strong>'
-            . esc_html(sprintf($notices[$lang], $names[$original])) . '</strong>'
+            . esc_html(sprintf($notices[$lang], $names[$original] ?? $original)) . '</strong>'
             . '<a href="' . esc_url($url) . '" hreflang="' . esc_attr($original) . '">'
             . esc_html('Ver la versión original') . '</a></p></aside>';
     }

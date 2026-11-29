@@ -55,6 +55,7 @@ $GLOBALS['locale'] = 'fr_CA';
 $GLOBALS['multilingual'] = true;
 $GLOBALS['workspace_language'] = null;
 $GLOBALS['current_page'] = 0;
+$GLOBALS['served_languages'] = null;
 
 class WP_Post
 {
@@ -111,6 +112,9 @@ function is_wp_error($result) { return false; }
 function has_filter($tag) { return $GLOBALS['multilingual'] && str_starts_with($tag, 'wpml_'); }
 function apply_filters($tag, $value, ...$args)
 {
+    if ($tag === 'pratcom_connect_langues_espace') {
+        return $GLOBALS['served_languages'] ?? $value;
+    }
     if ($tag === 'pratcom_connect_policy_original_language') {
         return $GLOBALS['workspace_language'] ?? $value;
     }
@@ -230,6 +234,27 @@ foreach (['es_ES', 'es_MX', 'en_CA'] as $locale) {
 }
 verifier('locale es seule sans activation', PolicyLanguage::resolve('', 'es_MX') === 'fr');
 verifier('langue inconnue repli', PolicyLanguage::resolve('xx', 'en_CA') === 'en');
+
+// La meme locale optionnelle suit les langues servies, pour les deux fournisseurs.
+foreach (['fr', 'en'] as $default) {
+    foreach ([['fr', 'en'], ['fr', 'en', 'es']] as $served) {
+        $GLOBALS['served_languages'] = ['langues' => $served, 'defaut' => $default];
+        foreach (['es_ES', 'es_MX'] as $locale) {
+            $GLOBALS['locale'] = $locale;
+            foreach ([$policy, $declaration] as $renderer) {
+                $rendered = $renderer->render([]);
+                $expected = in_array('es', $served, true) ? 'es' : $default;
+                verifier("$provider $locale espace $default langue $expected", str_contains($rendered, 'lang="' . $expected . '"'));
+                verifier("$provider $locale avis selon langues servies", str_contains($rendered, 'traducción de cortesía') === ($expected === 'es'));
+                if ($expected === 'es') {
+                    $name = ['fr' => 'francés', 'en' => 'inglés'][$default];
+                    verifier("$provider $locale defaut espace prioritaire", str_contains($rendered, 'versión original en ' . $name));
+                }
+            }
+        }
+    }
+}
+$GLOBALS['served_languages'] = null;
 
 $GLOBALS['options'][LocalPolicy::OPTION_VARS] = ['legalName' => '<script>exemple</script>'];
 $escaped = LocalPolicy::render('es');

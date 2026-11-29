@@ -104,7 +104,9 @@ class PolicyShortcode
     {
         $atts = shortcode_atts(['lang' => '', 'heading' => PolicyHeading::DEFAULT_MODE, 'appearance' => 'auto'], $atts, 'pratcom_privacy_policy');
 
-        $lang = PolicyLanguage::resolve((string) $atts['lang'], get_locale());
+        $requested = PolicyLanguage::resolve((string) $atts['lang'], get_locale());
+        $lang = PolicyLanguage::render_language($requested);
+        $notice = PolicyLanguage::fallback_notice($requested, $lang);
 
         $heading = PolicyHeading::sanitize_mode($atts['heading']);
         $appearance = CookieCards::sanitize_mode($atts['appearance']);
@@ -121,18 +123,18 @@ class PolicyShortcode
             // presets/scan locaux. LocalPolicy::render() inclut DEJA CustomContent
             // -> ne PAS re-appender (contrairement au chemin serveur ci-dessous).
             if (LocalPolicy::has_company_info()) {
-                return PolicyHeading::apply(LocalPolicy::render($lang, $appearance), $heading);
+                return $notice . PolicyHeading::apply(LocalPolicy::render($lang, $appearance), $heading);
             }
 
             $html = $this->fetch_remote($lang);
             if ($html !== null) {
                 // Le serveur ignore le contenu personnalise LOCAL : on l'ajoute
                 // ici pour que le tier connecte (pro) en beneficie aussi.
-                return PolicyHeading::apply($html . CustomContent::render_section($lang), $heading);
+                return $notice . PolicyHeading::apply($html . CustomContent::render_section($lang), $heading);
             }
         }
 
-        return PolicyHeading::apply(LocalPolicy::render($lang, $appearance), $heading);
+        return $notice . PolicyHeading::apply(LocalPolicy::render($lang, $appearance), $heading);
     }
 
     /** Fragment HTML du serveur, cache transient 1 h. null = indisponible. */
