@@ -6,6 +6,8 @@ namespace Pratcom\Connect\Bridge;
 final class Langues
 {
     public const PRISES_EN_CHARGE = ['fr', 'en'];
+    // Traductions disponibles sur demande, sans activation dans les modules.
+    public const DISPONIBLES = [...self::PRISES_EN_CHARGE, 'es'];
     public const PAR_DEFAUT = 'fr';
 
     /**
@@ -14,18 +16,21 @@ final class Langues
      * code_exact conserve les contrats des rendus et des attributs de
      * shortcode : ni decoupe de locale, ni casse, ni espaces corriges.
      * L'appelant choisit un repli vide quand l'absence de langue est utile
-     * (Forms delegue alors le choix au renderer).
+     * (Forms delegue alors le choix au renderer). inclure_inactives est
+     * reserve aux rendus explicitement demandes, sans activation globale.
      */
     public static function normaliser(
         ?string $lang,
         bool $code_exact = false,
-        string $repli = self::PAR_DEFAUT
+        string $repli = self::PAR_DEFAUT,
+        bool $inclure_inactives = false
     ): string {
         if (!$code_exact) {
             $lang = strtolower(substr(trim((string) $lang), 0, 2));
         }
 
-        return in_array($lang, self::PRISES_EN_CHARGE, true) ? $lang : $repli;
+        $langues = $inclure_inactives ? self::DISPONIBLES : self::PRISES_EN_CHARGE;
+        return in_array($lang, $langues, true) ? $lang : $repli;
     }
 
     /** Les locales WordPress gardent leur ancien test de prefixe sensible a la casse. */

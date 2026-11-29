@@ -104,15 +104,16 @@ class PolicyShortcode
     {
         $atts = shortcode_atts(['lang' => '', 'heading' => PolicyHeading::DEFAULT_MODE, 'appearance' => 'auto'], $atts, 'pratcom_privacy_policy');
 
-        $lang = strtolower((string) $atts['lang']);
-        if (Langues::normaliser($lang, code_exact: true, repli: '') === '') {
-            $lang = Langues::depuis_locale(get_locale());
-        }
+        $lang = PolicyLanguage::resolve((string) $atts['lang'], get_locale());
 
         $heading = PolicyHeading::sanitize_mode($atts['heading']);
         $appearance = CookieCards::sanitize_mode($atts['appearance']);
 
-        if (Plugin::is_connected() && $this->privacy_pack_active()) {
+        // Les traductions de courtoisie utilisent le gabarit local avec son avis.
+        if (Langues::normaliser($lang, code_exact: true, repli: '') !== ''
+            && PolicyLanguage::requested_original() === ''
+            && Plugin::is_connected() && $this->privacy_pack_active()
+        ) {
             // Option B (fix tier connecte, 2026-06-30) : si l'admin a saisi les
             // informations d'entreprise EN LOCAL, le rendu local est plus complet
             // que le serveur (qui n'a que legalName -> les autres champs affichent
