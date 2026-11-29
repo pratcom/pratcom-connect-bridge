@@ -15,7 +15,7 @@
  *     (chaines .po/.pot recollees avant la recherche, pour attraper une
  *     formule coupee sur deux lignes).
  *  2. Le sous-titre de l'onglet Privacy existe dans PrivacyTab.php, dans le
- *     .pot, et il est traduit (meme anglais) dans chaque .po et .l10n.php.
+ *     .pot, et il est traduit dans la langue de chaque .po et .l10n.php.
  *
  * readme.txt n'est pas balaye : il porte la version et sa reecriture attend
  * la prochaine release (geste de Martin). Dossier tests/ : exclu des zips.
@@ -76,19 +76,27 @@ foreach ($fichiers as $chemin) {
 // 2. Sous-titre de l'onglet Privacy et ses traductions.
 $fr = 'Vous aide à respecter vos obligations de la Loi 25 : consentement, blocage des traceurs, registre et tableau de bord, au-delà de Privacy Free.';
 $en = 'Helps you meet your Law 25 obligations: consent, tracker blocking, registry and dashboard, beyond Privacy Free.';
+$traductions = [
+    'en' => $en,
+    'es' => 'Le ayuda a cumplir sus obligaciones conforme a la Loi 25: consentimiento, bloqueo de rastreadores, registro y panel de control, con funciones adicionales a las de Privacy Free.',
+];
 
 verifier('PrivacyTab.php porte le sous-titre FR', str_contains(file_get_contents($racine . '/src/Admin/Tabs/PrivacyTab.php'), "__('" . $fr . "'"));
 $pot = $recoller(file_get_contents($racine . '/languages/pratcom-connect.pot'));
 verifier('.pot porte le msgid', str_contains($pot, 'msgid "' . $fr . '"'));
 
 foreach (glob($racine . '/languages/*.po') as $po) {
+    preg_match('/-([a-z]+)_[A-Z]+\.po$/', $po, $locale);
+    $attendu = $traductions[$locale[1] ?? ''] ?? '';
     $t = $recoller(file_get_contents($po));
     $t = preg_replace('/msg(id|str) ""\r?\n"/', 'msg$1 "', $t);
-    verifier(basename($po) . ' traduit le sous-titre', str_contains($t, 'msgid "' . $fr . "\"\r\nmsgstr \"" . $en . '"') || str_contains($t, 'msgid "' . $fr . "\"\nmsgstr \"" . $en . '"'));
+    verifier(basename($po) . ' traduit le sous-titre', $attendu !== '' && (str_contains($t, 'msgid "' . $fr . "\"\r\nmsgstr \"" . $attendu . '"') || str_contains($t, 'msgid "' . $fr . "\"\nmsgstr \"" . $attendu . '"')));
 }
 foreach (glob($racine . '/languages/*.l10n.php') as $l10n) {
     $table = require $l10n;
-    verifier(basename($l10n) . ' traduit le sous-titre', ($table['messages'][$fr] ?? null) === $en);
+    $langue = substr($table['language'] ?? '', 0, 2);
+    $attendu = $traductions[$langue] ?? null;
+    verifier(basename($l10n) . ' traduit le sous-titre', $attendu !== null && ($table['messages'][$fr] ?? null) === $attendu);
 }
 
 echo "verifier-formulation-loi25 : $ok verifications reussies, " . count($echecs) . " echec(s)\n";
