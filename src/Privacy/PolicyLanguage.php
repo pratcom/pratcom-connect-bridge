@@ -53,7 +53,7 @@ final class PolicyLanguage
     public static function notice(string $lang, string $role = 'privacy'): string
     {
         $notices = [
-            'es' => 'Esta es una traducción de cortesía. En caso de diferencias, prevalece la versión original en %s: ',
+            'es' => 'Esta es una traducción de cortesía. En caso de discrepancia, prevalece la versión original en %s: ',
         ];
         if (!isset($notices[$lang])) {
             return '';
