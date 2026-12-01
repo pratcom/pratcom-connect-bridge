@@ -108,7 +108,7 @@ class CookieDeclaration
             $empty_labels = [
                 'fr' => 'Aucun témoin n\'a encore été déclaré. Sélectionnez les presets correspondant aux outils que vous utilisez, ou ajoutez-les manuellement, depuis les réglages de confidentialité Pratcom Connect.',
                 'en' => 'No cookies have been declared yet. Select the presets matching the tools you use, or add them manually, from the Pratcom Connect privacy settings.',
-                'es' => 'Aún no se ha declarado ninguna cookie. Seleccione los preajustes que correspondan a las herramientas que utiliza o agregue las cookies manualmente desde los ajustes de privacidad de Pratcom Connect.',
+                'es' => 'Aún no se ha declarado ninguna cookie. Seleccione los ajustes predefinidos que correspondan a las herramientas que utiliza o agregue las cookies manualmente desde los ajustes de privacidad de Pratcom Connect.',
             ];
             $empty = $empty_labels[$lang];
             $out .= '<p class="pratcom-cookiedecl-empty"><em>' . esc_html($empty) . '</em></p>';
@@ -173,9 +173,9 @@ class CookieDeclaration
     {
         $translations = [
             'es' => [
-                'necessary' => 'Estas cookies son indispensables para el funcionamiento del sitio y no se pueden desactivar. Generalmente se guardan en respuesta a sus acciones (inicio de sesión, llenado de un formulario).',
+                'necessary' => 'Estas cookies son indispensables para el funcionamiento del sitio y no se pueden desactivar. Generalmente se instalan en respuesta a sus acciones (inicio de sesión, llenado de un formulario).',
                 'preferences' => 'Estas cookies permiten que el sitio recuerde sus elecciones (como su idioma) para ofrecerle una experiencia más personalizada.',
-                'functional' => 'Estas cookies activan funciones adicionales, como el chat en vivo o el contenido integrado. Pueden ser guardadas por nosotros o por proveedores externos.',
+                'functional' => 'Estas cookies activan funciones adicionales, como el chat en vivo o el contenido integrado. Pueden ser instaladas por nosotros o por proveedores terceros.',
                 'statistics' => 'Estas cookies nos ayudan a comprender cómo los visitantes utilizan el sitio al recopilar información de forma anónima para mejorarlo.',
                 'marketing' => 'Estas cookies sirven para seguir a los visitantes de un sitio a otro con el fin de mostrar publicidad pertinente y atractiva.',
                 'unclassified' => 'Estas cookies se han detectado en el sitio, pero aún no se han clasificado en una categoría.',

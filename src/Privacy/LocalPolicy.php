@@ -114,7 +114,7 @@ class LocalPolicy
                     [
                         'fr' => '{{legalName}} (« nous ») exploite le site {{websiteUrl}}. La présente politique décrit quels renseignements personnels nous recueillons, pourquoi nous les recueillons, comment nous les utilisons, les communiquons et les protégeons, ainsi que vos droits. Elle est rédigée pour répondre aux exigences de la Loi 25 (Québec) et, le cas échéant, des autres lois applicables en matière de protection des renseignements personnels.',
                         'en' => '{{legalName}} (“we”) operates the website {{websiteUrl}}. This policy describes what personal information we collect, why we collect it, how we use, disclose and protect it, and what your rights are. It is written to meet the requirements of Quebec\'s Law 25 and, where applicable, other applicable privacy laws.',
-                        'es' => '{{legalName}} («nosotros») opera el sitio {{websiteUrl}}. Esta política describe qué información personal recopilamos, por qué la recopilamos, cómo la utilizamos, comunicamos y protegemos, así como sus derechos. Está redactada para responder a los requisitos de la Ley 25 (Quebec) y, cuando corresponda, de las demás leyes aplicables en materia de protección de la información personal.',
+                        'es' => '{{legalName}} («nosotros») opera el sitio {{websiteUrl}}. Esta política describe qué información personal recopilamos, por qué la recopilamos, cómo la utilizamos, comunicamos y protegemos, así como sus derechos. Está redactada para satisfacer los requisitos de la Ley 25 de Quebec y, cuando corresponda, de las demás leyes aplicables en materia de protección de la información personal.',
                     ],
                     [
                         'fr' => 'La personne responsable de la protection des renseignements personnels est {{officerName}}. Vous pouvez la joindre par courriel à {{officerEmail}}.',
@@ -143,7 +143,7 @@ class LocalPolicy
                     [
                         'fr' => 'Nous utilisons vos renseignements pour : répondre à vos demandes et vous fournir nos services; assurer le fonctionnement, la sécurité et l\'amélioration du site; respecter nos obligations légales; et, uniquement avec votre consentement, mesurer l\'audience du site ou réaliser des activités de marketing. Nous ne vendons jamais vos renseignements personnels.',
                         'en' => 'We use your information to: respond to your requests and provide our services; ensure the operation, security and improvement of the site; comply with our legal obligations; and, only with your consent, measure site traffic or carry out marketing activities. We never sell your personal information.',
-                        'es' => 'Utilizamos su información para: responder a sus solicitudes y brindarle nuestros servicios; garantizar el funcionamiento, la seguridad y la mejora del sitio; cumplir con nuestras obligaciones legales; y, únicamente con su consentimiento, medir la audiencia del sitio o realizar actividades de marketing. Nunca vendemos su información personal.',
+                        'es' => 'Utilizamos su información para: responder a sus solicitudes y brindarle nuestros servicios; asegurar el funcionamiento, la seguridad y la mejora del sitio; cumplir con nuestras obligaciones legales; y, únicamente con su consentimiento, medir la audiencia del sitio o realizar actividades de marketing. Nunca vendemos su información personal.',
                     ],
                 ],
             ],
@@ -254,7 +254,7 @@ class LocalPolicy
         $disclaimers = [
             'fr' => 'Ce document est généré à partir d\'un modèle fourni à titre informatif par Pratcom Média inc. et ne constitue pas un avis juridique. ' . $vars['legalName'] . ' demeure responsable de la conformité de ses pratiques et de l\'exactitude des renseignements présentés. Pour toute question juridique, consultez un conseiller qualifié.',
             'en' => 'This document is generated from a template provided for informational purposes by Pratcom Média inc. and does not constitute legal advice. ' . $vars['legalName'] . ' remains responsible for the compliance of its practices and the accuracy of the information presented. For any legal question, consult a qualified advisor.',
-            'es' => 'Este documento se genera a partir de una plantilla proporcionada con fines informativos por Pratcom Média inc. y no constituye asesoría jurídica. ' . $vars['legalName'] . ' sigue siendo responsable del cumplimiento de sus prácticas y de la exactitud de la información presentada. Para cualquier consulta jurídica, consulte a un asesor calificado.',
+            'es' => 'Este documento se genera a partir de una plantilla proporcionada con fines informativos por Pratcom Média inc. y no constituye asesoría jurídica. ' . $vars['legalName'] . ' sigue siendo responsable de la conformidad de sus prácticas y de la exactitud de la información presentada. Para cualquier consulta jurídica, consulte a un asesor calificado.',
         ];
         $disclaimer = $disclaimers[$lang];
 
@@ -312,7 +312,7 @@ class LocalPolicy
             $messages = [
                 'fr' => 'La liste des témoins n\'a pas encore été remplie. Elle peut être complétée depuis les réglages Pratcom Connect (presets, liste manuelle ou scan local).',
                 'en' => 'The cookie list has not been completed yet. It can be filled in from the Pratcom Connect settings (presets, manual list or local scan).',
-                'es' => 'La lista de cookies aún no se ha completado. Puede completarse desde los ajustes de Pratcom Connect (preajustes, lista manual o escaneo local).',
+                'es' => 'La lista de cookies aún no se ha completado. Puede completarse desde los ajustes de Pratcom Connect (ajustes predefinidos, lista manual o escaneo local).',
             ];
             $msg = $messages[$lang];
             return '<p class="pratcom-policy-cookies-empty"><em>' . esc_html($msg) . '</em></p>';
