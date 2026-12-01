@@ -78,7 +78,7 @@ $fr = 'Vous aide à respecter vos obligations de la Loi 25 : consentement, bloca
 $en = 'Helps you meet your Law 25 obligations: consent, tracker blocking, registry and dashboard, beyond Privacy Free.';
 $traductions = [
     'en' => $en,
-    'es' => 'Le ayuda a cumplir sus obligaciones conforme a la Loi 25: consentimiento, bloqueo de rastreadores, registro y panel de control, con funciones adicionales a las de Privacy Free.',
+    'es' => 'Le ayuda a cumplir sus obligaciones de la Ley 25 de Quebec: consentimiento, bloqueo de rastreadores, registro y panel, más allá de Privacy Free.',
 ];
 
 verifier('PrivacyTab.php porte le sous-titre FR', str_contains(file_get_contents($racine . '/src/Admin/Tabs/PrivacyTab.php'), "__('" . $fr . "'"));

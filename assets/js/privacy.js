@@ -318,7 +318,7 @@
     confirm: 'Confirmar mis opciones', manage: 'Administrar mis cookies', policyLabel: 'Política de privacidad',
     close: 'Cerrar', footer: '',
     recordLabel: 'Solicitar mi expediente de consentimiento', recordIdLabel: 'ID de consentimiento',
-    cookieTable: { show: 'Mostrar las cookies ({n})', hide: 'Ocultar las cookies', headName: 'Nombre', headDomain: 'Dominio', headExpiry: 'Vencimiento', headDesc: 'Descripción' },
+    cookieTable: { show: 'Mostrar las cookies ({n})', hide: 'Ocultar las cookies', headName: 'Nombre', headDomain: 'Dominio', headExpiry: 'Expiración', headDesc: 'Descripción' },
     embed: { blocked: 'Contenido de {provider} bloqueado', desc: 'Este contenido permanece oculto hasta que usted acepte las cookies de «{cat}».', activate: 'Activar y mostrar' },
     categories: {
       necessary: { label: 'Necesarias', desc: 'Son indispensables para que el sitio funcione. Siempre están activas y nunca se utilizan para rastrearlo.' },

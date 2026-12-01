@@ -164,7 +164,7 @@
         { "name": "bcookie", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": true, "description": { "fr": "Identifiant de navigateur LinkedIn.", "en": "LinkedIn browser identifier.", "es": "Identificador de navegador de LinkedIn." } },
         { "name": "li_gc", "expiry": { "fr": "6 mois", "en": "6 months", "es": "6 meses" }, "thirdParty": true, "description": { "fr": "Mémorise le consentement LinkedIn.", "en": "Stores LinkedIn consent.", "es": "Almacena el consentimiento de LinkedIn." } },
         { "name": "lidc", "expiry": { "fr": "24 heures", "en": "24 hours", "es": "24 horas" }, "thirdParty": true, "description": { "fr": "Routage réseau LinkedIn.", "en": "LinkedIn network routing.", "es": "Enrutamiento de red de LinkedIn." } },
-        { "name": "UserMatchHistory", "expiry": { "fr": "30 jours", "en": "30 days", "es": "30 días" }, "thirdParty": true, "description": { "fr": "Synchronisation publicitaire LinkedIn.", "en": "LinkedIn ads ID syncing.", "es": "Sincronización de identificadores publicitarios de LinkedIn." } }
+        { "name": "UserMatchHistory", "expiry": { "fr": "30 jours", "en": "30 days", "es": "30 días" }, "thirdParty": true, "description": { "fr": "Synchronisation publicitaire LinkedIn.", "en": "LinkedIn ads ID syncing.", "es": "Sincronización publicitaria de LinkedIn." } }
       ]
     },
     {
@@ -303,7 +303,7 @@
       "detect": { "plugins": ["sitepress-multilingual-cms/sitepress.php"] },
       "blocking": { "scriptPatterns": [] },
       "cookies": [
-        { "name": "wp-wpml_current_language", "expiry": { "fr": "Session", "en": "Session", "es": "Sesión" }, "thirdParty": false, "description": { "fr": "Mémorise la langue active choisie par le visiteur.", "en": "Stores the visitor's currently active language.", "es": "Almacena el idioma activo del visitante." } },
+        { "name": "wp-wpml_current_language", "expiry": { "fr": "Session", "en": "Session", "es": "Sesión" }, "thirdParty": false, "description": { "fr": "Mémorise la langue active choisie par le visiteur.", "en": "Stores the visitor's currently active language.", "es": "Almacena el idioma activo elegido por el visitante." } },
         { "name": "_icl_visitor_lang_js", "expiry": { "fr": "Paramétrable (défaut : 1 jour)", "en": "Configurable (default: 1 day)", "es": "Configurable (predeterminado: 1 día)" }, "thirdParty": false, "description": { "fr": "Mémorise la langue détectée via redirection navigateur (si la redirection est activée).", "en": "Stores the language detected via browser redirect (if browser redirect is enabled).", "es": "Almacena el idioma detectado mediante la redirección del navegador (si esta opción está activada)." } },
         { "name": "wpml_browser_redirect_test", "expiry": { "fr": "Session", "en": "Session", "es": "Sesión" }, "thirdParty": false, "description": { "fr": "Teste si les témoins sont activés dans le navigateur (cookie de détection, supprimé après).", "en": "Tests whether cookies are enabled in the browser (detection cookie, removed immediately after).", "es": "Verifica si las cookies están habilitadas en el navegador (cookie de detección que se elimina inmediatamente después)." } }
       ]

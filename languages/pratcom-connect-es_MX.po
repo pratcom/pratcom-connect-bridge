@@ -73,7 +73,7 @@ msgid "Couleur principale (foncee)"
 msgstr "Color principal (oscuro)"
 
 msgid "Survol des boutons et bordures actives. Calculee automatiquement si laissee vide."
-msgstr "Color al pasar el cursor sobre los botones y de los bordes activos. Se calcula automáticamente si se deja vacío."
+msgstr "Color de los botones al pasar el cursor y de los bordes activos. Se calcula automáticamente si se deja vacío."
 
 msgid "Couleur secondaire"
 msgstr "Color secundario"
@@ -115,7 +115,7 @@ msgid "Affiche par certains modules (optionnel)."
 msgstr "Se muestra en algunos módulos (opcional)."
 
 msgid "Tableau de bord"
-msgstr "Panel de control"
+msgstr "Panel"
 
 msgid "Vue d'ensemble de votre connexion à Pratcom Connect."
 msgstr "Vista general de su conexión con Pratcom Connect."
@@ -196,7 +196,7 @@ msgid "Connect Chat"
 msgstr "Connect Chat"
 
 msgid "Chatbot IA multilingue 24/7 avec base de connaissances RAG par client."
-msgstr "Chatbot de IA multilingüe disponible las 24 horas, los 7 días de la semana, con una base de conocimientos RAG por cliente."
+msgstr "Chatbot de IA multilingüe 24/7 con una base de conocimientos RAG por cliente."
 
 msgid "Connect Forms"
 msgstr "Connect Forms"
@@ -208,7 +208,7 @@ msgid "Connect Privacy"
 msgstr "Connect Privacy"
 
 msgid "Bannière de consentement Loi 25 et catalogue de témoins automatique."
-msgstr "Banner de consentimiento de la Loi 25 y catálogo automático de cookies."
+msgstr "Aviso de consentimiento de la Ley 25 de Quebec y catálogo automático de cookies."
 
 msgid "Modules Pratcom Connect disponibles sur ce site WordPress."
 msgstr "Módulos de Pratcom Connect disponibles en este sitio WordPress."
@@ -241,7 +241,7 @@ msgid "Découvrir %s"
 msgstr "Conocer %s"
 
 msgid "Couleurs de marque utilisées par les modules Pratcom Connect (bannière Privacy, et à venir le chat et les formulaires)."
-msgstr "Colores de marca utilizados por los módulos de Pratcom Connect (banner de Privacy y, próximamente, chat y formularios)."
+msgstr "Colores de marca utilizados por los módulos de Pratcom Connect (aviso de Privacy y, próximamente, chat y formularios)."
 
 msgid "Palette de marque"
 msgstr "Paleta de marca"
@@ -316,16 +316,16 @@ msgid "Chat"
 msgstr "Chat"
 
 msgid "Entraînez votre assistant virtuel, gérez les connaissances et consultez les conversations depuis votre tableau de bord."
-msgstr "Entrene a su asistente virtual, administre los conocimientos y consulte las conversaciones desde su panel de control."
+msgstr "Entrene a su asistente virtual, administre los conocimientos y consulte las conversaciones desde su panel."
 
 msgid "Entraînement géré dans votre tableau de bord"
-msgstr "Entrenamiento administrado desde su panel de control"
+msgstr "Entrenamiento administrado desde su panel"
 
 msgid "L'entraînement de l'assistant (connaissances, directives, conversations) se gère dans votre tableau de bord Pratcom Connect."
-msgstr "El entrenamiento del asistente (conocimientos, instrucciones y conversaciones) se administra desde su panel de control de Pratcom Connect."
+msgstr "El entrenamiento del asistente (conocimientos, instrucciones y conversaciones) se administra desde su panel de Pratcom Connect."
 
 msgid "Gérer dans le tableau de bord"
-msgstr "Administrar en el panel de control"
+msgstr "Administrar en el panel"
 
 msgid "Un assistant qui répond à vos visiteurs, qualifie vos prospects et passe la main à votre équipe au bon moment."
 msgstr "Un asistente que responde a sus visitantes, califica a sus prospectos y transfiere la conversación a su equipo en el momento adecuado."
@@ -334,7 +334,7 @@ msgid "Assistant virtuel intelligent entraînable, multi-tenant, avec détection
 msgstr "Asistente virtual inteligente y entrenable, con espacios de trabajo independientes, detección de prospectos de alto interés y transferencia a una persona, sin plugins adicionales."
 
 msgid "Assistant IA multilingue, disponible 24/7"
-msgstr "Asistente de IA multilingüe, disponible las 24 horas, los 7 días de la semana"
+msgstr "Asistente de IA multilingüe, disponible 24/7"
 
 msgid "Base de connaissances par client (RAG)"
 msgstr "Base de conocimientos por cliente (RAG)"
@@ -361,13 +361,13 @@ msgid "Clé API non trouvée. Veuillez reconnecter le plugin depuis l'onglet Con
 msgstr "No se encontró la clave API. Vuelva a conectar el plugin desde la pestaña Conexión."
 
 msgid "La session de l'interface Chat est momentanément indisponible (%s). Vous pouvez accéder à votre tableau de bord directement :"
-msgstr "La sesión de la interfaz de Chat no está disponible temporalmente (%s). Puede acceder directamente a su panel de control:"
+msgstr "La sesión de la interfaz de Chat no está disponible temporalmente (%s). Puede acceder directamente a su panel:"
 
 msgid "Ouvrir Pratcom Connect"
 msgstr "Abrir Pratcom Connect"
 
 msgid "Connect Chat : Tableau de bord d'entraînement"
-msgstr "Connect Chat: panel de control de entrenamiento"
+msgstr "Connect Chat: panel de entrenamiento"
 
 msgid "Ouvrir en plein écran ↗"
 msgstr "Abrir en pantalla completa ↗"
@@ -421,7 +421,7 @@ msgid "Aucun formulaire"
 msgstr "No hay formularios"
 
 msgid "Aucun formulaire n'est défini pour ce workspace. Créez-en un depuis votre tableau de bord Pratcom Connect."
-msgstr "No hay formularios definidos para este espacio de trabajo. Cree uno desde su panel de control de Pratcom Connect."
+msgstr "No hay formularios definidos para este espacio de trabajo. Cree uno desde su panel de Pratcom Connect."
 
 msgid "Formulaires du workspace"
 msgstr "Formularios del espacio de trabajo"
@@ -454,7 +454,7 @@ msgid "Modifier dans le builder"
 msgstr "Editar en el constructor"
 
 msgid "La création et la modification de formulaires se font dans le builder de votre tableau de bord Pratcom Connect. Insérez ensuite chaque formulaire avec son shortcode ci-dessus."
-msgstr "Los formularios se crean y se modifican en el constructor de su panel de control de Pratcom Connect. Después, inserte cada formulario con su shortcode indicado arriba."
+msgstr "Los formularios se crean y se modifican en el constructor de su panel de Pratcom Connect. Después, inserte cada formulario con su shortcode indicado arriba."
 
 msgid "Ouvrir le builder"
 msgstr "Abrir el constructor"
@@ -475,7 +475,7 @@ msgid "Permission refusée."
 msgstr "Permiso denegado."
 
 msgid "Privacy Free : bannière de consentement locale (Loi 25), presets de plugins populaires, registre de consentements et pages légales (politique + déclaration de témoins)."
-msgstr "Privacy Free: banner de consentimiento local (Loi 25), ajustes predefinidos para plugins populares, registro de consentimientos y páginas legales (política y declaración de cookies)."
+msgstr "Privacy Free: aviso de consentimiento local (Ley 25 de Quebec), ajustes predefinidos para plugins populares, registro de consentimientos y páginas legales (política y declaración de cookies)."
 
 msgid "Réglages de confidentialité enregistrés."
 msgstr "Ajustes de privacidad guardados."
@@ -493,19 +493,19 @@ msgid "Témoins détectés ajoutés à la liste manuelle (à classer)."
 msgstr "Cookies detectadas agregadas a la lista manual (pendientes de clasificación)."
 
 msgid "Bannière de consentement Free"
-msgstr "Banner de consentimiento Free"
+msgstr "Aviso de consentimiento Free"
 
 msgid "Ne pas activer si le module Privacy Connect est déjà actif sur ce site, les deux bannières ne doivent pas coexister."
-msgstr "No lo active si el módulo Privacy Connect ya está activo en este sitio; los dos banners no deben coexistir."
+msgstr "No lo active si el módulo Privacy Connect ya está activo en este sitio; los dos avisos no deben coexistir."
 
 msgid "Activer la bannière Privacy Free (100 % locale, zéro appel serveur)"
-msgstr "Activar el banner de Privacy Free (100 % local, sin llamadas al servidor)"
+msgstr "Activar el aviso de Privacy Free (100 % local, sin llamadas al servidor)"
 
 msgid "La bannière utilise les presets cochés ci-dessous pour bloquer les scripts non essentiels avant le consentement du visiteur."
-msgstr "El banner utiliza los ajustes predefinidos seleccionados abajo para bloquear los scripts no esenciales antes del consentimiento del visitante."
+msgstr "El aviso utiliza los ajustes predefinidos seleccionados abajo para bloquear los scripts no esenciales antes del consentimiento del visitante."
 
 msgid "Afficher le badge « Propulsé par Pratcom Connect » dans la bannière"
-msgstr "Mostrar la insignia «Impulsado por Pratcom Connect» en el banner"
+msgstr "Mostrar la insignia «Impulsado por Pratcom Connect» en el aviso"
 
 msgid "Crédit discret, affiché par défaut. Décochez pour le retirer. Les développeurs peuvent aussi le retirer par code via le filtre pratcom_connect_branding."
 msgstr "Crédito discreto, visible de forma predeterminada. Desmarque la casilla para retirarlo. Los desarrolladores también pueden retirarlo mediante código con el filtro pratcom_connect_branding."
@@ -580,7 +580,7 @@ msgid "Adresse postale"
 msgstr "Dirección postal"
 
 msgid "Responsable de la protection des renseignements"
-msgstr "Responsable de la protección de datos personales"
+msgstr "Responsable de la protección de la información personal"
 
 msgid "Courriel du responsable"
 msgstr "Correo electrónico del responsable"
@@ -619,7 +619,7 @@ msgid "Registre de consentements"
 msgstr "Registro de consentimientos"
 
 msgid "Exportez la preuve d'audit des consentements enregistrés (Loi 25, art. 14). Le fichier CSV contient tous les enregistrements depuis l'activation de la bannière."
-msgstr "Exporte la evidencia de auditoría de los consentimientos registrados (Loi 25, art. 14). El archivo CSV contiene todos los registros desde la activación del banner."
+msgstr "Exporte la evidencia de auditoría de los consentimientos registrados (Ley 25 de Quebec, art. 14). El archivo CSV contiene todos los registros desde la activación del aviso."
 
 msgid "Exporter CSV"
 msgstr "Exportar CSV"
@@ -628,13 +628,13 @@ msgid "Privacy Connect"
 msgstr "Privacy Connect"
 
 msgid "Vous aide à respecter vos obligations de la Loi 25 : consentement, blocage des traceurs, registre et tableau de bord, au-delà de Privacy Free."
-msgstr "Le ayuda a cumplir sus obligaciones conforme a la Loi 25: consentimiento, bloqueo de rastreadores, registro y panel de control, con funciones adicionales a las de Privacy Free."
+msgstr "Le ayuda a cumplir sus obligaciones de la Ley 25 de Quebec: consentimiento, bloqueo de rastreadores, registro y panel, más allá de Privacy Free."
 
 msgid "Bannière de consentement, blocage automatique des traceurs et registre vérifiable, avec dossier self-service et tableau de bord des consentements."
-msgstr "Banner de consentimiento, bloqueo automático de rastreadores y registro verificable, con expediente de autoservicio y panel de control de consentimientos."
+msgstr "Aviso de consentimiento, bloqueo automático de rastreadores y registro verificable, con expediente de autoservicio y panel de consentimientos."
 
 msgid "Bannière de consentement Loi 25"
-msgstr "Banner de consentimiento de la Loi 25"
+msgstr "Aviso de consentimiento de la Ley 25 de Quebec"
 
 msgid "Blocage des traceurs"
 msgstr "Bloqueo de rastreadores"
@@ -643,7 +643,7 @@ msgid "Dossier self-service avec PDF"
 msgstr "Expediente de autoservicio con PDF"
 
 msgid "Tableau de bord des consentements"
-msgstr "Panel de control de consentimientos"
+msgstr "Panel de consentimientos"
 
 msgid "Google Consent Mode v2"
 msgstr "Google Consent Mode v2"
@@ -661,13 +661,13 @@ msgid "Privacy Connect : Scan de confidentialité"
 msgstr "Privacy Connect: escaneo de privacidad"
 
 msgid "Le scan automatique des témoins et traceurs se gère dans votre tableau de bord Pratcom Connect."
-msgstr "El escaneo automático de cookies y rastreadores se administra desde su panel de control de Pratcom Connect."
+msgstr "El escaneo automático de cookies y rastreadores se administra desde su panel de Pratcom Connect."
 
 msgid "Ouvrir Privacy Connect"
 msgstr "Abrir Privacy Connect"
 
 msgid "Le tableau de bord Privacy Connect est momentanement indisponible. (%s)"
-msgstr "El panel de control de Privacy Connect no está disponible temporalmente. (%s)"
+msgstr "El panel de Privacy Connect no está disponible temporalmente. (%s)"
 
 msgid "Ouvrir en plein ecran ↗"
 msgstr "Abrir en pantalla completa ↗"
@@ -682,7 +682,7 @@ msgid "Page de politique de confidentialité"
 msgstr "Página de la política de privacidad"
 
 msgid "Page publiée et liée, la bannière y pointe automatiquement."
-msgstr "Página publicada y vinculada; el banner dirige a ella automáticamente."
+msgstr "Página publicada y vinculada; el aviso dirige a ella automáticamente."
 
 msgid "Voir la page"
 msgstr "Ver la página"
