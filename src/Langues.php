@@ -51,15 +51,15 @@ final class Langues
         }
         $langues = [];
         foreach (is_array($config['langues'] ?? null) ? $config['langues'] : $base['langues'] as $lang) {
-            if (self::code_valide($lang) && !in_array($lang, $langues, true)) {
+            if (self::dictionnaire_disponible($lang) && !in_array($lang, $langues, true)) {
                 $langues[] = $lang;
             }
         }
         $default = $config['defaut'] ?? $defaut;
-        if (!self::code_valide($default)) {
+        if (!self::dictionnaire_disponible($default)) {
             $default = $defaut;
         }
-        if (!self::code_valide($default)) {
+        if (!self::dictionnaire_disponible($default)) {
             $default = self::PAR_DEFAUT;
         }
         // L'original doit rester accessible meme si la liste l'a omis.
@@ -69,15 +69,16 @@ final class Langues
         return ['langues' => $langues, 'defaut' => $default];
     }
 
-    private static function code_valide($lang): bool
+    private static function dictionnaire_disponible($lang): bool
     {
-        return is_string($lang) && preg_match('/^[a-z]{2,3}$/D', $lang) === 1;
+        return is_string($lang) && in_array($lang, self::DICTIONNAIRES, true);
     }
 
     /**
      * Langues servies aux visiteurs, selon le reglage de l'espace. Une langue
      * preparee (DICTIONNAIRES) mais non activee n'y figure jamais, pas plus
-     * que la liste WPML/Polylang du site. Sans activation : FR/EN, comme avant.
+     * que la liste WPML/Polylang du site. La configuration exclut les langues
+     * sans dictionnaire, y compris au defaut. Sans activation : FR/EN, comme avant.
      *
      * @return array<int, string>
      */
