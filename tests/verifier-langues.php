@@ -82,6 +82,8 @@ function esc_html($t) { return htmlspecialchars((string) $t, ENT_QUOTES, 'UTF-8'
 function esc_attr($t) { return htmlspecialchars((string) $t, ENT_QUOTES, 'UTF-8'); }
 function esc_url($t, $protocoles = null) { return esc_attr($t); }
 function esc_url_raw($t) { return (string) $t; }
+function get_permalink($id = 0) { return 'https://exemple.test/politique/'; }
+function add_query_arg($cle, $valeur, $url) { return $url . '?' . rawurlencode($cle) . '=' . rawurlencode($valeur); }
 function get_bloginfo($cle) { return 'Site exemple'; }
 function home_url($chemin = '') { return 'https://exemple.test' . $chemin; }
 function rest_url($chemin) { return 'https://exemple.test/wp-json/' . $chemin; }
@@ -184,6 +186,12 @@ foreach ($table as [$entree, $emploi, $exact, $attribut, $locale]) {
     $GLOBALS['banc_locale_page'] = (string) $entree;
     verifier("$nom page Emplois", Module::langue_courante() === $locale);
     foreach ($rendus as $contexte => $rendu) {
+        // Les rendus et leurs donnees lisent es sur demande ; l'activation se
+        // decide a l'entree des codes courts (voir politique/declaration plus bas).
+        if ($entree === 'es' && in_array($contexte, ['politique locale', 'declaration locale', 'cartes temoins', 'groupes temoins', 'contenu personnalise', 'temoin interne', 'temoins groupes', 'temoins fusionnes', 'presets temoins'], true)) {
+            verifier("$nom $contexte espagnol disponible", $rendu('es') !== $rendu('fr'));
+            continue;
+        }
         verifier("$nom $contexte", $rendu((string) $entree) === $rendu($exact));
     }
 
@@ -203,6 +211,7 @@ foreach ($table as [$entree, $emploi, $exact, $attribut, $locale]) {
         verifier("$nom Forms $locale_site", $html === $attendu);
 
         $GLOBALS['banc_options'][Plugin::OPTION_STATUS] = 'disconnected';
+        // es non active pour l'espace : meme choix qu'avant (locale du site).
         $choisie = $attribut !== '' ? $attribut : $repli;
         $choisie_page = $attribut !== '' ? $attribut : $repli_page;
         verifier("$nom politique $locale_site", str_contains($policy->render(['lang' => $entree]), 'lang="' . $choisie . '"'));

@@ -193,8 +193,10 @@ foreach (Langues::PRISES_EN_CHARGE as $langue) {
     verifier("$langue sorties presets identiques", empreinte(Presets::cookie_rows($langue)) === $figees['sorties_presets_' . $langue]);
 }
 verifier('es Emplois garde le repli FR', Vocabulaire::texte('postuler', 'es') === Vocabulaire::texte('postuler', 'fr'));
-verifier('es cookies garde le repli FR', CookieScan::first_party_row('pratcom_consent', 'es') === CookieScan::first_party_row('pratcom_consent', 'fr'));
-verifier('es presets garde le repli FR', Presets::cookie_rows('es') === Presets::cookie_rows('fr'));
+// Les donnees preparees sont lues quand le rendu demande es ; l'activation
+// se decide a l'entree (PolicyLanguage::resolve), jamais par repli FR ici.
+verifier('es cookies lit le dictionnaire espagnol', CookieScan::first_party_row('pratcom_consent', 'es')['purpose'] === 'Almacena su elección de consentimiento de cookies');
+verifier('es presets lit le dictionnaire espagnol', Presets::cookie_rows('es') !== Presets::cookie_rows('fr') && array_column(Presets::cookie_rows('es'), 'name') === array_column(Presets::cookie_rows('fr'), 'name'));
 verifier('date FR historique', Vocabulaire::date('2026-11-01T12:00:00Z', 'fr') === '1er novembre 2026');
 verifier('date EN historique', Vocabulaire::date('2026-11-01T12:00:00Z', 'en') === 'November 1, 2026');
 
@@ -212,7 +214,7 @@ $attendus = [
 foreach (Langues::PRISES_EN_CHARGE as $langue) {
     verifier("$langue rendu personnalise identique", CustomContent::render_section($langue) === $attendus[$langue]);
 }
-verifier('contenu es non servi', CustomContent::render_section('es') === $attendus['fr']);
+verifier('contenu es lu sans francais', CustomContent::render_section('es') === '<section class="pratcom-policy-extra"><h2>Título ES</h2><p>Texto ES</p></section>');
 foreach (['subtitle', 'content'] as $champ) {
     verifier("$champ structure complete", array_keys(CustomContent::blocks()[0][$champ]) === Langues::DICTIONNAIRES);
 }

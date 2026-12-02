@@ -104,10 +104,7 @@ class PolicyShortcode
     {
         $atts = shortcode_atts(['lang' => '', 'heading' => PolicyHeading::DEFAULT_MODE, 'appearance' => 'auto'], $atts, 'pratcom_privacy_policy');
 
-        $lang = strtolower((string) $atts['lang']);
-        if (Langues::normaliser($lang, code_exact: true, repli: '') === '') {
-            $lang = Langues::depuis_locale(get_locale());
-        }
+        $lang = PolicyLanguage::resolve((string) $atts['lang'], get_locale());
 
         $heading = PolicyHeading::sanitize_mode($atts['heading']);
         $appearance = CookieCards::sanitize_mode($atts['appearance']);
@@ -119,15 +116,20 @@ class PolicyShortcode
             // "a completer") et son tableau de temoins est enrichi par les
             // presets/scan locaux. LocalPolicy::render() inclut DEJA CustomContent
             // -> ne PAS re-appender (contrairement au chemin serveur ci-dessous).
+            // La traduction de courtoisie suit la meme regle : locale complete,
+            // elle est rendue ici avec son avis.
             if (LocalPolicy::has_company_info()) {
                 return PolicyHeading::apply(LocalPolicy::render($lang, $appearance), $heading);
             }
 
-            $html = $this->fetch_remote($lang);
+            // Sinon le serveur fait foi : une langue qu'il ne publie pas (es)
+            // montre l'original qu'il publie, jamais un gabarit local a trous.
+            $server_lang = PolicyLanguage::server_language($lang);
+            $html = $this->fetch_remote($server_lang);
             if ($html !== null) {
                 // Le serveur ignore le contenu personnalise LOCAL : on l'ajoute
                 // ici pour que le tier connecte (pro) en beneficie aussi.
-                return PolicyHeading::apply($html . CustomContent::render_section($lang), $heading);
+                return PolicyHeading::apply($html . CustomContent::render_section($server_lang), $heading);
             }
         }
 

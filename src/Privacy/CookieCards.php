@@ -42,7 +42,7 @@ class CookieCards
      * Grille de cartes pour une liste de témoins.
      *
      * @param array<int, array{name?:string, provider?:string, purpose?:string, expiry?:string, category?:string}> $rows
-     * @param string $lang       fr|en
+     * @param string $lang       Code declare dans Langues::DICTIONNAIRES
      * @param string $appearance auto|light|dark
      * @param bool   $show_category Affiche la catégorie dans le pied de carte
      *                              (false quand les cartes sont déjà groupées
@@ -50,9 +50,9 @@ class CookieCards
      */
     public static function render(array $rows, string $lang, string $appearance = 'auto', bool $show_category = true): string
     {
-        $lang = Langues::normaliser($lang, code_exact: true);
+        $lang = Langues::normaliser($lang, code_exact: true, inclure_inactives: true);
         $appearance = self::sanitize_mode($appearance);
-        $labels = CookieScan::category_label($lang);
+        $labels = CookieDeclaration::category_labels($lang);
 
         $classes = 'pratcom-cookiecards';
         if ($appearance !== 'auto') {

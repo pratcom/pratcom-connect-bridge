@@ -57,17 +57,15 @@ class CookieDeclaration
     {
         $atts = shortcode_atts(['lang' => '', 'heading' => PolicyHeading::DEFAULT_MODE, 'appearance' => 'auto'], $atts, 'pratcom_cookie_declaration');
 
-        $lang = strtolower((string) $atts['lang']);
-        if (Langues::normaliser($lang, code_exact: true, repli: '') === '') {
-            // Suit la langue de la page (WPML/Polylang via determine_locale).
-            $lang = Langues::depuis_locale(determine_locale());
-        }
+        $lang = PolicyLanguage::resolve((string) $atts['lang'], determine_locale());
 
         $heading = PolicyHeading::sanitize_mode($atts['heading']);
         $appearance = CookieCards::sanitize_mode($atts['appearance']);
 
+        // Connecte, le serveur fait foi : une langue qu'il ne publie pas (es)
+        // montre l'original qu'il publie, comme la page de la langue originale.
         if (Plugin::is_connected() && $this->privacy_pack_active()) {
-            $html = $this->fetch_remote($lang);
+            $html = $this->fetch_remote(PolicyLanguage::server_language($lang));
             if ($html !== null) {
                 return PolicyHeading::apply($html, $heading);
             }
@@ -83,25 +81,32 @@ class CookieDeclaration
      */
     public static function render_local(string $lang, string $appearance = 'auto'): string
     {
-        $lang = Langues::normaliser($lang, code_exact: true);
+        $lang = Langues::normaliser($lang, code_exact: true, inclure_inactives: true);
         $groups = CookieScan::grouped_rows_public($lang);
 
-        $title = $lang === 'en' ? 'Cookie Declaration' : 'Déclaration relative aux témoins';
-        $intro = $lang === 'en'
-            ? 'This declaration lists the cookies and similar technologies used on this website, grouped by category. Non-necessary cookies are blocked until you give your consent through the cookie management window.'
-            : 'Cette déclaration présente les témoins (cookies) et technologies similaires utilisés sur ce site, regroupés par catégorie. Les témoins non nécessaires sont bloqués tant que vous n\'avez pas donné votre consentement au moyen de la fenêtre de gestion des témoins.';
-        $updated = $lang === 'en'
-            ? 'Last updated: ' . date_i18n('F j, Y')
-            : 'Dernière mise à jour : ' . date_i18n('j F Y');
+        $titles = ['fr' => 'Déclaration relative aux témoins', 'en' => 'Cookie Declaration', 'es' => 'Declaración de cookies'];
+        $intros = [
+            'fr' => 'Cette déclaration présente les témoins (cookies) et technologies similaires utilisés sur ce site, regroupés par catégorie. Les témoins non nécessaires sont bloqués tant que vous n\'avez pas donné votre consentement au moyen de la fenêtre de gestion des témoins.',
+            'en' => 'This declaration lists the cookies and similar technologies used on this website, grouped by category. Non-necessary cookies are blocked until you give your consent through the cookie management window.',
+            'es' => 'Esta declaración presenta las cookies y tecnologías similares utilizadas en este sitio, agrupadas por categoría. Las cookies no necesarias se bloquean hasta que usted dé su consentimiento mediante la ventana de gestión de cookies.',
+        ];
+        $updated_labels = ['fr' => 'Dernière mise à jour : ', 'en' => 'Last updated: ', 'es' => 'Última actualización: '];
+        $title = $titles[$lang];
+        $intro = $intros[$lang];
+        $updated = $updated_labels[$lang] . date_i18n(PolicyLanguage::date_format($lang));
 
         $out  = '<div class="pratcom-cookie-declaration" lang="' . esc_attr($lang) . '">';
+        $out .= PolicyLanguage::notice($lang, 'cookie');
         $out .= '<h2 class="pratcom-cookiedecl-title">' . esc_html($title) . '</h2>';
         $out .= '<p class="pratcom-cookiedecl-intro">' . esc_html($intro) . '</p>';
 
         if (!count($groups)) {
-            $empty = $lang === 'en'
-                ? 'No cookies have been declared yet. Select the presets matching the tools you use, or add them manually, from the Pratcom Connect privacy settings.'
-                : 'Aucun témoin n\'a encore été déclaré. Sélectionnez les presets correspondant aux outils que vous utilisez, ou ajoutez-les manuellement, depuis les réglages de confidentialité Pratcom Connect.';
+            $empty_labels = [
+                'fr' => 'Aucun témoin n\'a encore été déclaré. Sélectionnez les presets correspondant aux outils que vous utilisez, ou ajoutez-les manuellement, depuis les réglages de confidentialité Pratcom Connect.',
+                'en' => 'No cookies have been declared yet. Select the presets matching the tools you use, or add them manually, from the Pratcom Connect privacy settings.',
+                'es' => 'Aún no se ha declarado ninguna cookie. Seleccione los ajustes predefinidos que correspondan a las herramientas que utiliza o agregue las cookies manualmente desde los ajustes de privacidad de Pratcom Connect.',
+            ];
+            $empty = $empty_labels[$lang];
             $out .= '<p class="pratcom-cookiedecl-empty"><em>' . esc_html($empty) . '</em></p>';
             $out .= '</div>';
             return $out;
@@ -121,9 +126,9 @@ class CookieDeclaration
      */
     public static function render_groups(array $groups, string $lang, string $appearance = 'auto'): string
     {
-        $lang = Langues::normaliser($lang, code_exact: true);
-        $labels = CookieScan::category_label($lang);
-        $descs  = CookieScan::category_description($lang);
+        $lang = Langues::normaliser($lang, code_exact: true, inclure_inactives: true);
+        $labels = self::category_labels($lang);
+        $descs  = self::category_descriptions($lang);
 
         $out = '';
         foreach ($groups as $cat => $list) {
@@ -142,6 +147,37 @@ class CookieDeclaration
             $out .= '</section>';
         }
         return $out;
+    }
+
+    /** Libelles locaux de la traduction de courtoisie, sans modifier le scan. */
+    public static function category_labels(string $lang): array
+    {
+        $translations = [
+            'es' => [
+                'necessary' => 'Estrictamente necesarias',
+                'preferences' => 'Preferencias',
+                'functional' => 'Funcionales',
+                'statistics' => 'Estadísticas',
+                'marketing' => 'Marketing',
+                'unclassified' => 'Sin clasificar',
+            ],
+        ];
+        return $translations[$lang] ?? CookieScan::category_label($lang);
+    }
+
+    private static function category_descriptions(string $lang): array
+    {
+        $translations = [
+            'es' => [
+                'necessary' => 'Estas cookies son indispensables para el funcionamiento del sitio y no se pueden desactivar. Generalmente se instalan en respuesta a sus acciones (inicio de sesión, llenado de un formulario).',
+                'preferences' => 'Estas cookies permiten que el sitio recuerde sus elecciones (como su idioma) para ofrecerle una experiencia más personalizada.',
+                'functional' => 'Estas cookies activan funciones adicionales, como el chat en vivo o el contenido integrado. Pueden ser instaladas por nosotros o por proveedores terceros.',
+                'statistics' => 'Estas cookies nos ayudan a comprender cómo los visitantes utilizan el sitio al recopilar información de forma anónima para mejorarlo.',
+                'marketing' => 'Estas cookies sirven para seguir a los visitantes de un sitio a otro con el fin de mostrar publicidad pertinente y atractiva.',
+                'unclassified' => 'Estas cookies se han detectado en el sitio, pero aún no se han clasificado en una categoría.',
+            ],
+        ];
+        return $translations[$lang] ?? CookieScan::category_description($lang);
     }
 
     /** Base des endpoints publics Privacy (alignee sur PolicyShortcode). */
