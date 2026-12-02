@@ -335,17 +335,44 @@ foreach (['fr', 'en'] as $default) {
     }
 }
 
-// Une autre langue servie n'exige aucune nouvelle branche conditionnelle.
-$GLOBALS['banc_espace'] = ['langues' => ['fr', 'en', 'de', 'fil'], 'defaut' => 'en'];
-foreach (['de_DE' => 'de', 'fil_PH' => 'fil'] as $locale => $lang) {
-    $GLOBALS['banc_locale'] = $GLOBALS['banc_locale_page'] = $locale;
-    verifier("langue future $lang", Langues::depuis_locale($locale) === $lang);
-    foreach ([$policy, $cookies] as $renderer) {
-        $html = $renderer->render([]);
-        verifier("original EN pour $lang sans texte", str_contains($html, 'lang="en"') && !str_contains($html, 'lang="' . $lang . '"'));
-        verifier("note explicite pour $lang", str_contains($html, 'translation-unavailable') && str_contains($html, '(' . $lang . ')'));
+// Une langue sans dictionnaire n'est jamais servie, meme activee par le filtre.
+foreach (Langues::PRISES_EN_CHARGE as $default) {
+    $GLOBALS['banc_espace'] = ['langues' => ['de', 'fr', 'fil', 'en', 'de'], 'defaut' => $default];
+    verifier('langue sans dictionnaire jamais servie', Langues::servies() === Langues::PRISES_EN_CHARGE);
+    verifier('sans dictionnaire aucune activation optionnelle', !Langues::optionnelle_active());
+    foreach (['de_DE' => 'de', 'fil_PH' => 'fil'] as $locale => $lang) {
+        $GLOBALS['banc_locale'] = $GLOBALS['banc_locale_page'] = $GLOBALS['banc_locale_admin'] = $locale;
+        verifier("sans dictionnaire locale $lang defaut=$default", Langues::depuis_locale($locale) === $default);
+        verifier("sans dictionnaire admin $lang defaut=$default", AdminShell::admin_lang() === $default);
+        verifier("sans dictionnaire emplois $lang defaut=$default", Module::langue_courante() === $default);
+        verifier("sans dictionnaire bloc $lang defaut=$default", str_contains($blocks->render_privacy_policy(), 'lang="' . $default . '"'));
+        verifier("sans dictionnaire attribut $lang", PolicyLanguage::language_attribute($lang) === '');
+        foreach ([$policy, $cookies] as $renderer) {
+            foreach ([[], ['lang' => $lang]] as $atts) {
+                $html = $renderer->render($atts);
+                verifier("repli $lang defaut=$default", str_contains($html, 'lang="' . $default . '"') && !str_contains($html, 'lang="' . $lang . '"'));
+                verifier("sans avis de traduction $lang defaut=$default", !str_contains($html, 'translation-unavailable'));
+            }
+        }
+        $banner->maybe_enqueue();
+        $json = substr($GLOBALS['banc_inline'], strlen('window.__pratcomPrivacyLocal = '), -1);
+        verifier("sans dictionnaire banniere $lang defaut=$default", json_decode($json, true)['config']['settings']['defaultLang'] === $default);
     }
 }
+
+// Un defaut sans dictionnaire ne peut pas reintroduire une langue exclue.
+foreach (['de', 'fil'] as $default) {
+    $GLOBALS['banc_espace'] = ['langues' => ['en', $default], 'defaut' => $default];
+    verifier("defaut sans dictionnaire $default", Langues::configuration_espace() === ['langues' => ['en', 'fr'], 'defaut' => 'fr']);
+    verifier("defaut sans dictionnaire jamais servi $default", Langues::servies() === ['en', 'fr']);
+    verifier("defaut sans dictionnaire repli EN $default", Langues::configuration_espace('en') === ['langues' => ['en'], 'defaut' => 'en']);
+    verifier("aucun defaut sans dictionnaire $default", Langues::configuration_espace($default) === ['langues' => ['en', 'fr'], 'defaut' => 'fr']);
+    verifier("locale du defaut sans dictionnaire $default", Langues::depuis_locale($default . '_XX') === 'fr');
+}
+
+$GLOBALS['banc_espace'] = ['langues' => ['de', 'es', 'en', 'es'], 'defaut' => 'en'];
+verifier('dictionnaire actif conserve sans doublon', Langues::servies() === ['es', 'en']);
+verifier('dictionnaire ES actif reste optionnel', Langues::optionnelle_active());
 
 // Une traduction espagnole absente rend l'original avec note.
 $GLOBALS['banc_espace'] = ['langues' => ['fr', 'en', 'es'], 'defaut' => 'en'];

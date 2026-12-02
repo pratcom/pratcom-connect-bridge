@@ -235,7 +235,8 @@ foreach (['fr_CA' => 'fr', 'es_ES' => 'fr', 'es_MX' => 'fr', 'en_CA' => 'en'] as
 verifier('inactif attribut es suit la locale', PolicyLanguage::resolve('es', 'en_CA') === 'en' && PolicyLanguage::resolve('es', 'es_ES') === 'fr');
 verifier('inactif aucune langue optionnelle', !Langues::optionnelle_active() && Langues::servies() === ['fr', 'en']);
 $GLOBALS['langues_espace'] = ['langues' => ['fr', 'en', 'xx'], 'defaut' => 'fr'];
-verifier('autre langue servie sans activer es', !in_array('es', Langues::servies(), true) && PolicyLanguage::resolve('es', 'fr_CA') === 'fr');
+verifier('langue sans dictionnaire jamais servie', Langues::servies() === ['fr', 'en'] && !Langues::optionnelle_active());
+verifier('es reste inactif apres filtre sans dictionnaire', !in_array('es', Langues::servies(), true) && PolicyLanguage::resolve('es', 'fr_CA') === 'fr');
 $GLOBALS['langues_espace'] = 'invalide';
 verifier('reglage invalide sans activation', Langues::servies() === ['fr', 'en']);
 $GLOBALS['locale'] = 'fr_CA';
