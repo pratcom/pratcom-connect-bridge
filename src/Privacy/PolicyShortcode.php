@@ -111,26 +111,28 @@ class PolicyShortcode
         $heading = PolicyHeading::sanitize_mode($atts['heading']);
         $appearance = CookieCards::sanitize_mode($atts['appearance']);
 
-        // Les traductions de courtoisie utilisent le gabarit local avec son avis.
-        if (Langues::normaliser($lang, code_exact: true, repli: '') !== ''
-            && PolicyLanguage::requested_original() === ''
-            && Plugin::is_connected() && $this->privacy_pack_active()
-        ) {
+        if (Plugin::is_connected() && $this->privacy_pack_active()) {
             // Option B (fix tier connecte, 2026-06-30) : si l'admin a saisi les
             // informations d'entreprise EN LOCAL, le rendu local est plus complet
             // que le serveur (qui n'a que legalName -> les autres champs affichent
             // "a completer") et son tableau de temoins est enrichi par les
             // presets/scan locaux. LocalPolicy::render() inclut DEJA CustomContent
             // -> ne PAS re-appender (contrairement au chemin serveur ci-dessous).
+            // La traduction de courtoisie suit la meme regle : locale complete,
+            // elle est rendue ici avec son avis.
             if (LocalPolicy::has_company_info()) {
                 return $notice . PolicyHeading::apply(LocalPolicy::render($lang, $appearance), $heading);
             }
 
-            $html = $this->fetch_remote($lang);
+            // Sinon le serveur fait foi : une langue qu'il ne publie pas (es)
+            // montre l'original qu'il publie, jamais un gabarit local a trous.
+            $server_lang = PolicyLanguage::server_language($lang);
+            $html = $this->fetch_remote($server_lang);
             if ($html !== null) {
                 // Le serveur ignore le contenu personnalise LOCAL : on l'ajoute
                 // ici pour que le tier connecte (pro) en beneficie aussi.
-                return $notice . PolicyHeading::apply($html . CustomContent::render_section($lang), $heading);
+                return PolicyLanguage::fallback_notice($requested, $server_lang)
+                    . PolicyHeading::apply($html . CustomContent::render_section($server_lang), $heading);
             }
         }
 

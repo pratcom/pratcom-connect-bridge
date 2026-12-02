@@ -42,7 +42,7 @@ class CookieCards
      * Grille de cartes pour une liste de témoins.
      *
      * @param array<int, array{name?:string, provider?:string, purpose?:string, expiry?:string, category?:string}> $rows
-     * @param string $lang       Code declare dans Langues::DISPONIBLES
+     * @param string $lang       Code declare dans Langues::DICTIONNAIRES
      * @param string $appearance auto|light|dark
      * @param bool   $show_category Affiche la catégorie dans le pied de carte
      *                              (false quand les cartes sont déjà groupées

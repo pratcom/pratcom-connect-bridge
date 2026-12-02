@@ -204,8 +204,9 @@ foreach ($table as [$entree, $emploi, $exact, $attribut, $locale]) {
     $GLOBALS['banc_locale_page'] = (string) $entree;
     verifier("$nom page Emplois", Module::langue_courante() === $locale);
     foreach ($rendus as $contexte => $rendu) {
-        // Les politiques et leurs cartes acceptent es sur demande, sans activation globale.
-        if ($entree === 'es' && in_array($contexte, ['politique locale', 'declaration locale', 'cartes temoins', 'groupes temoins'], true)) {
+        // Les rendus et leurs donnees lisent es sur demande ; l'activation se
+        // decide a l'entree des codes courts (voir politique/declaration plus bas).
+        if ($entree === 'es' && in_array($contexte, ['politique locale', 'declaration locale', 'cartes temoins', 'groupes temoins', 'contenu personnalise', 'temoin interne', 'temoins groupes', 'temoins fusionnes', 'presets temoins'], true)) {
             verifier("$nom $contexte espagnol disponible", $rendu('es') !== $rendu('fr'));
             continue;
         }
@@ -228,11 +229,12 @@ foreach ($table as [$entree, $emploi, $exact, $attribut, $locale]) {
         verifier("$nom Forms $locale_site", $html === $attendu);
 
         $GLOBALS['banc_options'][Plugin::OPTION_STATUS] = 'disconnected';
-        $choisie = $entree === 'es' ? 'es' : ($attribut !== '' ? $attribut : $repli);
+        // es non active pour l'espace : meme choix qu'avant (locale du site).
+        $choisie = $attribut !== '' ? $attribut : $repli;
         $choisie_page = $attribut !== '' ? $attribut : $repli_page;
         verifier("$nom politique $locale_site", str_contains($policy->render(['lang' => $entree]), 'lang="' . $choisie . '"'));
-        verifier("$nom declaration $locale_site", str_contains($cookies->render(['lang' => $entree]), 'lang="' . ($entree === 'es' ? 'es' : $choisie_page) . '"'));
-        verifier("$nom bloc $locale_site", str_contains($blocks->render_cookie_declaration(['lang' => $entree]), 'lang="' . ($entree === 'es' ? 'es' : $choisie_page) . '"'));
+        verifier("$nom declaration $locale_site", str_contains($cookies->render(['lang' => $entree]), 'lang="' . $choisie_page . '"'));
+        verifier("$nom bloc $locale_site", str_contains($blocks->render_cookie_declaration(['lang' => $entree]), 'lang="' . $choisie_page . '"'));
 
         $GLOBALS['banc_options'][FreeBanner::OPTION_ENABLED] = '1';
         $banner->maybe_enqueue();

@@ -6,8 +6,8 @@ namespace Pratcom\Connect\Bridge;
 final class Langues
 {
     public const PRISES_EN_CHARGE = ['fr', 'en'];
-    // Traductions disponibles sur demande, sans activation dans les modules.
-    public const DISPONIBLES = [...self::PRISES_EN_CHARGE, 'es'];
+    /** Dictionnaires prepares, sans autoriser leur diffusion au public. */
+    public const DICTIONNAIRES = [...self::PRISES_EN_CHARGE, 'es'];
     public const PAR_DEFAUT = 'fr';
 
     /**
@@ -29,7 +29,7 @@ final class Langues
             $lang = strtolower(substr(trim((string) $lang), 0, 2));
         }
 
-        $langues = $inclure_inactives ? self::DISPONIBLES : self::PRISES_EN_CHARGE;
+        $langues = $inclure_inactives ? self::DICTIONNAIRES : self::PRISES_EN_CHARGE;
         return in_array($lang, $langues, true) ? $lang : $repli;
     }
 
@@ -37,7 +37,7 @@ final class Langues
      * Contrat local des langues effectivement servies par l'espace.
      * Le handshake ne fournit pas encore ce reglage : repli sur la liste
      * declaree du Bridge. Le filtre recoit une liste deja attribuee ET prete,
-     * jamais la liste de langues du site WPML/Polylang ni DISPONIBLES.
+     * jamais la liste de langues du site WPML/Polylang ni DICTIONNAIRES.
      * Il n'active donc aucune langue optionnelle par sa seule declaration.
      *
      * @return array{langues: array<int, string>, defaut: string}
@@ -72,6 +72,24 @@ final class Langues
     private static function code_valide($lang): bool
     {
         return is_string($lang) && preg_match('/^[a-z]{2,3}$/D', $lang) === 1;
+    }
+
+    /**
+     * Langues servies aux visiteurs, selon le reglage de l'espace. Une langue
+     * preparee (DICTIONNAIRES) mais non activee n'y figure jamais, pas plus
+     * que la liste WPML/Polylang du site. Sans activation : FR/EN, comme avant.
+     *
+     * @return array<int, string>
+     */
+    public static function servies(): array
+    {
+        return self::configuration_espace()['langues'];
+    }
+
+    /** Vrai si l'espace sert une langue au-dela de FR/EN. */
+    public static function optionnelle_active(): bool
+    {
+        return array_diff(self::servies(), self::PRISES_EN_CHARGE) !== [];
     }
 
     /** Les locales WordPress gardent leur ancien prefixe sensible a la casse. */

@@ -64,14 +64,13 @@ class CookieDeclaration
         $heading = PolicyHeading::sanitize_mode($atts['heading']);
         $appearance = CookieCards::sanitize_mode($atts['appearance']);
 
-        // Les traductions de courtoisie utilisent le gabarit local avec son avis.
-        if (Langues::normaliser($lang, code_exact: true, repli: '') !== ''
-            && PolicyLanguage::requested_original() === ''
-            && Plugin::is_connected() && $this->privacy_pack_active()
-        ) {
-            $html = $this->fetch_remote($lang);
+        // Connecte, le serveur fait foi : une langue qu'il ne publie pas (es)
+        // montre l'original qu'il publie, comme la page de la langue originale.
+        if (Plugin::is_connected() && $this->privacy_pack_active()) {
+            $server_lang = PolicyLanguage::server_language($lang);
+            $html = $this->fetch_remote($server_lang);
             if ($html !== null) {
-                return $notice . PolicyHeading::apply($html, $heading);
+                return PolicyLanguage::fallback_notice($requested, $server_lang) . PolicyHeading::apply($html, $heading);
             }
         }
 

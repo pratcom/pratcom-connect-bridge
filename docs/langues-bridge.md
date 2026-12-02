@@ -6,8 +6,9 @@ banniere gratuite. Il compare le prefixe de la locale WordPress aux langues
 effectivement servies, puis utilise le defaut de l'espace.
 
 Sans reglage, `PRISES_EN_CHARGE` et `PAR_DEFAUT` conservent le comportement
-historique : francais et anglais, repli francais. `DISPONIBLES` declare aussi
-l'espagnol sans le rendre pret ni actif. La liste des langues du site reste
+historique : francais et anglais, repli francais. `DICTIONNAIRES` declare
+aussi l'espagnol sans le rendre actif ; `Langues::servies()` (derivee de
+`configuration_espace()`) est le seul point qui dit si une langue est servie. La liste des langues du site reste
 exclusivement fournie par `Privacy/Multilang.php` (WPML ou Polylang).
 
 ## Contrat d'integration local
@@ -43,10 +44,16 @@ Aucun nouvel appel HTTP n'a ete ajoute.
 
 ## Politiques de courtoisie
 
-La base de la PR #86 accepte deja `lang="es"`, rend la traduction locale et
-affiche l'avis espagnol avec le lien vers l'original. Cet acces explicite
-reste disponible sans activer l'espagnol dans les modules. Une locale seule
-ne selectionne une langue optionnelle que si l'espace la sert. Les blocs
+L'espagnol est prepare, jamais servi tant que l'espace ne l'active pas.
+Sans activation, `lang="es"` (page creee par WPML ou Polylang) est ignore et
+la page suit la locale comme avant ; le parametre `pratcom_policy_original`
+est ignore lui aussi. Espagnol servi : la traduction locale est rendue avec
+l'avis espagnol et le lien vers l'original. Une locale seule ne selectionne
+une langue optionnelle que si l'espace la sert. Le parametre de l'original
+choisit seulement la langue, jamais la source : connecte avec Privacy et
+sans infos d'entreprise locales, le serveur fait foi, et une page espagnole
+montre l'original publie par le serveur, precede de la note de traduction
+indisponible, jamais un gabarit local a completer. Les blocs
 acceptent les memes attributs ; pour une page optionnelle servie, la langue
 assignee par Multilang prime sur le defaut du site. Le choix historique des
 blocs pour les pages FR/EN est conserve.
@@ -63,7 +70,8 @@ francais, avec sa vraie etiquette et la note explicite.
 
 Le defaut de l'espace alimente l'avis et le lien vers l'original. En l'absence
 de cette information, le comportement de la base reste celui du site
-(Multilang, puis WPLANG, puis filtre historique de l'original). Les textes
+(Multilang, puis `get_locale()`, puis filtre historique de l'original ;
+WPLANG est vide pour en_US et ne sert plus). Les textes
 FR/EN et `LocalPolicy.php` ne sont pas modifies. La nouvelle phrase espagnole
 est en espagnol neutre et doit etre relue par Martin.
 

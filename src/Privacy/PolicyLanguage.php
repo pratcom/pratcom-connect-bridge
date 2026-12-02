@@ -9,9 +9,17 @@ final class PolicyLanguage
 {
     public const ORIGINAL_QUERY = 'pratcom_policy_original';
 
-    /** Les liens de courtoisie peuvent forcer une version de reference. */
+    /**
+     * Les liens de courtoisie peuvent forcer une version de reference. Sans
+     * langue optionnelle activee, aucun lien de ce genre n'existe : le
+     * parametre est ignore et les pages FR/EN restent celles d'avant.
+     * Il choisit seulement la langue, jamais la source (serveur ou local).
+     */
     public static function requested_original(): string
     {
+        if (!Langues::optionnelle_active()) {
+            return '';
+        }
         $value = $_GET[self::ORIGINAL_QUERY] ?? '';
         if (is_string($value) && $value === self::original_language()) {
             return $value;
@@ -32,12 +40,29 @@ final class PolicyLanguage
         return $lang !== '' ? $lang : Langues::depuis_locale($locale);
     }
 
-    /** Preserve les attributs explicites de la base et accepte les langues servies. */
+    /**
+     * Langue demandee au serveur. Il publie l'original FR/EN ; une traduction
+     * de courtoisie qu'il ne fournit pas montre l'original qu'il publie, plutot
+     * qu'un gabarit local incomplet.
+     */
+    public static function server_language(string $lang): string
+    {
+        if (Langues::normaliser($lang, code_exact: true, repli: '') !== '') {
+            return $lang;
+        }
+        $original = self::original_language();
+        return Langues::normaliser($original, code_exact: true, repli: '') !== '' ? $original : Langues::PAR_DEFAUT;
+    }
+
+    /**
+     * Preserve les attributs FR/EN explicites de la base et accepte les langues
+     * servies. Une langue preparee mais non activee (ex. lang="es" de la page
+     * creee par WPML/Polylang) est ignoree : la page suit la locale comme avant.
+     */
     public static function language_attribute(string $attribute): string
     {
-        $known = Langues::normaliser($attribute, code_exact: true, repli: '', inclure_inactives: true);
-        $config = Langues::configuration_espace();
-        return $known !== '' || in_array($attribute, $config['langues'], true) ? $attribute : '';
+        $historique = Langues::normaliser($attribute, code_exact: true, repli: '');
+        return $historique !== '' || in_array($attribute, Langues::servies(), true) ? $attribute : '';
     }
 
     /** Le filtre peut retirer une traduction absente, jamais inventer son texte. */
@@ -82,12 +107,14 @@ final class PolicyLanguage
     /**
      * En gratuit, le site est la source locale de la langue par defaut.
      * Le filtre permet de fournir celle de l'espace si elle est connue.
+     * Sans WPML/Polylang, get_locale() et non WPLANG : WordPress laisse
+     * WPLANG vide pour en_US, ce qui donnait fr a tort a un site anglais.
      */
     public static function original_language(): string
     {
         $default = Multilang::default_language();
         if ($default === '') {
-            $default = (string) get_option('WPLANG', Langues::PAR_DEFAUT);
+            $default = (string) get_locale();
         }
         $default = apply_filters('pratcom_connect_policy_original_language', $default);
         $legacy = Langues::normaliser(is_string($default) ? $default : '');

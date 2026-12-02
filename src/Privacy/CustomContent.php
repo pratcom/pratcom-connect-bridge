@@ -20,7 +20,7 @@ use Pratcom\Connect\Bridge\Admin\Tabs\PrivacyTab;
  *
  * Stockage 100 % LOCAL (options WP) :
  *   - OPTION_ENABLED (string '1'/'') , etat de la case.
- *   - OPTION_BLOCKS  (array)         , [{id, subtitle:{fr,en}, content:{fr,en}}].
+ *   - OPTION_BLOCKS  (array)         , [{id, subtitle:{langue:texte}, content:{langue:texte}}].
  * Chaque bloc porte un `id` interne court : adressage AJAX stable, insensible
  * au reordonnancement / a la suppression. Le rendu public l'ignore.
  *
@@ -64,9 +64,9 @@ class CustomContent
     }
 
     /**
-     * Liste normalisee des blocs : [{id, subtitle:{fr,en}, content:{fr,en}}].
+     * Liste normalisee des blocs : [{id, subtitle:{langue:texte}, content:{langue:texte}}].
      *
-     * @return array<int, array{id:string, subtitle:array{fr:string,en:string}, content:array{fr:string,en:string}}>
+     * @return array<int, array{id:string, subtitle:array<string,string>, content:array<string,string>}>
      */
     public static function blocks(): array
     {
@@ -88,7 +88,7 @@ class CustomContent
      * Normalise un bloc brut issu de l'option. null si structurellement invalide.
      *
      * @param mixed $b
-     * @return array{id:string, subtitle:array{fr:string,en:string}, content:array{fr:string,en:string}}|null
+     * @return array{id:string, subtitle:array<string,string>, content:array<string,string>}|null
      */
     private static function normalize_block($b): ?array
     {
@@ -103,15 +103,19 @@ class CustomContent
         }
         return [
             'id'       => $id,
-            'subtitle' => [
-                'fr' => isset($sub['fr']) ? (string) $sub['fr'] : '',
-                'en' => isset($sub['en']) ? (string) $sub['en'] : '',
-            ],
-            'content'  => [
-                'fr' => isset($con['fr']) ? (string) $con['fr'] : '',
-                'en' => isset($con['en']) ? (string) $con['en'] : '',
-            ],
+            'subtitle' => self::traductions($sub),
+            'content'  => self::traductions($con),
         ];
+    }
+
+    /** Conserve les contenus prepares, y compris ceux des langues inactives. */
+    private static function traductions(array $valeurs): array
+    {
+        $out = [];
+        foreach (Langues::DICTIONNAIRES as $langue) {
+            $out[$langue] = isset($valeurs[$langue]) ? (string) $valeurs[$langue] : '';
+        }
+        return $out;
     }
 
     private static function sanitize_id(string $id): string
@@ -149,14 +153,13 @@ class CustomContent
 
         $id = isset($_POST['id']) ? self::sanitize_id((string) wp_unslash($_POST['id'])) : '';
 
-        $subtitle = [
-            'fr' => $this->clean_subtitle($_POST['subtitle_fr'] ?? ''),
-            'en' => $this->clean_subtitle($_POST['subtitle_en'] ?? ''),
-        ];
-        $content = [
-            'fr' => $this->clean_content($_POST['content_fr'] ?? ''),
-            'en' => $this->clean_content($_POST['content_en'] ?? ''),
-        ];
+        $subtitle = self::traductions([]);
+        $content = self::traductions([]);
+        // Contrat AJAX historique conserve pour les seules langues actives.
+        foreach (Langues::PRISES_EN_CHARGE as $langue) {
+            $subtitle[$langue] = $this->clean_subtitle($_POST['subtitle_' . $langue] ?? '');
+            $content[$langue] = $this->clean_content($_POST['content_' . $langue] ?? '');
+        }
 
         $blocks = self::blocks();
 
@@ -170,6 +173,10 @@ class CustomContent
             $found = false;
             foreach ($blocks as $i => $b) {
                 if ($b['id'] === $id) {
+                    foreach (array_diff(Langues::DICTIONNAIRES, Langues::PRISES_EN_CHARGE) as $langue) {
+                        $subtitle[$langue] = $b['subtitle'][$langue];
+                        $content[$langue] = $b['content'][$langue];
+                    }
                     $blocks[$i]['subtitle'] = $subtitle;
                     $blocks[$i]['content']  = $content;
                     $found = true;
@@ -334,7 +341,7 @@ class CustomContent
      * Une ligne de bloc (sous-titre FR/EN + contenu FR/EN + actions).
      * $block null = gabarit vide (pour le <template>, clone cote JS).
      *
-     * @param array{id:string, subtitle:array{fr:string,en:string}, content:array{fr:string,en:string}}|null $block
+     * @param array{id:string, subtitle:array<string,string>, content:array<string,string>}|null $block
      */
     private static function render_block_row(?array $block): void
     {
@@ -402,7 +409,7 @@ class CustomContent
         if (!self::is_enabled()) {
             return '';
         }
-        $lang = Langues::normaliser($lang, code_exact: true);
+        $lang = Langues::normaliser($lang, code_exact: true, inclure_inactives: true);
         $out  = '';
         foreach (self::blocks() as $b) {
             $subtitle = trim((string) ($b['subtitle'][$lang] ?? ''));

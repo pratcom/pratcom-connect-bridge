@@ -100,10 +100,12 @@ class CookieScan
             'purpose'  => [
                 'fr' => 'Mémorise votre choix de consentement aux témoins',
                 'en' => 'Stores your cookie consent choice',
+                'es' => 'Almacena su elección de consentimiento de cookies',
             ],
             'expiry'   => [
                 'fr' => '12 mois',
                 'en' => '12 months',
+                'es' => '12 meses',
             ],
         ],
         'wordpress_test_cookie' => [
@@ -112,10 +114,12 @@ class CookieScan
             'purpose'  => [
                 'fr' => 'Vérifie que le navigateur accepte les témoins',
                 'en' => 'Checks that the browser accepts cookies',
+                'es' => 'Verifica que el navegador acepte cookies',
             ],
             'expiry'   => [
                 'fr' => 'Session',
                 'en' => 'Session',
+                'es' => 'Sesión',
             ],
         ],
     ];
@@ -133,7 +137,7 @@ class CookieScan
         if (!isset(self::FIRST_PARTY[$key])) {
             return null;
         }
-        $lang = Langues::normaliser($lang, code_exact: true);
+        $lang = Langues::normaliser($lang, code_exact: true, inclure_inactives: true);
         $def = self::FIRST_PARTY[$key];
         $provider = (string) ($def['provider'] ?? '');
         if ($provider === '') {
@@ -245,7 +249,7 @@ class CookieScan
      */
     public static function grouped_rows(string $lang): array
     {
-        $lang = Langues::normaliser($lang, code_exact: true);
+        $lang = Langues::normaliser($lang, code_exact: true, inclure_inactives: true);
         $rows = self::merged_rows($lang);
 
         $groups = [];
@@ -288,7 +292,7 @@ class CookieScan
      */
     public static function merged_rows(string $lang): array
     {
-        $lang = Langues::normaliser($lang, code_exact: true);
+        $lang = Langues::normaliser($lang, code_exact: true, inclure_inactives: true);
         $rows = [];
         $seen = [];
 
@@ -334,7 +338,7 @@ class CookieScan
         // Defense en profondeur : ignorer tout cookie interne WordPress qui
         // aurait pu etre stocke avant ce correctif (scanned_names() le filtre
         // deja, mais on le re-verifie ici).
-        $unknown = $lang === 'en' ? 'To be classified' : 'À classer';
+        $unknown = ['en' => 'To be classified', 'es' => 'Por clasificar'][$lang] ?? 'À classer';
         foreach (self::scanned_names() as $name) {
             $name = trim((string) $name);
             if ($name === '' || isset($seen[$name]) || self::is_wp_internal($name)) {
