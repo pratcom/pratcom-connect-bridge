@@ -156,7 +156,7 @@ function verifier(string $name, bool $condition): void
 $policy = new PolicyShortcode();
 $declaration = new CookieDeclaration();
 verifier('langues actives inchangees', Langues::PRISES_EN_CHARGE === ['fr', 'en']);
-verifier('es declare', in_array('es', Langues::DISPONIBLES, true));
+verifier('es declare', in_array('es', Langues::DICTIONNAIRES, true));
 verifier('es inactif par defaut', Langues::normaliser('es', repli: '') === '');
 verifier('es disponible explicitement', Langues::normaliser('es', inclure_inactives: true) === 'es');
 

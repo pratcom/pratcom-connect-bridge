@@ -6,8 +6,8 @@ namespace Pratcom\Connect\Bridge;
 final class Langues
 {
     public const PRISES_EN_CHARGE = ['fr', 'en'];
-    // Traductions disponibles sur demande, sans activation dans les modules.
-    public const DISPONIBLES = [...self::PRISES_EN_CHARGE, 'es'];
+    /** Dictionnaires prepares, sans autoriser leur diffusion au public. */
+    public const DICTIONNAIRES = [...self::PRISES_EN_CHARGE, 'es'];
     public const PAR_DEFAUT = 'fr';
 
     /**
@@ -29,7 +29,7 @@ final class Langues
             $lang = strtolower(substr(trim((string) $lang), 0, 2));
         }
 
-        $langues = $inclure_inactives ? self::DISPONIBLES : self::PRISES_EN_CHARGE;
+        $langues = $inclure_inactives ? self::DICTIONNAIRES : self::PRISES_EN_CHARGE;
         return in_array($lang, $langues, true) ? $lang : $repli;
     }
 
