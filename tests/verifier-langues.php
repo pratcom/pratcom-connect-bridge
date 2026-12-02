@@ -22,12 +22,16 @@ use Pratcom\Connect\Bridge\Langues;
 use Pratcom\Connect\Bridge\Plugin;
 use Pratcom\Connect\Bridge\Privacy\CookieCards;
 use Pratcom\Connect\Bridge\Privacy\CookieDeclaration;
+use Pratcom\Connect\Bridge\Privacy\CookieDeclarationReference;
 use Pratcom\Connect\Bridge\Privacy\CookieScan;
 use Pratcom\Connect\Bridge\Privacy\CustomContent;
 use Pratcom\Connect\Bridge\Privacy\FreeBanner;
 use Pratcom\Connect\Bridge\Privacy\LocalPolicy;
+use Pratcom\Connect\Bridge\Privacy\LocalPolicyReference;
 use Pratcom\Connect\Bridge\Privacy\Multilang;
 use Pratcom\Connect\Bridge\Privacy\PolicyShortcode;
+use Pratcom\Connect\Bridge\Privacy\PolicyHeading;
+use Pratcom\Connect\Bridge\Privacy\PolicyLanguage;
 use Pratcom\Connect\Bridge\Privacy\Presets;
 
 $options = getopt('', ['src:']);
@@ -58,13 +62,27 @@ $GLOBALS['banc_locale_admin'] = 'fr_CA';
 $GLOBALS['banc_multilang'] = false;
 $GLOBALS['banc_langue_wpml'] = '';
 $GLOBALS['banc_inline'] = '';
+$GLOBALS['banc_espace'] = null;
+$GLOBALS['banc_traductions_absentes'] = [];
+$GLOBALS['banc_page_id'] = 0;
+$GLOBALS['banc_langue_page'] = '';
 function get_option($cle, $defaut = false) { return $GLOBALS['banc_options'][$cle] ?? $defaut; }
 function get_locale() { return $GLOBALS['banc_locale']; }
 function determine_locale() { return $GLOBALS['banc_locale_page']; }
 function get_user_locale() { return $GLOBALS['banc_locale_admin']; }
+function get_queried_object_id() { return $GLOBALS['banc_page_id']; }
 function has_filter($tag) { return $GLOBALS['banc_multilang'] && str_starts_with($tag, 'wpml_'); }
 function apply_filters($tag, $valeur, ...$args)
 {
+    if ($tag === 'pratcom_connect_langues_espace') {
+        return $GLOBALS['banc_espace'] ?? $valeur;
+    }
+    if ($tag === 'pratcom_connect_policy_translation_available') {
+        return !in_array($args[0], $GLOBALS['banc_traductions_absentes'], true);
+    }
+    if ($tag === 'wpml_element_language_details') {
+        return (object) ['language_code' => $GLOBALS['banc_langue_page']];
+    }
     if ($GLOBALS['banc_multilang'] && $tag === 'wpml_default_language') {
         return $GLOBALS['banc_langue_wpml'];
     }
@@ -241,6 +259,138 @@ $spontanee = ['form_slug' => 'test', 'title' => $section['title'], 'text' => $se
 verifier('catalogue bilingue conserve', Catalogue::lire_spontanee($spontanee) === $spontanee);
 unset($spontanee['title']['en']);
 verifier('catalogue incomplet refuse', Catalogue::lire_spontanee($spontanee) === null);
+
+// Parite des sorties completes avec les rendus historiques deja figes en fixtures.
+// Les empreintes HTML sont calculees par le banc, jamais presumees capturees ici.
+foreach (['CookieCards', 'LocalPolicy', 'CookieDeclaration'] as $reference) {
+    require __DIR__ . '/fixtures/politiques/' . $reference . '.reference.php';
+}
+$GLOBALS['banc_multilang'] = false;
+$GLOBALS['banc_options'] = [FreeBanner::OPTION_ENABLED => '1'];
+foreach (['fr_CA', 'fr_FR', 'en_US', 'en_CA', '', 'es_ES', 'es_MX'] as $locale) {
+    $GLOBALS['banc_locale'] = $GLOBALS['banc_locale_page'] = $GLOBALS['banc_locale_admin'] = $locale;
+    $historique = substr($locale, 0, 2) === 'en' ? 'en' : 'fr';
+    $avant = [
+        'admin' => $historique,
+        'emplois' => $historique,
+        'politique' => PolicyHeading::apply(LocalPolicyReference::render($historique), PolicyHeading::DEFAULT_MODE),
+        'declaration' => PolicyHeading::apply(CookieDeclarationReference::render_local($historique), PolicyHeading::DEFAULT_MODE),
+        'bloc' => '<div class="pratcom-connect-block pratcom-connect-block--privacy-policy">[pratcom_privacy_policy lang="' . $historique . '"]</div>',
+    ];
+    $apres = [
+        'admin' => AdminShell::admin_lang(),
+        'emplois' => Module::langue_courante(),
+        'politique' => $policy->render([]),
+        'declaration' => $cookies->render([]),
+        'bloc' => $blocks->render_privacy_policy(),
+    ];
+    foreach ($avant as $surface => $reference) {
+        $empreinte = hash('sha256', $apres[$surface]);
+        verifier("empreinte historique $surface $locale", $empreinte === hash('sha256', $reference));
+        echo "SHA256 $surface " . ($locale ?: '(vide)') . " $empreinte\n";
+    }
+    $banner->maybe_enqueue();
+    $attendu = [
+        'config' => [
+            'version' => 1, 'texts' => (object) [],
+            'settings' => [
+                'categories' => ['statistics', 'marketing', 'preferences'],
+                'reconsentMonths' => 12, 'policyUrl' => '', 'defaultLang' => $historique,
+            ],
+            'theme' => null, 'trackers' => [],
+            'showBadge' => ['privacy' => true, 'url' => 'https://pratcom.net/connect/'],
+        ],
+        'consentEndpoint' => 'https://exemple.test/wp-json/pratcom-connect/v1/consent',
+    ];
+    verifier("banniere complete historique $locale", $GLOBALS['banc_inline'] === 'window.__pratcomPrivacyLocal = ' . wp_json_encode($attendu) . ';');
+}
+
+// Le reglage de l'espace gouverne les six surfaces, sans changer les sources WP.
+foreach (['fr', 'en'] as $default) {
+    foreach ([['fr', 'en'], ['fr', 'en', 'es']] as $served) {
+        $GLOBALS['banc_espace'] = ['langues' => $served, 'defaut' => $default];
+        verifier("original de l'espace $default", PolicyLanguage::original_language() === $default);
+        foreach (['fr_CA', 'fr_FR', 'en_US', 'en_CA', '', 'es_ES', 'es_MX'] as $locale) {
+            $GLOBALS['banc_locale'] = $GLOBALS['banc_locale_page'] = $GLOBALS['banc_locale_admin'] = $locale;
+            $prefix = substr($locale, 0, 2);
+            $expected = in_array($prefix, $served, true) ? $prefix : $default;
+            $context = "$locale defaut=$default servies=" . implode(',', $served);
+            verifier("helper $context", Langues::depuis_locale($locale) === $expected);
+            verifier("admin $context", AdminShell::admin_lang() === $expected);
+            verifier("emplois $context", Module::langue_courante() === $expected);
+            verifier("bloc $context", str_contains($blocks->render_privacy_policy(), 'lang="' . $expected . '"'));
+            foreach ([$policy, $cookies] as $renderer) {
+                $html = $renderer->render([]);
+                verifier("politique/declaration $context", str_contains($html, 'lang="' . $expected . '"'));
+                verifier("avis seulement si courtoisie $context", str_contains($html, 'traducción de cortesía') === ($expected === 'es'));
+                if ($expected === 'es') {
+                    $nom = ['fr' => 'francés', 'en' => 'inglés'][$default];
+                    verifier("original prioritaire $context", str_contains($html, 'versión original en ' . $nom));
+                }
+            }
+            $banner->maybe_enqueue();
+            $json = substr($GLOBALS['banc_inline'], strlen('window.__pratcomPrivacyLocal = '), -1);
+            verifier("banniere $context", json_decode($json, true)['config']['settings']['defaultLang'] === $expected);
+        }
+    }
+}
+
+// Une autre langue servie n'exige aucune nouvelle branche conditionnelle.
+$GLOBALS['banc_espace'] = ['langues' => ['fr', 'en', 'de', 'fil'], 'defaut' => 'en'];
+foreach (['de_DE' => 'de', 'fil_PH' => 'fil'] as $locale => $lang) {
+    $GLOBALS['banc_locale'] = $GLOBALS['banc_locale_page'] = $locale;
+    verifier("langue future $lang", Langues::depuis_locale($locale) === $lang);
+    foreach ([$policy, $cookies] as $renderer) {
+        $html = $renderer->render([]);
+        verifier("original EN pour $lang sans texte", str_contains($html, 'lang="en"') && !str_contains($html, 'lang="' . $lang . '"'));
+        verifier("note explicite pour $lang", str_contains($html, 'translation-unavailable') && str_contains($html, '(' . $lang . ')'));
+    }
+}
+
+// Une traduction espagnole absente rend l'original avec note.
+$GLOBALS['banc_espace'] = ['langues' => ['fr', 'en', 'es'], 'defaut' => 'en'];
+$GLOBALS['banc_traductions_absentes'] = ['es'];
+$GLOBALS['banc_locale'] = $GLOBALS['banc_locale_page'] = 'es_MX';
+foreach ([$policy, $cookies] as $renderer) {
+    $html = $renderer->render(['lang' => 'es', 'heading' => 'h1']);
+    verifier('es absent rend original EN', str_contains($html, 'lang="en"') && !str_contains($html, 'traducción de cortesía'));
+    verifier('es absent note espagnole en tete', str_starts_with($html, '<aside') && str_contains($html, 'La traducción solicitada (es) no está disponible'));
+    $_GET[PolicyLanguage::ORIGINAL_QUERY] = 'en';
+    verifier('lien original ignore la traduction absente', !str_contains($renderer->render(['lang' => 'es']), 'translation-unavailable'));
+    $_GET = [];
+}
+$GLOBALS['banc_traductions_absentes'] = [];
+$GLOBALS['banc_options'][Plugin::OPTION_STATUS] = 'connected';
+$GLOBALS['banc_options'][Plugin::OPTION_WORKSPACE_ID] = 'banc';
+$GLOBALS['banc_options'][Plugin::OPTION_FEATURE_PACKS] = ['privacy'];
+foreach ([$policy, $cookies] as $renderer) {
+    // Les doublures HTTP levent une exception si le chemin sort du local.
+    verifier('es Connect local avec avis', str_contains($renderer->render([]), 'traducción de cortesía'));
+}
+$GLOBALS['banc_options'][Plugin::OPTION_STATUS] = 'disconnected';
+
+// La langue assignee a la page optionnelle vient exclusivement de Multilang.
+$GLOBALS['banc_multilang'] = true;
+$GLOBALS['banc_langue_wpml'] = 'fr';
+$GLOBALS['banc_page_id'] = 42;
+$GLOBALS['banc_langue_page'] = 'es';
+verifier('bloc page WPML es servie', str_contains($blocks->render_privacy_policy(), 'lang="es"'));
+$GLOBALS['banc_espace'] = ['langues' => ['fr', 'en'], 'defaut' => 'en'];
+verifier('bloc page WPML es non servie conserve FR', str_contains($blocks->render_privacy_policy(), 'lang="fr"'));
+verifier('WPML reste independant de la liste servie', in_array('es', Multilang::languages(), true));
+$GLOBALS['banc_multilang'] = false;
+$GLOBALS['banc_page_id'] = 0;
+
+// Valeurs mal formees, omission du defaut et aucune activation implicite de es.
+foreach ([false, 'es', ['langues' => 'es'], ['langues' => [false, [], 'EN', '<script>', 'en', 'en'], 'defaut' => []]] as $invalid) {
+    $GLOBALS['banc_espace'] = $invalid;
+    $config = Langues::configuration_espace();
+    verifier('configuration invalide defensive', $config['defaut'] === 'fr' && !in_array('es', $config['langues'], true));
+}
+$GLOBALS['banc_espace'] = ['langues' => ['en'], 'defaut' => 'fr'];
+verifier('defaut toujours inclus', Langues::configuration_espace()['langues'] === ['en', 'fr']);
+$GLOBALS['banc_espace'] = null;
+verifier('es toujours declare mais inactif', Langues::configuration_espace()['langues'] === Langues::PRISES_EN_CHARGE && Langues::depuis_locale('es_MX') === 'fr');
 
 echo "\nLangues : $ok verifications OK, $echecs echec(s).\n";
 exit($echecs === 0 ? 0 : 1);

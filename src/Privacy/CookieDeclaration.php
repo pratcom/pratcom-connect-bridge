@@ -57,7 +57,9 @@ class CookieDeclaration
     {
         $atts = shortcode_atts(['lang' => '', 'heading' => PolicyHeading::DEFAULT_MODE, 'appearance' => 'auto'], $atts, 'pratcom_cookie_declaration');
 
-        $lang = PolicyLanguage::resolve((string) $atts['lang'], determine_locale());
+        $requested = PolicyLanguage::resolve((string) $atts['lang'], determine_locale());
+        $lang = PolicyLanguage::render_language($requested);
+        $notice = PolicyLanguage::fallback_notice($requested, $lang);
 
         $heading = PolicyHeading::sanitize_mode($atts['heading']);
         $appearance = CookieCards::sanitize_mode($atts['appearance']);
@@ -65,13 +67,14 @@ class CookieDeclaration
         // Connecte, le serveur fait foi : une langue qu'il ne publie pas (es)
         // montre l'original qu'il publie, comme la page de la langue originale.
         if (Plugin::is_connected() && $this->privacy_pack_active()) {
-            $html = $this->fetch_remote(PolicyLanguage::server_language($lang));
+            $server_lang = PolicyLanguage::server_language($lang);
+            $html = $this->fetch_remote($server_lang);
             if ($html !== null) {
-                return PolicyHeading::apply($html, $heading);
+                return PolicyLanguage::fallback_notice($requested, $server_lang) . PolicyHeading::apply($html, $heading);
             }
         }
 
-        return PolicyHeading::apply(self::render_local($lang, $appearance), $heading);
+        return $notice . PolicyHeading::apply(self::render_local($lang, $appearance), $heading);
     }
 
     /**

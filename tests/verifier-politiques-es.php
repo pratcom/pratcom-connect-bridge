@@ -235,13 +235,13 @@ foreach (['fr_CA' => 'fr', 'es_ES' => 'fr', 'es_MX' => 'fr', 'en_CA' => 'en'] as
 verifier('inactif attribut es suit la locale', PolicyLanguage::resolve('es', 'en_CA') === 'en' && PolicyLanguage::resolve('es', 'es_ES') === 'fr');
 verifier('inactif aucune langue optionnelle', !Langues::optionnelle_active() && Langues::servies() === ['fr', 'en']);
 $GLOBALS['langues_espace'] = ['langues' => ['fr', 'en', 'xx'], 'defaut' => 'fr'];
-verifier('langue sans dictionnaire jamais servie', Langues::servies() === ['fr', 'en']);
+verifier('autre langue servie sans activer es', !in_array('es', Langues::servies(), true) && PolicyLanguage::resolve('es', 'fr_CA') === 'fr');
 $GLOBALS['langues_espace'] = 'invalide';
 verifier('reglage invalide sans activation', Langues::servies() === ['fr', 'en']);
 $GLOBALS['locale'] = 'fr_CA';
 
 // Activation de l'espagnol pour l'espace (cote Connect).
-$GLOBALS['langues_espace'] = ['langues' => ['fr', 'en', 'es'], 'defaut' => 'fr'];
+$GLOBALS['langues_espace'] = ['langues' => ['fr', 'en', 'es']];
 verifier('es active pour l espace', Langues::servies() === ['fr', 'en', 'es'] && Langues::optionnelle_active());
 $html = $policy->render(['lang' => 'es', 'heading' => 'h1']);
 verifier('shortcode es accepte', str_contains($html, 'lang="es"') && str_contains($html, 'Política de privacidad'));
@@ -258,8 +258,33 @@ foreach (['es_ES', 'es_MX', 'en_CA'] as $locale) {
     $GLOBALS['locale'] = $locale;
     verifier("attribut es prioritaire $locale", str_contains($policy->render(['lang' => 'es']), 'lang="es"'));
 }
+$GLOBALS['langues_espace'] = null;
 verifier('locale es seule sans activation', PolicyLanguage::resolve('', 'es_MX') === 'fr');
+$GLOBALS['langues_espace'] = ['langues' => ['fr', 'en', 'es']];
 verifier('langue inconnue repli', PolicyLanguage::resolve('xx', 'en_CA') === 'en');
+
+// La meme locale optionnelle suit les langues servies, pour les deux fournisseurs.
+foreach (['fr', 'en'] as $default) {
+    foreach ([['fr', 'en'], ['fr', 'en', 'es']] as $served) {
+        $GLOBALS['langues_espace'] = ['langues' => $served, 'defaut' => $default];
+        foreach (['es_ES', 'es_MX'] as $locale) {
+            $GLOBALS['locale'] = $locale;
+            foreach ([$policy, $declaration] as $renderer) {
+                $rendered = $renderer->render([]);
+                $expected = in_array('es', $served, true) ? 'es' : $default;
+                verifier("$provider $locale espace $default langue $expected", str_contains($rendered, 'lang="' . $expected . '"'));
+                verifier("$provider $locale avis selon langues servies", str_contains($rendered, 'traducción de cortesía') === ($expected === 'es'));
+                if ($expected === 'es') {
+                    $name = ['fr' => 'francés', 'en' => 'inglés'][$default];
+                    verifier("$provider $locale defaut espace prioritaire", str_contains($rendered, 'versión original en ' . $name));
+                }
+            }
+        }
+    }
+}
+// Retour a l'espagnol active pour la suite du banc.
+$GLOBALS['langues_espace'] = ['langues' => ['fr', 'en', 'es']];
+$GLOBALS['locale'] = 'fr_CA';
 
 $GLOBALS['options'][\Pratcom\Connect\Bridge\Privacy\Presets::OPTION_SELECTED] = ['ga4'];
 $GLOBALS['options'][CookieScan::OPTION_SCANNED] = ['pratcom_consent' => '', 'temoin_inconnu' => ''];
@@ -317,15 +342,18 @@ $GLOBALS['options'][CustomContent::OPTION_ENABLED] = '1';
 $GLOBALS['options'][CustomContent::OPTION_BLOCKS] = [
     ['id' => 'exemple', 'subtitle' => ['fr' => 'Ajout FR', 'en' => 'Extra EN', 'es' => 'Extra ES'], 'content' => ['fr' => 'Texte FR', 'en' => 'Text EN', 'es' => 'Texto ES']],
 ];
-foreach ([null, ['langues' => ['fr', 'en', 'es'], 'defaut' => 'fr']] as $reglage) {
+foreach ([null, ['langues' => ['fr', 'en', 'es']]] as $reglage) {
     $GLOBALS['langues_espace'] = $reglage;
     $etat = $reglage === null ? 'inactif' : 'actif';
     $serveur_fr = PolicyHeading::apply('<section>Politique serveur fr</section>' . CustomContent::render_section('fr'), PolicyHeading::DEFAULT_MODE);
     $temoins_fr = PolicyHeading::apply('<section>Temoins serveur fr</section>', PolicyHeading::DEFAULT_MODE);
     $page_es = $policy->render(['lang' => 'es']);
-    verifier("$etat connecte sans infos locales : page es = politique serveur fr", $page_es === $serveur_fr);
+    // Actif : l'original serveur est precede de l'avis de traduction indisponible.
+    $avis = $etat === 'actif' ? PolicyLanguage::fallback_notice('es', 'fr') : '';
+    verifier("$etat connecte avis espagnol", $etat === 'inactif' || str_contains($avis, 'La traducción solicitada (es) no está disponible'));
+    verifier("$etat connecte sans infos locales : page es = politique serveur fr", $page_es === $avis . $serveur_fr);
     verifier("$etat connecte sans infos locales : aucun gabarit a trous", !str_contains($page_es, '[por completar]') && !str_contains($page_es, '[à compléter]'));
-    verifier("$etat connecte : temoins es = declaration serveur fr", $declaration->render(['lang' => 'es']) === $temoins_fr);
+    verifier("$etat connecte : temoins es = declaration serveur fr", $declaration->render(['lang' => 'es']) === $avis . $temoins_fr);
     foreach (['fr', 'en'] as $parametre) {
         $_GET[PolicyLanguage::ORIGINAL_QUERY] = $parametre;
         $serveur = PolicyHeading::apply("<section>Politique serveur $parametre</section>" . CustomContent::render_section($parametre), PolicyHeading::DEFAULT_MODE);
@@ -370,7 +398,7 @@ foreach (['fr', 'en'] as $default) {
     }
 }
 $GLOBALS['locale'] = 'fr_CA';
-$GLOBALS['langues_espace'] = ['langues' => ['fr', 'en', 'es'], 'defaut' => 'fr'];
+$GLOBALS['langues_espace'] = ['langues' => ['fr', 'en', 'es']];
 
 // Generation reelle des pages et rendu de leurs shortcodes, puis idempotence.
 foreach (['fr', 'en'] as $default) {

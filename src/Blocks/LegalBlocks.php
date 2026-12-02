@@ -4,6 +4,7 @@ namespace Pratcom\Connect\Bridge\Blocks;
 
 use Pratcom\Connect\Bridge\Langues;
 use Pratcom\Connect\Bridge\Privacy\Multilang;
+use Pratcom\Connect\Bridge\Privacy\PolicyLanguage;
 
 /**
  * Blocs Gutenberg natifs des pages legales (item J, spec Privacy v2).
@@ -21,7 +22,7 @@ use Pratcom\Connect\Bridge\Privacy\Multilang;
  * CookieDeclaration / PolicyShortcode / LocalPolicy. Le bloc n'est qu'une
  * surface d'edition Gutenberg par-dessus le shortcode.
  *
- * BILINGUE : l'attribut `lang` du bloc peut forcer fr/en ; par defaut « auto »
+ * L'attribut `lang` du bloc peut forcer une langue ; par defaut « auto »
  * suit la langue de la page (WPML/Polylang via Multilang, repli determine_locale,
  * puis langue du site). On transmet ensuite cette langue au shortcode.
  *
@@ -119,15 +120,15 @@ class LegalBlocks
 
     /**
      * Resout la langue de rendu a partir de l'attribut `lang` du bloc.
-     * 'fr' | 'en' forcent ; toute autre valeur (dont 'auto'/'') suit la page :
-     * langue par defaut WPML/Polylang si disponible, sinon determine_locale().
+     * Une langue declaree ou servie force le rendu ; 'auto'/'' suit la page.
+     * Multilang reste la source de la langue assignee a la page du site.
      *
      * @param array<string, mixed> $attributes
      */
     private function resolve_lang(array $attributes): string
     {
         $lang = isset($attributes['lang']) ? strtolower((string) $attributes['lang']) : '';
-        if (Langues::normaliser($lang, code_exact: true, repli: '') !== '') {
+        if (PolicyLanguage::language_attribute($lang) !== '') {
             return $lang;
         }
 
@@ -136,6 +137,16 @@ class LegalBlocks
         $detected = '';
         if (class_exists(Multilang::class) && Multilang::is_active()) {
             $detected = Multilang::default_language();
+            $page_id = function_exists('get_queried_object_id') ? (int) get_queried_object_id() : 0;
+            $page_lang = Multilang::post_language($page_id);
+            // Conserver le choix historique FR/EN. Une page dans une langue
+            // optionnelle servie peut demander sa traduction de courtoisie.
+            $config = Langues::configuration_espace();
+            if (Langues::normaliser($page_lang, code_exact: true, repli: '') === ''
+                && in_array($page_lang, $config['langues'], true)
+            ) {
+                $detected = $page_lang;
+            }
         }
         if ($detected === '') {
             $detected = determine_locale();

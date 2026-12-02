@@ -59,8 +59,8 @@ class AdminShell
     }
 
     /**
-     * Langue de l'interface d'administration : 'en' si la locale admin commence
-     * par 'en', sinon 'fr' (defaut du produit). Utilise pour aiguiller les liens
+     * Langue servie correspondant a la locale admin, sinon defaut de l'espace.
+     * Utilise pour aiguiller les liens
      * marketing vers la bonne variante linguistique du site Pratcom.
      */
     public static function admin_lang(): string

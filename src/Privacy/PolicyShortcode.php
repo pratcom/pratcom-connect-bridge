@@ -104,7 +104,9 @@ class PolicyShortcode
     {
         $atts = shortcode_atts(['lang' => '', 'heading' => PolicyHeading::DEFAULT_MODE, 'appearance' => 'auto'], $atts, 'pratcom_privacy_policy');
 
-        $lang = PolicyLanguage::resolve((string) $atts['lang'], get_locale());
+        $requested = PolicyLanguage::resolve((string) $atts['lang'], get_locale());
+        $lang = PolicyLanguage::render_language($requested);
+        $notice = PolicyLanguage::fallback_notice($requested, $lang);
 
         $heading = PolicyHeading::sanitize_mode($atts['heading']);
         $appearance = CookieCards::sanitize_mode($atts['appearance']);
@@ -119,7 +121,7 @@ class PolicyShortcode
             // La traduction de courtoisie suit la meme regle : locale complete,
             // elle est rendue ici avec son avis.
             if (LocalPolicy::has_company_info()) {
-                return PolicyHeading::apply(LocalPolicy::render($lang, $appearance), $heading);
+                return $notice . PolicyHeading::apply(LocalPolicy::render($lang, $appearance), $heading);
             }
 
             // Sinon le serveur fait foi : une langue qu'il ne publie pas (es)
@@ -129,11 +131,12 @@ class PolicyShortcode
             if ($html !== null) {
                 // Le serveur ignore le contenu personnalise LOCAL : on l'ajoute
                 // ici pour que le tier connecte (pro) en beneficie aussi.
-                return PolicyHeading::apply($html . CustomContent::render_section($server_lang), $heading);
+                return PolicyLanguage::fallback_notice($requested, $server_lang)
+                    . PolicyHeading::apply($html . CustomContent::render_section($server_lang), $heading);
             }
         }
 
-        return PolicyHeading::apply(LocalPolicy::render($lang, $appearance), $heading);
+        return $notice . PolicyHeading::apply(LocalPolicy::render($lang, $appearance), $heading);
     }
 
     /** Fragment HTML du serveur, cache transient 1 h. null = indisponible. */
