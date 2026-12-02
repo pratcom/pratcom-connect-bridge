@@ -6,6 +6,8 @@ namespace Pratcom\Connect\Bridge;
 final class Langues
 {
     public const PRISES_EN_CHARGE = ['fr', 'en'];
+    /** Dictionnaires prepares, sans autoriser leur diffusion au public. */
+    public const DICTIONNAIRES = [...self::PRISES_EN_CHARGE, 'es'];
     public const PAR_DEFAUT = 'fr';
 
     /**

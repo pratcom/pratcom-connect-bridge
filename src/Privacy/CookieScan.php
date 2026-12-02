@@ -100,10 +100,12 @@ class CookieScan
             'purpose'  => [
                 'fr' => 'Mémorise votre choix de consentement aux témoins',
                 'en' => 'Stores your cookie consent choice',
+                'es' => 'Almacena su elección de consentimiento de cookies',
             ],
             'expiry'   => [
                 'fr' => '12 mois',
                 'en' => '12 months',
+                'es' => '12 meses',
             ],
         ],
         'wordpress_test_cookie' => [
@@ -112,10 +114,12 @@ class CookieScan
             'purpose'  => [
                 'fr' => 'Vérifie que le navigateur accepte les témoins',
                 'en' => 'Checks that the browser accepts cookies',
+                'es' => 'Verifica que el navegador acepte cookies',
             ],
             'expiry'   => [
                 'fr' => 'Session',
                 'en' => 'Session',
+                'es' => 'Sesión',
             ],
         ],
     ];

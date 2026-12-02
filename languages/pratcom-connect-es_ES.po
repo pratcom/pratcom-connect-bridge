@@ -1,0 +1,775 @@
+# Español neutro de América Latina. Revisión pendiente.
+msgid ""
+msgstr ""
+"Project-Id-Version: Pratcom Connect 2.1.2\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: pratcom-connect\n"
+
+msgid "Pratcom Connect"
+msgstr "Pratcom Connect"
+
+msgid "Traitement…"
+msgstr "Procesando…"
+
+msgid "Connecté"
+msgstr "Conectado"
+
+msgid "Non connecté"
+msgstr "No conectado"
+
+msgid "Erreur"
+msgstr "Error"
+
+msgid "Clé révoquée"
+msgstr "Clave revocada"
+
+msgid "Connecté avec succès."
+msgstr "Conexión establecida correctamente."
+
+msgid "Plugin déconnecté. La clé API a été retirée localement."
+msgstr "Plugin desconectado. La clave API se eliminó localmente."
+
+msgid "Vérification effectuée. Statut : %s"
+msgstr "Verificación realizada. Estado: %s"
+
+msgid "Couleurs enregistrées et synchronisées."
+msgstr "Colores guardados y sincronizados."
+
+msgid "Liste des formulaires actualisée."
+msgstr "Lista de formularios actualizada."
+
+msgid "Erreur : %s"
+msgstr "Error: %s"
+
+msgid "Pratcom Connect : cle revoquee."
+msgstr "Pratcom Connect: clave revocada."
+
+msgid "La cle API n'est plus valide. Le loader Pratcom Connect ne se charge plus sur le site."
+msgstr "La clave API ya no es válida. El cargador de Pratcom Connect ya no se carga en el sitio."
+
+msgid "Reglages > Pratcom Connect"
+msgstr "Ajustes > Pratcom Connect"
+
+msgid "Pratcom Connect : erreur de connexion."
+msgstr "Pratcom Connect: error de conexión."
+
+msgid "Reverifier la connexion"
+msgstr "Volver a verificar la conexión"
+
+msgid "Workspace"
+msgstr "Espacio de trabajo"
+
+msgid "Clé API"
+msgstr "Clave API"
+
+msgid "Verrouillé"
+msgstr "Bloqueado"
+
+msgid "Couleur principale (foncee)"
+msgstr "Color principal (oscuro)"
+
+msgid "Survol des boutons et bordures actives. Calculee automatiquement si laissee vide."
+msgstr "Color de los botones al pasar el cursor y de los bordes activos. Se calcula automáticamente si se deja vacío."
+
+msgid "Couleur secondaire"
+msgstr "Color secundario"
+
+msgid "Accent secondaire. Retombe sur la couleur principale si vide."
+msgstr "Color de acento secundario. Se usa el color principal si se deja vacío."
+
+msgid "Couleur du texte"
+msgstr "Color del texto"
+
+msgid "Texte de base des modules. Calculee pour le contraste si vide."
+msgstr "Texto base de los módulos. Se calcula para garantizar el contraste si se deja vacío."
+
+msgid "Palette avancee (optionnel)"
+msgstr "Paleta avanzada (opcional)"
+
+msgid "Affinez la palette de marque. Tous ces champs sont optionnels : laisses vides, ils sont derives automatiquement de la couleur principale en respectant le contraste WCAG."
+msgstr "Ajuste la paleta de su marca. Todos estos campos son opcionales: si se dejan vacíos, se calculan automáticamente a partir del color principal respetando el contraste WCAG."
+
+msgid "(auto)"
+msgstr "(auto)"
+
+msgid "Police (pile CSS)"
+msgstr "Fuente (pila CSS)"
+
+msgid "Laissez vide pour la police systeme par defaut."
+msgstr "Deje vacío para usar la fuente predeterminada del sistema."
+
+msgid "Rayon des coins"
+msgstr "Radio de las esquinas"
+
+msgid "Ex : 10px. Par defaut 10px si vide."
+msgstr "Ej.: 10px. El valor predeterminado es 10px si se deja vacío."
+
+msgid "Logo de marque (URL)"
+msgstr "Logotipo de la marca (URL)"
+
+msgid "Affiche par certains modules (optionnel)."
+msgstr "Se muestra en algunos módulos (opcional)."
+
+msgid "Tableau de bord"
+msgstr "Panel"
+
+msgid "Vue d'ensemble de votre connexion à Pratcom Connect."
+msgstr "Vista general de su conexión con Pratcom Connect."
+
+msgid "Connexion active"
+msgstr "Conexión activa"
+
+msgid "Modules actifs"
+msgstr "Módulos activos"
+
+msgid "Dernier handshake"
+msgstr "Último handshake"
+
+msgid "Jamais"
+msgstr "Nunca"
+
+msgid "Gérer les modules"
+msgstr "Administrar los módulos"
+
+msgid "Apparence"
+msgstr "Apariencia"
+
+msgid "Bienvenue dans Pratcom Connect"
+msgstr "Le damos la bienvenida a Pratcom Connect"
+
+msgid "Connectez ce site à Pratcom Connect pour activer les modules (Chat IA, Forms, Privacy, Emplois) via une seule clé API fournie par Pratcom Média."
+msgstr "Conecte este sitio a Pratcom Connect para activar los módulos (Chat IA, Forms, Privacy, Emplois) con una sola clave API proporcionada por Pratcom Média."
+
+msgid "Se connecter"
+msgstr "Conectarse"
+
+msgid "Voir les modules"
+msgstr "Ver los módulos"
+
+msgid "Aide"
+msgstr "Ayuda"
+
+msgid "Documentation, support et informations système."
+msgstr "Documentación, soporte e información del sistema."
+
+msgid "Documentation"
+msgstr "Documentación"
+
+msgid "Guide complet d'installation, de connexion et de gestion des modules."
+msgstr "Guía completa de instalación, conexión y administración de los módulos."
+
+msgid "Ouvrir la documentation"
+msgstr "Abrir la documentación"
+
+msgid "Support"
+msgstr "Soporte"
+
+msgid "Pour toute question ou demande de support, contactez Pratcom Média :"
+msgstr "Si tiene preguntas o necesita soporte, comuníquese con Pratcom Média:"
+
+msgid "Contacter le support"
+msgstr "Contactar al soporte"
+
+msgid "Système"
+msgstr "Sistema"
+
+msgid "Version du plugin"
+msgstr "Versión del plugin"
+
+msgid "API endpoint"
+msgstr "Endpoint de la API"
+
+msgid "Loader URL"
+msgstr "URL del cargador"
+
+msgid "Vérifier les mises à jour"
+msgstr "Buscar actualizaciones"
+
+msgid "Modules"
+msgstr "Módulos"
+
+msgid "Connect Chat"
+msgstr "Connect Chat"
+
+msgid "Chatbot IA multilingue 24/7 avec base de connaissances RAG par client."
+msgstr "Chatbot de IA multilingüe 24/7 con una base de conocimientos RAG por cliente."
+
+msgid "Connect Forms"
+msgstr "Connect Forms"
+
+msgid "Formulaires intelligents avec scoring de leads et routage automatique."
+msgstr "Formularios inteligentes con calificación de prospectos y asignación automática."
+
+msgid "Connect Privacy"
+msgstr "Connect Privacy"
+
+msgid "Bannière de consentement Loi 25 et catalogue de témoins automatique."
+msgstr "Aviso de consentimiento de la Ley 25 de Quebec y catálogo automático de cookies."
+
+msgid "Modules Pratcom Connect disponibles sur ce site WordPress."
+msgstr "Módulos de Pratcom Connect disponibles en este sitio WordPress."
+
+msgid "Actif"
+msgstr "Activo"
+
+msgid "Géré via votre compte Pratcom Connect."
+msgstr "Se administra desde su cuenta de Pratcom Connect."
+
+msgid "Disponible avec un abonnement Pratcom Connect."
+msgstr "Disponible con una suscripción a Pratcom Connect."
+
+msgid "Connectez votre compte pour activer ce module."
+msgstr "Conecte su cuenta para activar este módulo."
+
+msgid "Ouvrir"
+msgstr "Abrir"
+
+msgid "Activer ce module"
+msgstr "Activar este módulo"
+
+msgid "Connecter mon compte"
+msgstr "Conectar mi cuenta"
+
+msgid "C'est quoi %s"
+msgstr "Qué es %s"
+
+msgid "Découvrir %s"
+msgstr "Conocer %s"
+
+msgid "Couleurs de marque utilisées par les modules Pratcom Connect (bannière Privacy, et à venir le chat et les formulaires)."
+msgstr "Colores de marca utilizados por los módulos de Pratcom Connect (aviso de Privacy y, próximamente, chat y formularios)."
+
+msgid "Palette de marque"
+msgstr "Paleta de marca"
+
+msgid "Choisissez la couleur principale de votre marque. Le texte des boutons est calculé automatiquement pour respecter le contraste (accessibilité WCAG)."
+msgstr "Elija el color principal de su marca. El texto de los botones se calcula automáticamente para respetar el contraste (accesibilidad WCAG)."
+
+msgid "Couleur principale"
+msgstr "Color principal"
+
+msgid "Tout accepter"
+msgstr "Aceptar todo"
+
+msgid "Format hexadécimal, ex : #99BF38."
+msgstr "Formato hexadecimal, ej.: #99BF38."
+
+msgid "Enregistrer les couleurs"
+msgstr "Guardar los colores"
+
+msgid "Couleur invalide."
+msgstr "Color no válido."
+
+msgid "Compte"
+msgstr "Cuenta"
+
+msgid "Gérez la liaison entre ce site et votre compte Pratcom Connect."
+msgstr "Administre la conexión entre este sitio y su cuenta de Pratcom Connect."
+
+msgid "Workspace ID"
+msgstr "ID del espacio de trabajo"
+
+msgid "Ouvrir mon portail Pratcom Connect"
+msgstr "Abrir mi portal de Pratcom Connect"
+
+msgid "Vérifier maintenant"
+msgstr "Verificar ahora"
+
+msgid "Confirmer la déconnexion ?"
+msgstr "¿Confirmar la desconexión?"
+
+msgid "Se déconnecter"
+msgstr "Desconectarse"
+
+msgid "Erreur de connexion"
+msgstr "Error de conexión"
+
+msgid "Réessayer"
+msgstr "Reintentar"
+
+msgid "Effacer la clé"
+msgstr "Eliminar la clave"
+
+msgid "Connecter ce site"
+msgstr "Conectar este sitio"
+
+msgid "Collez la clé API fournie par Pratcom Média. Format : pck_workspace_xxxx (48 caractères)."
+msgstr "Pegue la clave API proporcionada por Pratcom Média. Formato: pck_workspace_xxxx (48 caracteres)."
+
+msgid "Cette clé est stockée localement et utilisée uniquement pour authentifier ce site auprès de l'API Pratcom Connect."
+msgstr "Esta clave se almacena localmente y se utiliza únicamente para autenticar este sitio ante la API de Pratcom Connect."
+
+msgid "Connecter"
+msgstr "Conectar"
+
+msgid "Obtenir votre clé"
+msgstr "Obtener su clave"
+
+msgid "Format de clé invalide."
+msgstr "Formato de clave no válido."
+
+msgid "Chat"
+msgstr "Chat"
+
+msgid "Entraînez votre assistant virtuel, gérez les connaissances et consultez les conversations depuis votre tableau de bord."
+msgstr "Entrene a su asistente virtual, administre los conocimientos y consulte las conversaciones desde su panel."
+
+msgid "Entraînement géré dans votre tableau de bord"
+msgstr "Entrenamiento administrado desde su panel"
+
+msgid "L'entraînement de l'assistant (connaissances, directives, conversations) se gère dans votre tableau de bord Pratcom Connect."
+msgstr "El entrenamiento del asistente (conocimientos, instrucciones y conversaciones) se administra desde su panel de Pratcom Connect."
+
+msgid "Gérer dans le tableau de bord"
+msgstr "Administrar en el panel"
+
+msgid "Un assistant qui répond à vos visiteurs, qualifie vos prospects et passe la main à votre équipe au bon moment."
+msgstr "Un asistente que responde a sus visitantes, califica a sus prospectos y transfiere la conversación a su equipo en el momento adecuado."
+
+msgid "Assistant virtuel intelligent entraînable, multi-tenant, avec détection de leads chauds et escalade humaine, sans aucun plugin supplémentaire."
+msgstr "Asistente virtual inteligente y entrenable, con espacios de trabajo independientes, detección de prospectos de alto interés y transferencia a una persona, sin plugins adicionales."
+
+msgid "Assistant IA multilingue, disponible 24/7"
+msgstr "Asistente de IA multilingüe, disponible 24/7"
+
+msgid "Base de connaissances par client (RAG)"
+msgstr "Base de conocimientos por cliente (RAG)"
+
+msgid "Détection et scoring des leads chauds"
+msgstr "Detección y calificación de prospectos de alto interés"
+
+msgid "Escalade vers un humain"
+msgstr "Transferencia a una persona"
+
+msgid "Entraînement depuis votre site"
+msgstr "Entrenamiento desde su sitio"
+
+msgid "Multi-sites"
+msgstr "Varios sitios"
+
+msgid "Module fourni par le service Pratcom Connect (abonnement requis)."
+msgstr "Módulo proporcionado por el servicio Pratcom Connect (requiere suscripción)."
+
+msgid "Découvrir Connect Chat"
+msgstr "Conocer Connect Chat"
+
+msgid "Clé API non trouvée. Veuillez reconnecter le plugin depuis l'onglet Connexion."
+msgstr "No se encontró la clave API. Vuelva a conectar el plugin desde la pestaña Conexión."
+
+msgid "La session de l'interface Chat est momentanément indisponible (%s). Vous pouvez accéder à votre tableau de bord directement :"
+msgstr "La sesión de la interfaz de Chat no está disponible temporalmente (%s). Puede acceder directamente a su panel:"
+
+msgid "Ouvrir Pratcom Connect"
+msgstr "Abrir Pratcom Connect"
+
+msgid "Connect Chat : Tableau de bord d'entraînement"
+msgstr "Connect Chat: panel de entrenamiento"
+
+msgid "Ouvrir en plein écran ↗"
+msgstr "Abrir en pantalla completa ↗"
+
+msgid "Interface d'entraînement Connect Chat"
+msgstr "Interfaz de entrenamiento de Connect Chat"
+
+msgid "Formulaires"
+msgstr "Formularios"
+
+msgid "Copié !"
+msgstr "¡Copiado!"
+
+msgid "Formulaires intelligents Connect Forms : insérez-les n'importe où avec un shortcode."
+msgstr "Formularios inteligentes de Connect Forms: insértelos en cualquier lugar con un shortcode."
+
+msgid "Des formulaires qui se remplissent, se notent et se routent tout seuls, prêts à coller n'importe où avec un shortcode."
+msgstr "Formularios que se completan, se califican y se asignan automáticamente, listos para insertarse en cualquier lugar con un shortcode."
+
+msgid "Formulaires multi-étapes avec scoring de leads, double opt-in conforme, notifications bilingues et insertion par shortcode, sans aucune extension supplémentaire."
+msgstr "Formularios de varios pasos con calificación de prospectos, doble confirmación de suscripción conforme a la normativa, notificaciones bilingües e inserción mediante shortcode, sin extensiones adicionales."
+
+msgid "Formulaires intelligents"
+msgstr "Formularios inteligentes"
+
+msgid "Constructeur visuel"
+msgstr "Constructor visual"
+
+msgid "Scoring de leads"
+msgstr "Calificación de prospectos"
+
+msgid "Routage automatique"
+msgstr "Asignación automática"
+
+msgid "Anti-pourriel (honeypot, délai, Turnstile)"
+msgstr "Protección contra el spam (honeypot, demora, Turnstile)"
+
+msgid "Double opt-in (LCAP)"
+msgstr "Doble confirmación de suscripción (LCAP)"
+
+msgid "Multi-étapes"
+msgstr "Varios pasos"
+
+msgid "Découvrir Connect Forms"
+msgstr "Conocer Connect Forms"
+
+msgid "La liste des formulaires est momentanément indisponible. Vous pouvez tout de même insérer un formulaire avec son shortcode :"
+msgstr "La lista de formularios no está disponible temporalmente. Aun así, puede insertar un formulario con su shortcode:"
+
+msgid "Aucun formulaire"
+msgstr "No hay formularios"
+
+msgid "Aucun formulaire n'est défini pour ce workspace. Créez-en un depuis votre tableau de bord Pratcom Connect."
+msgstr "No hay formularios definidos para este espacio de trabajo. Cree uno desde su panel de Pratcom Connect."
+
+msgid "Formulaires du workspace"
+msgstr "Formularios del espacio de trabajo"
+
+msgid "Nom"
+msgstr "Nombre"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Statut"
+msgstr "Estado"
+
+msgid "Shortcode"
+msgstr "Shortcode"
+
+msgid "Shortcode du formulaire"
+msgstr "Shortcode del formulario"
+
+msgid "Copier"
+msgstr "Copiar"
+
+msgid "Astuce : ajoutez lang=\"en\" au shortcode pour forcer la version anglaise, ex. [pratcom_form slug=\"contact\" lang=\"en\"]."
+msgstr "Consejo: agregue lang=\"en\" al shortcode para forzar la versión en inglés, ej.: [pratcom_form slug=\"contact\" lang=\"en\"]."
+
+msgid "Actualiser la liste"
+msgstr "Actualizar la lista"
+
+msgid "Modifier dans le builder"
+msgstr "Editar en el constructor"
+
+msgid "La création et la modification de formulaires se font dans le builder de votre tableau de bord Pratcom Connect. Insérez ensuite chaque formulaire avec son shortcode ci-dessus."
+msgstr "Los formularios se crean y se modifican en el constructor de su panel de Pratcom Connect. Después, inserte cada formulario con su shortcode indicado arriba."
+
+msgid "Ouvrir le builder"
+msgstr "Abrir el constructor"
+
+msgid "Le builder de formulaires est momentanément indisponible. (%s)"
+msgstr "El constructor de formularios no está disponible temporalmente. (%s)"
+
+msgid "Ouvrir l'interface web"
+msgstr "Abrir la interfaz web"
+
+msgid "Builder de formulaires Pratcom Connect"
+msgstr "Constructor de formularios de Pratcom Connect"
+
+msgid "Confidentialité"
+msgstr "Privacidad"
+
+msgid "Permission refusée."
+msgstr "Permiso denegado."
+
+msgid "Privacy Free : bannière de consentement locale (Loi 25), presets de plugins populaires, registre de consentements et pages légales (politique + déclaration de témoins)."
+msgstr "Privacy Free: aviso de consentimiento local (Ley 25 de Quebec), ajustes predefinidos para plugins populares, registro de consentimientos y páginas legales (política y declaración de cookies)."
+
+msgid "Réglages de confidentialité enregistrés."
+msgstr "Ajustes de privacidad guardados."
+
+msgid "Informations de l'entreprise enregistrées."
+msgstr "Información de la empresa guardada."
+
+msgid "Liste des témoins enregistrée."
+msgstr "Lista de cookies guardada."
+
+msgid "Témoins détectés effacés."
+msgstr "Cookies detectadas eliminadas."
+
+msgid "Témoins détectés ajoutés à la liste manuelle (à classer)."
+msgstr "Cookies detectadas agregadas a la lista manual (pendientes de clasificación)."
+
+msgid "Bannière de consentement Free"
+msgstr "Aviso de consentimiento Free"
+
+msgid "Ne pas activer si le module Privacy Connect est déjà actif sur ce site, les deux bannières ne doivent pas coexister."
+msgstr "No lo active si el módulo Privacy Connect ya está activo en este sitio; los dos avisos no deben coexistir."
+
+msgid "Activer la bannière Privacy Free (100 % locale, zéro appel serveur)"
+msgstr "Activar el aviso de Privacy Free (100 % local, sin llamadas al servidor)"
+
+msgid "La bannière utilise les presets cochés ci-dessous pour bloquer les scripts non essentiels avant le consentement du visiteur."
+msgstr "El aviso utiliza los ajustes predefinidos seleccionados abajo para bloquear los scripts no esenciales antes del consentimiento del visitante."
+
+msgid "Afficher le badge « Propulsé par Pratcom Connect » dans la bannière"
+msgstr "Mostrar la insignia «Impulsado por Pratcom Connect» en el aviso"
+
+msgid "Crédit discret, affiché par défaut. Décochez pour le retirer. Les développeurs peuvent aussi le retirer par code via le filtre pratcom_connect_branding."
+msgstr "Crédito discreto, visible de forma predeterminada. Desmarque la casilla para retirarlo. Los desarrolladores también pueden retirarlo mediante código con el filtro pratcom_connect_branding."
+
+msgid "Presets détectés sur ce site"
+msgstr "Ajustes predefinidos detectados en este sitio"
+
+msgid "Ces plugins sont actifs, leurs presets ne sont pas encore activés :"
+msgstr "Estos plugins están activos, pero sus ajustes predefinidos aún no están activados:"
+
+msgid "Cochez les presets correspondants dans la section ci-dessous, puis enregistrez."
+msgstr "Seleccione los ajustes predefinidos correspondientes en la sección de abajo y guarde los cambios."
+
+msgid "Presets de plugins populaires"
+msgstr "Ajustes predefinidos para plugins populares"
+
+msgid "Cochez les outils que vous utilisez. Le plugin configure automatiquement les catégories de cookies, les règles de blocage et la déclaration des témoins."
+msgstr "Seleccione las herramientas que utiliza. El plugin configura automáticamente las categorías de cookies, las reglas de bloqueo y la declaración de cookies."
+
+msgid "Extensions WordPress populaires"
+msgstr "Extensiones populares de WordPress"
+
+msgid "Services et scripts externes"
+msgstr "Servicios y scripts externos"
+
+msgid "Statistiques"
+msgstr "Estadísticas"
+
+msgid "Marketing"
+msgstr "Marketing"
+
+msgid "Nécessaires (non bloqués par défaut)"
+msgstr "Necesarias (no se bloquean de forma predeterminada)"
+
+msgid "Préférences"
+msgstr "Preferencias"
+
+msgid "Fonctionnel"
+msgstr "Funcional"
+
+msgid "Autre"
+msgstr "Otro"
+
+msgid "Actif ici"
+msgstr "Activo aquí"
+
+msgid "Nécessaire"
+msgstr "Necesaria"
+
+msgid "Enregistrer les réglages"
+msgstr "Guardar los ajustes"
+
+msgid "Informations de l'entreprise (pages légales)"
+msgstr "Información de la empresa (páginas legales)"
+
+msgid "Ces informations remplissent la politique de confidentialité et la déclaration de témoins. Laissez un champ vide pour utiliser la valeur par défaut du site."
+msgstr "Esta información se utiliza en la política de privacidad y la declaración de cookies. Deje un campo vacío para usar el valor predeterminado del sitio."
+
+msgid "Nom légal de l'entreprise"
+msgstr "Razón social de la empresa"
+
+msgid "Adresse du site web"
+msgstr "Dirección del sitio web"
+
+msgid "Courriel de contact"
+msgstr "Correo electrónico de contacto"
+
+msgid "Téléphone de contact"
+msgstr "Teléfono de contacto"
+
+msgid "Adresse postale"
+msgstr "Dirección postal"
+
+msgid "Responsable de la protection des renseignements"
+msgstr "Responsable de la protección de la información personal"
+
+msgid "Courriel du responsable"
+msgstr "Correo electrónico del responsable"
+
+msgid "Enregistrer les informations"
+msgstr "Guardar la información"
+
+msgid "Témoins supplémentaires (liste manuelle)"
+msgstr "Cookies adicionales (lista manual)"
+
+msgid "Une ligne par témoin, champs séparés par une barre verticale ( | ) :"
+msgstr "Una línea por cookie, con los campos separados por una barra vertical ( | ):"
+
+msgid "Catégories acceptées : necessary, preferences, functional, statistics, marketing, unclassified."
+msgstr "Categorías aceptadas: necessary, preferences, functional, statistics, marketing, unclassified."
+
+msgid "Enregistrer la liste"
+msgstr "Guardar la lista"
+
+msgid "Témoins détectés sur ce site (scan local)"
+msgstr "Cookies detectadas en este sitio (escaneo local)"
+
+msgid "Détectés dans votre navigateur (administrateur uniquement), non encore couverts par un preset ou la liste manuelle :"
+msgstr "Detectadas en su navegador (solo para administradores) y aún no cubiertas por un ajuste predefinido o la lista manual:"
+
+msgid "Ajouter à la liste manuelle (à classer)"
+msgstr "Agregar a la lista manual (pendientes de clasificación)"
+
+msgid "Effacer les témoins détectés"
+msgstr "Eliminar las cookies detectadas"
+
+msgid "Scan local : aucun témoin non classé détecté pour le moment. Le scan s'exécute en arrière-plan lorsqu'un administrateur visite le site public (aucune donnée n'est transmise)."
+msgstr "Escaneo local: no se detectaron cookies sin clasificar por el momento. El escaneo se ejecuta en segundo plano cuando un administrador visita el sitio público (no se transmite ningún dato)."
+
+msgid "Registre de consentements"
+msgstr "Registro de consentimientos"
+
+msgid "Exportez la preuve d'audit des consentements enregistrés (Loi 25, art. 14). Le fichier CSV contient tous les enregistrements depuis l'activation de la bannière."
+msgstr "Exporte la evidencia de auditoría de los consentimientos registrados (Ley 25 de Quebec, art. 14). El archivo CSV contiene todos los registros desde la activación del aviso."
+
+msgid "Exporter CSV"
+msgstr "Exportar CSV"
+
+msgid "Privacy Connect"
+msgstr "Privacy Connect"
+
+msgid "Vous aide à respecter vos obligations de la Loi 25 : consentement, blocage des traceurs, registre et tableau de bord, au-delà de Privacy Free."
+msgstr "Le ayuda a cumplir sus obligaciones de la Ley 25 de Quebec: consentimiento, bloqueo de rastreadores, registro y panel, más allá de Privacy Free."
+
+msgid "Bannière de consentement, blocage automatique des traceurs et registre vérifiable, avec dossier self-service et tableau de bord des consentements."
+msgstr "Aviso de consentimiento, bloqueo automático de rastreadores y registro verificable, con expediente de autoservicio y panel de consentimientos."
+
+msgid "Bannière de consentement Loi 25"
+msgstr "Aviso de consentimiento de la Ley 25 de Quebec"
+
+msgid "Blocage des traceurs"
+msgstr "Bloqueo de rastreadores"
+
+msgid "Dossier self-service avec PDF"
+msgstr "Expediente de autoservicio con PDF"
+
+msgid "Tableau de bord des consentements"
+msgstr "Panel de consentimientos"
+
+msgid "Google Consent Mode v2"
+msgstr "Google Consent Mode v2"
+
+msgid "Alertes nouveau traceur"
+msgstr "Alertas de nuevos rastreadores"
+
+msgid "Module fourni par le service Pratcom Connect (abonnement requis). Privacy Free ci-dessus reste disponible gratuitement."
+msgstr "Módulo proporcionado por el servicio Pratcom Connect (requiere suscripción). Privacy Free, descrito arriba, sigue disponible de forma gratuita."
+
+msgid "Découvrir Connect Privacy"
+msgstr "Conocer Connect Privacy"
+
+msgid "Privacy Connect : Scan de confidentialité"
+msgstr "Privacy Connect: escaneo de privacidad"
+
+msgid "Le scan automatique des témoins et traceurs se gère dans votre tableau de bord Pratcom Connect."
+msgstr "El escaneo automático de cookies y rastreadores se administra desde su panel de Pratcom Connect."
+
+msgid "Ouvrir Privacy Connect"
+msgstr "Abrir Privacy Connect"
+
+msgid "Le tableau de bord Privacy Connect est momentanement indisponible. (%s)"
+msgstr "El panel de Privacy Connect no está disponible temporalmente. (%s)"
+
+msgid "Ouvrir en plein ecran ↗"
+msgstr "Abrir en pantalla completa ↗"
+
+msgid "Scan de confidentialité Pratcom Connect"
+msgstr "Escaneo de privacidad de Pratcom Connect"
+
+msgid "Politique de confidentialité"
+msgstr "Política de privacidad"
+
+msgid "Page de politique de confidentialité"
+msgstr "Página de la política de privacidad"
+
+msgid "Page publiée et liée, la bannière y pointe automatiquement."
+msgstr "Página publicada y vinculada; el aviso dirige a ella automáticamente."
+
+msgid "Voir la page"
+msgstr "Ver la página"
+
+msgid "Une page contenant le shortcode existe mais n'est pas publiée."
+msgstr "Existe una página que contiene el shortcode, pero no está publicada."
+
+msgid "La page existe mais n'est pas enregistrée comme page de politique de confidentialité de WordPress."
+msgstr "La página existe, pero no está registrada como la página de política de privacidad de WordPress."
+
+msgid "Aucune page de politique de confidentialité détectée."
+msgstr "No se detectó ninguna página de política de privacidad."
+
+msgid "Publier et lier la page"
+msgstr "Publicar y vincular la página"
+
+msgid "Créer la page"
+msgstr "Crear la página"
+
+msgid "La page contient le shortcode [pratcom_privacy_policy] : contenu généré automatiquement, tableau des témoins inclus, mis à jour sans intervention."
+msgstr "La página contiene el shortcode [pratcom_privacy_policy]: contenido generado automáticamente, con tabla de cookies incluida, actualizado sin intervención."
+
+msgid "Politique relative aux témoins"
+msgstr "Política de cookies"
+
+msgid "Page de politique relative aux témoins"
+msgstr "Página de la política de cookies"
+
+msgid "Page publiée, déclaration de témoins autonome (mise à jour automatiquement)."
+msgstr "Página publicada, con declaración de cookies independiente (actualizada automáticamente)."
+
+msgid "Aucune page de politique relative aux témoins détectée."
+msgstr "No se detectó ninguna página de política de cookies."
+
+msgid "Publier la page"
+msgstr "Publicar la página"
+
+msgid "La page contient le shortcode [pratcom_cookie_declaration] : tableau des témoins groupé par catégorie, bilingue, généré automatiquement à partir de vos presets, de votre liste manuelle et du scan local."
+msgstr "La página contiene el shortcode [pratcom_cookie_declaration]: tabla de cookies agrupada por categoría, bilingüe y generada automáticamente a partir de sus ajustes predefinidos, su lista manual y el escaneo local."
+
+msgid "Reglages"
+msgstr "Ajustes"
+
+msgid "my_cookie | Mon outil | Mesure d'audience | 1 an | statistics"
+msgstr "my_cookie | Mi herramienta | Medición de audiencia | 1 año | statistics"
+
+msgid "Pratcom Connect : ce site est suspendu, ce contenu n'est pas affiché aux visiteurs."
+msgstr "Pratcom Connect: este sitio está suspendido; este contenido no se muestra a los visitantes."
+
+msgid "Pratcom Connect : site suspendu."
+msgstr "Pratcom Connect: sitio suspendido."
+
+msgid "Les modules Connect ne sont plus affichés aux visiteurs. Communiquez avec Pratcom Média pour rétablir le service."
+msgstr "Los módulos de Connect ya no se muestran a los visitantes. Comuníquese con Pratcom Média para restablecer el servicio."
+
+msgid "État du site"
+msgstr "Estado del sitio"
+
+msgid "Suspendu : les modules ne sont plus affichés aux visiteurs."
+msgstr "Suspendido: los módulos ya no se muestran a los visitantes."
+
+msgid "Connect Emplois"
+msgstr "Connect Emplois"
+
+msgid "Offres d'emploi publiées sur vos pages, avec fiches et données structurées pour Google."
+msgstr "Ofertas de empleo publicadas en sus páginas, con fichas y datos estructurados para Google."
+
+msgid "Privacy"
+msgstr "Privacy"
+
+msgid "Emplois"
+msgstr "Emplois"
+
+msgid "Titres à revoir (Google)"
+msgstr "Títulos por revisar (Google)"
+
+msgid "Aucun"
+msgstr "Ninguno"
+
+msgid "contient le lieu"
+msgstr "contiene la ubicación"
+
+msgid "contient le nom de l'entreprise"
+msgstr "contiene el nombre de la empresa"
+
+msgid "%1$s (%2$s) : %3$s"
+msgstr "%1$s (%2$s): %3$s"
+
+msgid "Google demande un titre de poste seul, sans lieu ni nom d'entreprise. Le site ne modifie pas le titre : corrigez-le au CRM si besoin."
+msgstr "Google requiere únicamente el título del puesto, sin ubicación ni nombre de la empresa. El sitio no modifica el título: corríjalo en el CRM si es necesario."

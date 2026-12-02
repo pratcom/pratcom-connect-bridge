@@ -12,14 +12,14 @@
       "blockedByDefault": true,
       "description": {
         "fr": "Mesure d'audience du site (pages visitées, provenance, durée des visites).",
-        "en": "Site audience measurement (pages visited, traffic source, visit duration)."
+        "en": "Site audience measurement (pages visited, traffic source, visit duration).", "es": "Medición de audiencia del sitio (páginas visitadas, origen del tráfico, duración de la visita)."
       },
       "detect": { "plugins": ["google-site-kit/google-site-kit.php"] },
       "blocking": { "scriptPatterns": ["googletagmanager.com/gtag/js", "google-analytics.com"] },
       "cookies": [
-        { "name": "_ga", "expiry": { "fr": "2 ans", "en": "2 years" }, "thirdParty": false, "description": { "fr": "Distingue les visiteurs de façon anonyme.", "en": "Distinguishes visitors anonymously." } },
-        { "name": "_ga_*", "expiry": { "fr": "2 ans", "en": "2 years" }, "thirdParty": false, "description": { "fr": "Conserve l'état de la session de mesure.", "en": "Persists measurement session state." } },
-        { "name": "_gid", "expiry": { "fr": "24 heures", "en": "24 hours" }, "thirdParty": false, "description": { "fr": "Distingue les visiteurs (courte durée).", "en": "Distinguishes visitors (short-lived)." } }
+        { "name": "_ga", "expiry": { "fr": "2 ans", "en": "2 years", "es": "2 años" }, "thirdParty": false, "description": { "fr": "Distingue les visiteurs de façon anonyme.", "en": "Distinguishes visitors anonymously.", "es": "Distingue a los visitantes de forma anónima." } },
+        { "name": "_ga_*", "expiry": { "fr": "2 ans", "en": "2 years", "es": "2 años" }, "thirdParty": false, "description": { "fr": "Conserve l'état de la session de mesure.", "en": "Persists measurement session state.", "es": "Conserva el estado de la sesión de medición." } },
+        { "name": "_gid", "expiry": { "fr": "24 heures", "en": "24 hours", "es": "24 horas" }, "thirdParty": false, "description": { "fr": "Distingue les visiteurs (courte durée).", "en": "Distinguishes visitors (short-lived).", "es": "Distingue a los visitantes (duración breve)." } }
       ]
     },
     {
@@ -31,7 +31,7 @@
       "blockedByDefault": true,
       "description": {
         "fr": "Conteneur de balises : peut charger n'importe quel outil de mesure ou de publicité. Classé marketing par prudence.",
-        "en": "Tag container: can load any measurement or advertising tool. Classified as marketing as a precaution."
+        "en": "Tag container: can load any measurement or advertising tool. Classified as marketing as a precaution.", "es": "Contenedor de etiquetas: puede cargar cualquier herramienta de medición o publicidad. Se clasifica como marketing por precaución."
       },
       "detect": { "plugins": ["google-site-kit/google-site-kit.php"] },
       "blocking": { "scriptPatterns": ["googletagmanager.com/gtm.js"] },
@@ -46,14 +46,14 @@
       "blockedByDefault": true,
       "description": {
         "fr": "Suivi des conversions publicitaires et remarketing Google.",
-        "en": "Google ad conversion tracking and remarketing."
+        "en": "Google ad conversion tracking and remarketing.", "es": "Seguimiento de conversiones publicitarias y remarketing de Google."
       },
       "detect": { "plugins": [] },
       "blocking": { "scriptPatterns": ["googleadservices.com", "doubleclick.net", "googlesyndication.com"] },
       "cookies": [
-        { "name": "_gcl_au", "expiry": { "fr": "3 mois", "en": "3 months" }, "thirdParty": false, "description": { "fr": "Attribution des conversions publicitaires.", "en": "Ad conversion attribution." } },
-        { "name": "IDE", "expiry": { "fr": "13 mois", "en": "13 months" }, "thirdParty": true, "description": { "fr": "Publicité ciblée DoubleClick.", "en": "DoubleClick targeted advertising." } },
-        { "name": "test_cookie", "expiry": { "fr": "15 minutes", "en": "15 minutes" }, "thirdParty": true, "description": { "fr": "Vérifie si le navigateur accepte les témoins.", "en": "Checks whether the browser accepts cookies." } }
+        { "name": "_gcl_au", "expiry": { "fr": "3 mois", "en": "3 months", "es": "3 meses" }, "thirdParty": false, "description": { "fr": "Attribution des conversions publicitaires.", "en": "Ad conversion attribution.", "es": "Atribución de conversiones publicitarias." } },
+        { "name": "IDE", "expiry": { "fr": "13 mois", "en": "13 months", "es": "13 meses" }, "thirdParty": true, "description": { "fr": "Publicité ciblée DoubleClick.", "en": "DoubleClick targeted advertising.", "es": "Publicidad dirigida de DoubleClick." } },
+        { "name": "test_cookie", "expiry": { "fr": "15 minutes", "en": "15 minutes", "es": "15 minutos" }, "thirdParty": true, "description": { "fr": "Vérifie si le navigateur accepte les témoins.", "en": "Checks whether the browser accepts cookies.", "es": "Verifica si el navegador acepta cookies." } }
       ]
     },
     {
@@ -65,13 +65,13 @@
       "blockedByDefault": true,
       "description": {
         "fr": "Suivi des conversions et remarketing Facebook/Instagram.",
-        "en": "Facebook/Instagram conversion tracking and remarketing."
+        "en": "Facebook/Instagram conversion tracking and remarketing.", "es": "Seguimiento de conversiones y remarketing de Facebook/Instagram."
       },
       "detect": { "plugins": ["official-facebook-pixel/facebook-for-wordpress.php", "facebook-for-woocommerce/facebook-for-woocommerce.php"] },
       "blocking": { "scriptPatterns": ["connect.facebook.net"] },
       "cookies": [
-        { "name": "_fbp", "expiry": { "fr": "3 mois", "en": "3 months" }, "thirdParty": false, "description": { "fr": "Identifie les navigateurs pour la publicité.", "en": "Identifies browsers for advertising." } },
-        { "name": "_fbc", "expiry": { "fr": "3 mois", "en": "3 months" }, "thirdParty": false, "description": { "fr": "Mémorise le clic publicitaire d'origine.", "en": "Stores the originating ad click." } }
+        { "name": "_fbp", "expiry": { "fr": "3 mois", "en": "3 months", "es": "3 meses" }, "thirdParty": false, "description": { "fr": "Identifie les navigateurs pour la publicité.", "en": "Identifies browsers for advertising.", "es": "Identifica los navegadores con fines publicitarios." } },
+        { "name": "_fbc", "expiry": { "fr": "3 mois", "en": "3 months", "es": "3 meses" }, "thirdParty": false, "description": { "fr": "Mémorise le clic publicitaire d'origine.", "en": "Stores the originating ad click.", "es": "Almacena el clic en el anuncio de origen." } }
       ]
     },
     {
@@ -83,13 +83,13 @@
       "blockedByDefault": true,
       "description": {
         "fr": "Extension WordPress qui installe Google Analytics : mêmes témoins que GA4.",
-        "en": "WordPress plugin that installs Google Analytics: same cookies as GA4."
+        "en": "WordPress plugin that installs Google Analytics: same cookies as GA4.", "es": "Plugin de WordPress que instala Google Analytics: utiliza las mismas cookies que GA4."
       },
       "detect": { "plugins": ["google-analytics-for-wordpress/googleanalytics.php", "google-analytics-premium/googleanalytics-premium.php"] },
       "blocking": { "scriptPatterns": ["googletagmanager.com/gtag/js", "google-analytics.com"] },
       "cookies": [
-        { "name": "_ga", "expiry": { "fr": "2 ans", "en": "2 years" }, "thirdParty": false, "description": { "fr": "Distingue les visiteurs de façon anonyme.", "en": "Distinguishes visitors anonymously." } },
-        { "name": "_ga_*", "expiry": { "fr": "2 ans", "en": "2 years" }, "thirdParty": false, "description": { "fr": "Conserve l'état de la session de mesure.", "en": "Persists measurement session state." } }
+        { "name": "_ga", "expiry": { "fr": "2 ans", "en": "2 years", "es": "2 años" }, "thirdParty": false, "description": { "fr": "Distingue les visiteurs de façon anonyme.", "en": "Distinguishes visitors anonymously.", "es": "Distingue a los visitantes de forma anónima." } },
+        { "name": "_ga_*", "expiry": { "fr": "2 ans", "en": "2 years", "es": "2 años" }, "thirdParty": false, "description": { "fr": "Conserve l'état de la session de mesure.", "en": "Persists measurement session state.", "es": "Conserva el estado de la sesión de medición." } }
       ]
     },
     {
@@ -101,13 +101,13 @@
       "blockedByDefault": true,
       "description": {
         "fr": "Statistiques de visite fournies par Jetpack (WordPress.com).",
-        "en": "Visit statistics provided by Jetpack (WordPress.com)."
+        "en": "Visit statistics provided by Jetpack (WordPress.com).", "es": "Estadísticas de visitas proporcionadas por Jetpack (WordPress.com)."
       },
       "detect": { "plugins": ["jetpack/jetpack.php"] },
       "blocking": { "scriptPatterns": ["stats.wp.com", "pixel.wp.com"] },
       "cookies": [
-        { "name": "tk_ai", "expiry": { "fr": "Session", "en": "Session" }, "thirdParty": false, "description": { "fr": "Identifiant anonyme de mesure.", "en": "Anonymous measurement identifier." } },
-        { "name": "tk_qs", "expiry": { "fr": "30 minutes", "en": "30 minutes" }, "thirdParty": false, "description": { "fr": "Mesure de session.", "en": "Session measurement." } }
+        { "name": "tk_ai", "expiry": { "fr": "Session", "en": "Session", "es": "Sesión" }, "thirdParty": false, "description": { "fr": "Identifiant anonyme de mesure.", "en": "Anonymous measurement identifier.", "es": "Identificador anónimo de medición." } },
+        { "name": "tk_qs", "expiry": { "fr": "30 minutes", "en": "30 minutes", "es": "30 minutos" }, "thirdParty": false, "description": { "fr": "Mesure de session.", "en": "Session measurement.", "es": "Medición de la sesión." } }
       ]
     },
     {
@@ -119,13 +119,13 @@
       "blockedByDefault": true,
       "description": {
         "fr": "Cartes de chaleur et enregistrements de sessions pour améliorer l'ergonomie.",
-        "en": "Heatmaps and session recordings to improve usability."
+        "en": "Heatmaps and session recordings to improve usability.", "es": "Mapas de calor y grabaciones de sesiones para mejorar la facilidad de uso."
       },
       "detect": { "plugins": ["hotjar/hotjar.php"] },
       "blocking": { "scriptPatterns": ["static.hotjar.com", "script.hotjar.com"] },
       "cookies": [
-        { "name": "_hjSessionUser_*", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": false, "description": { "fr": "Identifiant de visiteur Hotjar.", "en": "Hotjar visitor identifier." } },
-        { "name": "_hjSession_*", "expiry": { "fr": "30 minutes", "en": "30 minutes" }, "thirdParty": false, "description": { "fr": "Données de la session en cours.", "en": "Current session data." } }
+        { "name": "_hjSessionUser_*", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": false, "description": { "fr": "Identifiant de visiteur Hotjar.", "en": "Hotjar visitor identifier.", "es": "Identificador de visitante de Hotjar." } },
+        { "name": "_hjSession_*", "expiry": { "fr": "30 minutes", "en": "30 minutes", "es": "30 minutos" }, "thirdParty": false, "description": { "fr": "Données de la session en cours.", "en": "Current session data.", "es": "Datos de la sesión actual." } }
       ]
     },
     {
@@ -137,14 +137,14 @@
       "blockedByDefault": true,
       "description": {
         "fr": "Cartes de chaleur et enregistrements de sessions (Microsoft).",
-        "en": "Heatmaps and session recordings (Microsoft)."
+        "en": "Heatmaps and session recordings (Microsoft).", "es": "Mapas de calor y grabaciones de sesiones (Microsoft)."
       },
       "detect": { "plugins": ["microsoft-clarity/clarity.php"] },
       "blocking": { "scriptPatterns": ["clarity.ms"] },
       "cookies": [
-        { "name": "_clck", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": false, "description": { "fr": "Identifiant utilisateur Clarity.", "en": "Clarity user identifier." } },
-        { "name": "_clsk", "expiry": { "fr": "24 heures", "en": "24 hours" }, "thirdParty": false, "description": { "fr": "Regroupe les pages vues d'une session.", "en": "Groups page views of a session." } },
-        { "name": "MUID", "expiry": { "fr": "13 mois", "en": "13 months" }, "thirdParty": true, "description": { "fr": "Identifiant Microsoft inter-sites.", "en": "Cross-site Microsoft identifier." } }
+        { "name": "_clck", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": false, "description": { "fr": "Identifiant utilisateur Clarity.", "en": "Clarity user identifier.", "es": "Identificador de usuario de Clarity." } },
+        { "name": "_clsk", "expiry": { "fr": "24 heures", "en": "24 hours", "es": "24 horas" }, "thirdParty": false, "description": { "fr": "Regroupe les pages vues d'une session.", "en": "Groups page views of a session.", "es": "Agrupa las páginas vistas de una sesión." } },
+        { "name": "MUID", "expiry": { "fr": "13 mois", "en": "13 months", "es": "13 meses" }, "thirdParty": true, "description": { "fr": "Identifiant Microsoft inter-sites.", "en": "Cross-site Microsoft identifier.", "es": "Identificador de Microsoft entre sitios." } }
       ]
     },
     {
@@ -156,15 +156,15 @@
       "blockedByDefault": true,
       "description": {
         "fr": "Suivi des conversions et remarketing LinkedIn.",
-        "en": "LinkedIn conversion tracking and remarketing."
+        "en": "LinkedIn conversion tracking and remarketing.", "es": "Seguimiento de conversiones y remarketing de LinkedIn."
       },
       "detect": { "plugins": [] },
       "blocking": { "scriptPatterns": ["snap.licdn.com"] },
       "cookies": [
-        { "name": "bcookie", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": true, "description": { "fr": "Identifiant de navigateur LinkedIn.", "en": "LinkedIn browser identifier." } },
-        { "name": "li_gc", "expiry": { "fr": "6 mois", "en": "6 months" }, "thirdParty": true, "description": { "fr": "Mémorise le consentement LinkedIn.", "en": "Stores LinkedIn consent." } },
-        { "name": "lidc", "expiry": { "fr": "24 heures", "en": "24 hours" }, "thirdParty": true, "description": { "fr": "Routage réseau LinkedIn.", "en": "LinkedIn network routing." } },
-        { "name": "UserMatchHistory", "expiry": { "fr": "30 jours", "en": "30 days" }, "thirdParty": true, "description": { "fr": "Synchronisation publicitaire LinkedIn.", "en": "LinkedIn ads ID syncing." } }
+        { "name": "bcookie", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": true, "description": { "fr": "Identifiant de navigateur LinkedIn.", "en": "LinkedIn browser identifier.", "es": "Identificador de navegador de LinkedIn." } },
+        { "name": "li_gc", "expiry": { "fr": "6 mois", "en": "6 months", "es": "6 meses" }, "thirdParty": true, "description": { "fr": "Mémorise le consentement LinkedIn.", "en": "Stores LinkedIn consent.", "es": "Almacena el consentimiento de LinkedIn." } },
+        { "name": "lidc", "expiry": { "fr": "24 heures", "en": "24 hours", "es": "24 horas" }, "thirdParty": true, "description": { "fr": "Routage réseau LinkedIn.", "en": "LinkedIn network routing.", "es": "Enrutamiento de red de LinkedIn." } },
+        { "name": "UserMatchHistory", "expiry": { "fr": "30 jours", "en": "30 days", "es": "30 días" }, "thirdParty": true, "description": { "fr": "Synchronisation publicitaire LinkedIn.", "en": "LinkedIn ads ID syncing.", "es": "Sincronización publicitaria de LinkedIn." } }
       ]
     },
     {
@@ -176,12 +176,12 @@
       "blockedByDefault": true,
       "description": {
         "fr": "Suivi des conversions et remarketing TikTok.",
-        "en": "TikTok conversion tracking and remarketing."
+        "en": "TikTok conversion tracking and remarketing.", "es": "Seguimiento de conversiones y remarketing de TikTok."
       },
       "detect": { "plugins": [] },
       "blocking": { "scriptPatterns": ["analytics.tiktok.com"] },
       "cookies": [
-        { "name": "_ttp", "expiry": { "fr": "13 mois", "en": "13 months" }, "thirdParty": false, "description": { "fr": "Identifiant publicitaire TikTok.", "en": "TikTok advertising identifier." } }
+        { "name": "_ttp", "expiry": { "fr": "13 mois", "en": "13 months", "es": "13 meses" }, "thirdParty": false, "description": { "fr": "Identifiant publicitaire TikTok.", "en": "TikTok advertising identifier.", "es": "Identificador publicitario de TikTok." } }
       ]
     },
     {
@@ -193,13 +193,13 @@
       "blockedByDefault": true,
       "description": {
         "fr": "Les vidéos YouTube intégrées déposent des témoins publicitaires Google. Astuce : utiliser youtube-nocookie.com réduit le suivi.",
-        "en": "Embedded YouTube videos set Google advertising cookies. Tip: using youtube-nocookie.com reduces tracking."
+        "en": "Embedded YouTube videos set Google advertising cookies. Tip: using youtube-nocookie.com reduces tracking.", "es": "Los videos de YouTube integrados instalan cookies publicitarias de Google. Consejo: usar youtube-nocookie.com reduce el seguimiento."
       },
       "detect": { "plugins": [] },
       "blocking": { "scriptPatterns": ["youtube.com/iframe_api", "ytimg.com"], "iframePatterns": ["youtube.com/embed"] },
       "cookies": [
-        { "name": "VISITOR_INFO1_LIVE", "expiry": { "fr": "6 mois", "en": "6 months" }, "thirdParty": true, "description": { "fr": "Estime la bande passante et trace les visionnements.", "en": "Estimates bandwidth and tracks views." } },
-        { "name": "YSC", "expiry": { "fr": "Session", "en": "Session" }, "thirdParty": true, "description": { "fr": "Compteur de vues de la session.", "en": "Session view counter." } }
+        { "name": "VISITOR_INFO1_LIVE", "expiry": { "fr": "6 mois", "en": "6 months", "es": "6 meses" }, "thirdParty": true, "description": { "fr": "Estime la bande passante et trace les visionnements.", "en": "Estimates bandwidth and tracks views.", "es": "Estima el ancho de banda y registra las visualizaciones." } },
+        { "name": "YSC", "expiry": { "fr": "Session", "en": "Session", "es": "Sesión" }, "thirdParty": true, "description": { "fr": "Compteur de vues de la session.", "en": "Session view counter.", "es": "Contador de visualizaciones de la sesión." } }
       ]
     },
     {
@@ -211,12 +211,12 @@
       "blockedByDefault": true,
       "description": {
         "fr": "Les vidéos Vimeo intégrées déposent un témoin d'analyse.",
-        "en": "Embedded Vimeo videos set an analytics cookie."
+        "en": "Embedded Vimeo videos set an analytics cookie.", "es": "Los videos de Vimeo integrados instalan una cookie de análisis."
       },
       "detect": { "plugins": [] },
       "blocking": { "scriptPatterns": ["player.vimeo.com/api"], "iframePatterns": ["player.vimeo.com/video"] },
       "cookies": [
-        { "name": "vuid", "expiry": { "fr": "2 ans", "en": "2 years" }, "thirdParty": true, "description": { "fr": "Statistiques d'utilisation du lecteur Vimeo.", "en": "Vimeo player usage statistics." } }
+        { "name": "vuid", "expiry": { "fr": "2 ans", "en": "2 years", "es": "2 años" }, "thirdParty": true, "description": { "fr": "Statistiques d'utilisation du lecteur Vimeo.", "en": "Vimeo player usage statistics.", "es": "Estadísticas de uso del reproductor de Vimeo." } }
       ]
     },
     {
@@ -228,12 +228,12 @@
       "blockedByDefault": true,
       "description": {
         "fr": "Les cartes Google intégrées déposent des témoins publicitaires Google.",
-        "en": "Embedded Google Maps set Google advertising cookies."
+        "en": "Embedded Google Maps set Google advertising cookies.", "es": "Los mapas de Google Maps integrados instalan cookies publicitarias de Google."
       },
       "detect": { "plugins": [] },
       "blocking": { "scriptPatterns": ["maps.googleapis.com/maps/api"], "iframePatterns": ["google.com/maps/embed"] },
       "cookies": [
-        { "name": "NID", "expiry": { "fr": "6 mois", "en": "6 months" }, "thirdParty": true, "description": { "fr": "Préférences et publicité Google.", "en": "Google preferences and advertising." } }
+        { "name": "NID", "expiry": { "fr": "6 mois", "en": "6 months", "es": "6 meses" }, "thirdParty": true, "description": { "fr": "Préférences et publicité Google.", "en": "Google preferences and advertising.", "es": "Preferencias y publicidad de Google." } }
       ]
     },
     {
@@ -245,12 +245,12 @@
       "blockedByDefault": false,
       "description": {
         "fr": "Protection anti-robots des formulaires. Classé nécessaire (sécurité), non bloqué par défaut.",
-        "en": "Anti-bot protection for forms. Classified as necessary (security), not blocked by default."
+        "en": "Anti-bot protection for forms. Classified as necessary (security), not blocked by default.", "es": "Protección contra bots para formularios. Se clasifica como necesaria (seguridad) y no se bloquea de forma predeterminada."
       },
       "detect": { "plugins": ["google-captcha/google-captcha.php", "advanced-google-recaptcha/advanced-google-recaptcha.php"] },
       "blocking": { "scriptPatterns": ["google.com/recaptcha", "gstatic.com/recaptcha"] },
       "cookies": [
-        { "name": "_GRECAPTCHA", "expiry": { "fr": "6 mois", "en": "6 months" }, "thirdParty": true, "description": { "fr": "Analyse de risque anti-robots.", "en": "Anti-bot risk analysis." } }
+        { "name": "_GRECAPTCHA", "expiry": { "fr": "6 mois", "en": "6 months", "es": "6 meses" }, "thirdParty": true, "description": { "fr": "Analyse de risque anti-robots.", "en": "Anti-bot risk analysis.", "es": "Análisis de riesgo para la protección contra bots." } }
       ]
     },
     {
@@ -262,14 +262,14 @@
       "blockedByDefault": false,
       "description": {
         "fr": "Témoins fonctionnels de la boutique (panier, session). Nécessaires, non bloqués.",
-        "en": "Functional store cookies (cart, session). Necessary, not blocked."
+        "en": "Functional store cookies (cart, session). Necessary, not blocked.", "es": "Cookies funcionales de la tienda (carrito, sesión). Son necesarias y no se bloquean."
       },
       "detect": { "plugins": ["woocommerce/woocommerce.php"] },
       "blocking": { "scriptPatterns": [] },
       "cookies": [
-        { "name": "woocommerce_cart_hash", "expiry": { "fr": "Session", "en": "Session" }, "thirdParty": false, "description": { "fr": "Détecte les changements du panier.", "en": "Detects cart changes." } },
-        { "name": "woocommerce_items_in_cart", "expiry": { "fr": "Session", "en": "Session" }, "thirdParty": false, "description": { "fr": "Nombre d'articles au panier.", "en": "Number of items in cart." } },
-        { "name": "wp_woocommerce_session_*", "expiry": { "fr": "2 jours", "en": "2 days" }, "thirdParty": false, "description": { "fr": "Session de magasinage du visiteur.", "en": "Visitor shopping session." } }
+        { "name": "woocommerce_cart_hash", "expiry": { "fr": "Session", "en": "Session", "es": "Sesión" }, "thirdParty": false, "description": { "fr": "Détecte les changements du panier.", "en": "Detects cart changes.", "es": "Detecta cambios en el carrito." } },
+        { "name": "woocommerce_items_in_cart", "expiry": { "fr": "Session", "en": "Session", "es": "Sesión" }, "thirdParty": false, "description": { "fr": "Nombre d'articles au panier.", "en": "Number of items in cart.", "es": "Cantidad de artículos en el carrito." } },
+        { "name": "wp_woocommerce_session_*", "expiry": { "fr": "2 jours", "en": "2 days", "es": "2 días" }, "thirdParty": false, "description": { "fr": "Session de magasinage du visiteur.", "en": "Visitor shopping session.", "es": "Sesión de compra del visitante." } }
       ]
     },
     {
@@ -281,12 +281,12 @@
       "blockedByDefault": true,
       "description": {
         "fr": "Formulaires d'infolettre et suivi marketing Mailchimp.",
-        "en": "Mailchimp newsletter forms and marketing tracking."
+        "en": "Mailchimp newsletter forms and marketing tracking.", "es": "Formularios de boletines y seguimiento de marketing de Mailchimp."
       },
       "detect": { "plugins": ["mailchimp-for-wp/mailchimp-for-wp.php", "mailchimp-for-woocommerce/mailchimp-woocommerce.php"] },
       "blocking": { "scriptPatterns": ["chimpstatic.com", "list-manage.com"] },
       "cookies": [
-        { "name": "_mcid", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": false, "description": { "fr": "Identifiant marketing Mailchimp.", "en": "Mailchimp marketing identifier." } }
+        { "name": "_mcid", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": false, "description": { "fr": "Identifiant marketing Mailchimp.", "en": "Mailchimp marketing identifier.", "es": "Identificador de marketing de Mailchimp." } }
       ]
     },
     {
@@ -298,14 +298,14 @@
       "blockedByDefault": false,
       "description": {
         "fr": "WPML mémorise la langue choisie par le visiteur pour maintenir la navigation cohérente sur un site multilingue. Fonctionnel, non bloqué par défaut.",
-        "en": "WPML stores the visitor's chosen language to keep navigation consistent across a multilingual site. Functional, not blocked by default."
+        "en": "WPML stores the visitor's chosen language to keep navigation consistent across a multilingual site. Functional, not blocked by default.", "es": "WPML almacena el idioma elegido por el visitante para mantener una navegación coherente en un sitio multilingüe. Es funcional y no se bloquea de forma predeterminada."
       },
       "detect": { "plugins": ["sitepress-multilingual-cms/sitepress.php"] },
       "blocking": { "scriptPatterns": [] },
       "cookies": [
-        { "name": "wp-wpml_current_language", "expiry": { "fr": "Session", "en": "Session" }, "thirdParty": false, "description": { "fr": "Mémorise la langue active choisie par le visiteur.", "en": "Stores the visitor's currently active language." } },
-        { "name": "_icl_visitor_lang_js", "expiry": { "fr": "Paramétrable (défaut : 1 jour)", "en": "Configurable (default: 1 day)" }, "thirdParty": false, "description": { "fr": "Mémorise la langue détectée via redirection navigateur (si la redirection est activée).", "en": "Stores the language detected via browser redirect (if browser redirect is enabled)." } },
-        { "name": "wpml_browser_redirect_test", "expiry": { "fr": "Session", "en": "Session" }, "thirdParty": false, "description": { "fr": "Teste si les témoins sont activés dans le navigateur (cookie de détection, supprimé après).", "en": "Tests whether cookies are enabled in the browser (detection cookie, removed immediately after)." } }
+        { "name": "wp-wpml_current_language", "expiry": { "fr": "Session", "en": "Session", "es": "Sesión" }, "thirdParty": false, "description": { "fr": "Mémorise la langue active choisie par le visiteur.", "en": "Stores the visitor's currently active language.", "es": "Almacena el idioma activo elegido por el visitante." } },
+        { "name": "_icl_visitor_lang_js", "expiry": { "fr": "Paramétrable (défaut : 1 jour)", "en": "Configurable (default: 1 day)", "es": "Configurable (predeterminado: 1 día)" }, "thirdParty": false, "description": { "fr": "Mémorise la langue détectée via redirection navigateur (si la redirection est activée).", "en": "Stores the language detected via browser redirect (if browser redirect is enabled).", "es": "Almacena el idioma detectado mediante la redirección del navegador (si esta opción está activada)." } },
+        { "name": "wpml_browser_redirect_test", "expiry": { "fr": "Session", "en": "Session", "es": "Sesión" }, "thirdParty": false, "description": { "fr": "Teste si les témoins sont activés dans le navigateur (cookie de détection, supprimé après).", "en": "Tests whether cookies are enabled in the browser (detection cookie, removed immediately after).", "es": "Verifica si las cookies están habilitadas en el navegador (cookie de detección que se elimina inmediatamente después)." } }
       ]
     },
     {
@@ -317,15 +317,15 @@
       "blockedByDefault": true,
       "description": {
         "fr": "HubSpot dépose des témoins de suivi pour identifier les visiteurs entre les sessions, mesurer les conversions et activer le chat en direct.",
-        "en": "HubSpot sets tracking cookies to identify visitors across sessions, measure conversions, and enable live chat."
+        "en": "HubSpot sets tracking cookies to identify visitors across sessions, measure conversions, and enable live chat.", "es": "HubSpot instala cookies de seguimiento para identificar a los visitantes entre sesiones, medir conversiones y habilitar el chat en vivo."
       },
       "detect": { "plugins": ["leadin/leadin.php"] },
       "blocking": { "scriptPatterns": ["js.hs-scripts.com", "js.hsforms.net", "js.hscollectedforms.net", "js.hs-analytics.net", "js.usemessages.com"] },
       "cookies": [
-        { "name": "hubspotutk", "expiry": { "fr": "13 mois", "en": "13 months" }, "thirdParty": false, "description": { "fr": "Identifiant unique de visiteur utilisé pour la déduplication des contacts HubSpot.", "en": "Unique visitor identifier used for HubSpot contact deduplication." } },
-        { "name": "__hstc", "expiry": { "fr": "6 mois", "en": "6 months" }, "thirdParty": false, "description": { "fr": "Témoin de suivi principal HubSpot : identité, horodatages et compteur de sessions.", "en": "Main HubSpot tracking cookie: identity, timestamps, and session counter." } },
-        { "name": "__hssc", "expiry": { "fr": "30 minutes", "en": "30 minutes" }, "thirdParty": false, "description": { "fr": "Compte les pages vues dans la session pour la mesure de performance.", "en": "Counts page views within the session for performance measurement." } },
-        { "name": "__hssrc", "expiry": { "fr": "Session", "en": "Session" }, "thirdParty": false, "description": { "fr": "Détecte si le navigateur a été redémarré depuis la dernière visite.", "en": "Detects whether the browser was restarted since the last visit." } }
+        { "name": "hubspotutk", "expiry": { "fr": "13 mois", "en": "13 months", "es": "13 meses" }, "thirdParty": false, "description": { "fr": "Identifiant unique de visiteur utilisé pour la déduplication des contacts HubSpot.", "en": "Unique visitor identifier used for HubSpot contact deduplication.", "es": "Identificador único de visitante utilizado para evitar contactos duplicados en HubSpot." } },
+        { "name": "__hstc", "expiry": { "fr": "6 mois", "en": "6 months", "es": "6 meses" }, "thirdParty": false, "description": { "fr": "Témoin de suivi principal HubSpot : identité, horodatages et compteur de sessions.", "en": "Main HubSpot tracking cookie: identity, timestamps, and session counter.", "es": "Cookie principal de seguimiento de HubSpot: identidad, marcas de tiempo y contador de sesiones." } },
+        { "name": "__hssc", "expiry": { "fr": "30 minutes", "en": "30 minutes", "es": "30 minutos" }, "thirdParty": false, "description": { "fr": "Compte les pages vues dans la session pour la mesure de performance.", "en": "Counts page views within the session for performance measurement.", "es": "Cuenta las páginas vistas durante la sesión para medir el rendimiento." } },
+        { "name": "__hssrc", "expiry": { "fr": "Session", "en": "Session", "es": "Sesión" }, "thirdParty": false, "description": { "fr": "Détecte si le navigateur a été redémarré depuis la dernière visite.", "en": "Detects whether the browser was restarted since the last visit.", "es": "Detecta si el navegador se reinició desde la última visita." } }
       ]
     },
     {
@@ -337,12 +337,12 @@
       "blockedByDefault": false,
       "description": {
         "fr": "Cloudflare Turnstile est un CAPTCHA respectueux de la vie privée qui vérifie que le visiteur est humain sans tracer ses activités ni déposer de témoins tiers non nécessaires. Classé nécessaire (sécurité), non bloqué par défaut.",
-        "en": "Cloudflare Turnstile is a privacy-first CAPTCHA that verifies visitors are human without tracking activity or setting unnecessary third-party cookies. Classified as necessary (security), not blocked by default."
+        "en": "Cloudflare Turnstile is a privacy-first CAPTCHA that verifies visitors are human without tracking activity or setting unnecessary third-party cookies. Classified as necessary (security), not blocked by default.", "es": "Cloudflare Turnstile es un CAPTCHA que prioriza la privacidad y verifica que los visitantes sean personas sin rastrear su actividad ni instalar cookies de terceros innecesarias. Se clasifica como necesario (seguridad) y no se bloquea de forma predeterminada."
       },
       "detect": { "plugins": ["simple-cloudflare-turnstile/simple-cloudflare-turnstile.php", "cf-turnstile/cf-turnstile.php"] },
       "blocking": { "scriptPatterns": ["challenges.cloudflare.com/turnstile"] },
       "cookies": [
-        { "name": "__cf_bm", "expiry": { "fr": "30 minutes", "en": "30 minutes" }, "thirdParty": true, "description": { "fr": "Témoin de protection contre les bots (Cloudflare Bot Management). Contenu chiffré, traité uniquement par Cloudflare.", "en": "Bot protection cookie (Cloudflare Bot Management). Content is encrypted and processed only by Cloudflare." } }
+        { "name": "__cf_bm", "expiry": { "fr": "30 minutes", "en": "30 minutes", "es": "30 minutos" }, "thirdParty": true, "description": { "fr": "Témoin de protection contre les bots (Cloudflare Bot Management). Contenu chiffré, traité uniquement par Cloudflare.", "en": "Bot protection cookie (Cloudflare Bot Management). Content is encrypted and processed only by Cloudflare.", "es": "Cookie de protección contra bots (Cloudflare Bot Management). Su contenido está cifrado y solo Cloudflare lo procesa." } }
       ]
     },
     {
@@ -354,7 +354,7 @@
       "blockedByDefault": true,
       "description": {
         "fr": "Le widget de prise de rendez-vous Calendly dépose des témoins dès son chargement, avant toute interaction du visiteur. Bloqué par défaut jusqu'au consentement.",
-        "en": "The Calendly booking widget sets cookies as soon as it loads, before any visitor interaction. Blocked by default until consent."
+        "en": "The Calendly booking widget sets cookies as soon as it loads, before any visitor interaction. Blocked by default until consent.", "es": "El widget de reservas de Calendly instala cookies en cuanto se carga, antes de cualquier interacción del visitante. Se bloquea de forma predeterminada hasta obtener el consentimiento."
       },
       "detect": { "plugins": [] },
       "blocking": {
@@ -362,9 +362,9 @@
         "iframePatterns": ["calendly.com/"]
       },
       "cookies": [
-        { "name": "_calendly_session", "expiry": { "fr": "Session", "en": "Session" }, "thirdParty": true, "description": { "fr": "Gère la session de réservation du visiteur sur calendly.com.", "en": "Manages the visitor's booking session on calendly.com." } },
-        { "name": "ajs_anonymous_id", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": true, "description": { "fr": "Identifiant anonyme Segment Analytics utilisé par Calendly pour mesurer l'utilisation.", "en": "Segment Analytics anonymous identifier used by Calendly to measure usage." } },
-        { "name": "__cf_bm (calendly.com)", "expiry": { "fr": "30 minutes", "en": "30 minutes" }, "thirdParty": true, "description": { "fr": "Témoin de protection contre les bots Cloudflare déposé par calendly.com.", "en": "Cloudflare bot protection cookie set by calendly.com." } }
+        { "name": "_calendly_session", "expiry": { "fr": "Session", "en": "Session", "es": "Sesión" }, "thirdParty": true, "description": { "fr": "Gère la session de réservation du visiteur sur calendly.com.", "en": "Manages the visitor's booking session on calendly.com.", "es": "Administra la sesión de reserva del visitante en calendly.com." } },
+        { "name": "ajs_anonymous_id", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": true, "description": { "fr": "Identifiant anonyme Segment Analytics utilisé par Calendly pour mesurer l'utilisation.", "en": "Segment Analytics anonymous identifier used by Calendly to measure usage.", "es": "Identificador anónimo de Segment Analytics utilizado por Calendly para medir el uso." } },
+        { "name": "__cf_bm (calendly.com)", "expiry": { "fr": "30 minutes", "en": "30 minutes", "es": "30 minutos" }, "thirdParty": true, "description": { "fr": "Témoin de protection contre les bots Cloudflare déposé par calendly.com.", "en": "Cloudflare bot protection cookie set by calendly.com.", "es": "Cookie de protección contra bots de Cloudflare instalada por calendly.com." } }
       ]
     },
     {
@@ -377,12 +377,12 @@
       "_source": "https://www.wordfence.com/help/general-data-protection-regulation/, https://cookiedatabase.org/cookie/wordfence/wfwaf-authcookie/",
       "description": {
         "fr": "Extension de sécurité WordPress. Dépose un témoin d'authentification WAF pour les utilisateurs connectés afin d'ajuster les règles du pare-feu. Classé nécessaire (sécurité), non bloqué par défaut. Note : le témoin wordfence_verifiedHuman est obsolète depuis les versions récentes de Wordfence.",
-        "en": "WordPress security plugin. Sets a WAF authentication cookie for logged-in users to adjust firewall rules. Classified as necessary (security), not blocked by default. Note: the wordfence_verifiedHuman cookie is obsolete in recent Wordfence versions."
+        "en": "WordPress security plugin. Sets a WAF authentication cookie for logged-in users to adjust firewall rules. Classified as necessary (security), not blocked by default. Note: the wordfence_verifiedHuman cookie is obsolete in recent Wordfence versions.", "es": "Plugin de seguridad de WordPress. Instala una cookie de autenticación WAF para los usuarios conectados a fin de ajustar las reglas del firewall. Se clasifica como necesario (seguridad) y no se bloquea de forma predeterminada. Nota: la cookie wordfence_verifiedHuman está obsoleta en las versiones recientes de Wordfence."
       },
       "detect": { "plugins": ["wordfence/wordfence.php"] },
       "blocking": { "scriptPatterns": [] },
       "cookies": [
-        { "name": "wfwaf-authcookie-*", "expiry": { "fr": "Session / durée session WP", "en": "Session / WP session duration" }, "thirdParty": false, "description": { "fr": "Permet au pare-feu Wordfence d'identifier les utilisateurs connectés et d'ajuster les règles de filtrage en conséquence.", "en": "Allows the Wordfence firewall to identify logged-in users and adjust filtering rules accordingly." } }
+        { "name": "wfwaf-authcookie-*", "expiry": { "fr": "Session / durée session WP", "en": "Session / WP session duration", "es": "Sesión / duración de la sesión de WP" }, "thirdParty": false, "description": { "fr": "Permet au pare-feu Wordfence d'identifier les utilisateurs connectés et d'ajuster les règles de filtrage en conséquence.", "en": "Allows the Wordfence firewall to identify logged-in users and adjust filtering rules accordingly.", "es": "Permite que el firewall de Wordfence identifique a los usuarios conectados y ajuste las reglas de filtrado según corresponda." } }
       ]
     },
     {
@@ -395,12 +395,12 @@
       "_source": "https://cookiedatabase.org/cookie/polylang/pll_language/, https://polylang.pro/documentation/support/faq/",
       "description": {
         "fr": "Extension multilingue WordPress. Mémorise la langue choisie par le visiteur. Fonctionnel, non bloqué par défaut.",
-        "en": "WordPress multilingual plugin. Stores the visitor's chosen language. Functional, not blocked by default."
+        "en": "WordPress multilingual plugin. Stores the visitor's chosen language. Functional, not blocked by default.", "es": "Plugin multilingüe de WordPress. Almacena el idioma elegido por el visitante. Es funcional y no se bloquea de forma predeterminada."
       },
       "detect": { "plugins": ["polylang/polylang.php", "polylang-pro/polylang.php"] },
       "blocking": { "scriptPatterns": [] },
       "cookies": [
-        { "name": "pll_language", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": false, "description": { "fr": "Mémorise la préférence de langue du visiteur pour maintenir une navigation cohérente.", "en": "Stores the visitor's language preference to maintain consistent navigation." } }
+        { "name": "pll_language", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": false, "description": { "fr": "Mémorise la préférence de langue du visiteur pour maintenir une navigation cohérente.", "en": "Stores the visitor's language preference to maintain consistent navigation.", "es": "Almacena la preferencia de idioma del visitante para mantener una navegación coherente." } }
       ]
     },
     {
@@ -413,14 +413,14 @@
       "_source": "https://developer.wordpress.org/reference/functions/wp_set_comment_cookies/, https://developer.wordpress.org/advanced-administration/wordpress/cookies/",
       "description": {
         "fr": "WordPress core mémorise le nom, l'e-mail et l'URL d'un visiteur dans des témoins après la soumission d'un commentaire (si la case « Enregistrer mes informations » est cochée). Déposés sur action explicite de l'utilisateur, non bloqués par défaut.",
-        "en": "WordPress core stores a visitor's name, email and URL in cookies after comment submission (if 'Save my info' is checked). Set on explicit user action, not blocked by default."
+        "en": "WordPress core stores a visitor's name, email and URL in cookies after comment submission (if 'Save my info' is checked). Set on explicit user action, not blocked by default.", "es": "WordPress almacena el nombre, el correo electrónico y la URL del visitante en cookies después de enviar un comentario (si se selecciona «Guardar mi información»). Se instalan por una acción explícita del usuario y no se bloquean de forma predeterminada."
       },
       "detect": { "plugins": [] },
       "blocking": { "scriptPatterns": [] },
       "cookies": [
-        { "name": "comment_author_*", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": false, "description": { "fr": "Nom du commentateur (prérempli au prochain commentaire).", "en": "Commenter's name (pre-filled on next comment)." } },
-        { "name": "comment_author_email_*", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": false, "description": { "fr": "Adresse e-mail du commentateur (préremplie).", "en": "Commenter's email address (pre-filled)." } },
-        { "name": "comment_author_url_*", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": false, "description": { "fr": "URL du site web du commentateur (préremplie).", "en": "Commenter's website URL (pre-filled)." } }
+        { "name": "comment_author_*", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": false, "description": { "fr": "Nom du commentateur (prérempli au prochain commentaire).", "en": "Commenter's name (pre-filled on next comment).", "es": "Nombre del autor del comentario (se completa automáticamente en el siguiente comentario)." } },
+        { "name": "comment_author_email_*", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": false, "description": { "fr": "Adresse e-mail du commentateur (préremplie).", "en": "Commenter's email address (pre-filled).", "es": "Correo electrónico del autor del comentario (se completa automáticamente)." } },
+        { "name": "comment_author_url_*", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": false, "description": { "fr": "URL du site web du commentateur (préremplie).", "en": "Commenter's website URL (pre-filled).", "es": "URL del sitio web del autor del comentario (se completa automáticamente)." } }
       ]
     },
     {
@@ -433,7 +433,7 @@
       "_source": "https://smashballoon.com/gdpr-and-our-plugins/, https://smashballoon.com/doc/custom-facebook-feed-gdpr-compliance/",
       "description": {
         "fr": "Smash Balloon affiche des flux Facebook, Instagram ou Twitter/X. Lorsque les widgets sociaux natifs (bouton J'aime, Partager) sont activés, ils chargent des scripts Meta ou X qui déposent des témoins de suivi tiers. Le mode GDPR du plugin bloque ces requêtes tierces.",
-        "en": "Smash Balloon displays Facebook, Instagram, or Twitter/X feeds. When native social widgets (Like, Share) are enabled, they load Meta or X scripts that set third-party tracking cookies. The plugin's GDPR mode blocks these third-party requests."
+        "en": "Smash Balloon displays Facebook, Instagram, or Twitter/X feeds. When native social widgets (Like, Share) are enabled, they load Meta or X scripts that set third-party tracking cookies. The plugin's GDPR mode blocks these third-party requests.", "es": "Smash Balloon muestra contenidos de Facebook, Instagram o Twitter/X. Cuando se activan los widgets sociales nativos (Me gusta, Compartir), cargan scripts de Meta o X que instalan cookies de seguimiento de terceros. El modo GDPR del plugin bloquea estas solicitudes a terceros."
       },
       "detect": {
         "plugins": [
@@ -448,7 +448,7 @@
         "iframePatterns": ["facebook.com/plugins"]
       },
       "cookies": [
-        { "name": "_fbp", "expiry": { "fr": "3 mois (widgets Facebook actifs)", "en": "3 months (active Facebook widgets)" }, "thirdParty": true, "description": { "fr": "Identifiant navigateur Facebook déposé par les widgets sociaux Meta, pas par Smash Balloon lui-même.", "en": "Facebook browser identifier set by Meta social widgets, not by Smash Balloon itself." } }
+        { "name": "_fbp", "expiry": { "fr": "3 mois (widgets Facebook actifs)", "en": "3 months (active Facebook widgets)", "es": "3 meses (widgets de Facebook activos)" }, "thirdParty": true, "description": { "fr": "Identifiant navigateur Facebook déposé par les widgets sociaux Meta, pas par Smash Balloon lui-même.", "en": "Facebook browser identifier set by Meta social widgets, not by Smash Balloon itself.", "es": "Identificador de navegador de Facebook instalado por los widgets sociales de Meta, no por Smash Balloon." } }
       ]
     },
     {
@@ -461,14 +461,14 @@
       "_source": "https://wpdiscuz.com/docs/wpdiscuz-7/privacy-and-gdpr/cookies/",
       "description": {
         "fr": "Système de commentaires avancé pour WordPress. Mémorise l'identité du commentateur (nom, e-mail, URL) et un nonce de formulaire. Fonctionnel, non bloqué par défaut. Durée configurable par l'administrateur.",
-        "en": "Advanced comment system for WordPress. Stores commenter identity (name, email, URL) and a form nonce. Functional, not blocked by default. Lifetime configurable by administrator."
+        "en": "Advanced comment system for WordPress. Stores commenter identity (name, email, URL) and a form nonce. Functional, not blocked by default. Lifetime configurable by administrator.", "es": "Sistema avanzado de comentarios para WordPress. Almacena la identidad del autor del comentario (nombre, correo electrónico, URL) y un nonce de formulario. Es funcional y no se bloquea de forma predeterminada. El administrador puede configurar su duración."
       },
       "detect": { "plugins": ["wpdiscuz/class.WpdiscuzCore.php"] },
       "blocking": { "scriptPatterns": [] },
       "cookies": [
-        { "name": "comment_author_*", "expiry": { "fr": "Configurable (défaut : illimité)", "en": "Configurable (default: unlimited)" }, "thirdParty": false, "description": { "fr": "Nom du commentateur (prérempli).", "en": "Commenter's name (pre-filled)." } },
-        { "name": "comment_author_email_*", "expiry": { "fr": "Configurable (défaut : illimité)", "en": "Configurable (default: unlimited)" }, "thirdParty": false, "description": { "fr": "Adresse e-mail du commentateur (préremplie).", "en": "Commenter's email address (pre-filled)." } },
-        { "name": "wpdiscuz_nonce_*", "expiry": { "fr": "Session", "en": "Session" }, "thirdParty": false, "description": { "fr": "Nonce de sécurité pour la soumission du formulaire de commentaires wpDiscuz.", "en": "Security nonce for wpDiscuz comment form submission." } }
+        { "name": "comment_author_*", "expiry": { "fr": "Configurable (défaut : illimité)", "en": "Configurable (default: unlimited)", "es": "Configurable (predeterminado: sin límite)" }, "thirdParty": false, "description": { "fr": "Nom du commentateur (prérempli).", "en": "Commenter's name (pre-filled).", "es": "Nombre del autor del comentario (se completa automáticamente)." } },
+        { "name": "comment_author_email_*", "expiry": { "fr": "Configurable (défaut : illimité)", "en": "Configurable (default: unlimited)", "es": "Configurable (predeterminado: sin límite)" }, "thirdParty": false, "description": { "fr": "Adresse e-mail du commentateur (préremplie).", "en": "Commenter's email address (pre-filled).", "es": "Correo electrónico del autor del comentario (se completa automáticamente)." } },
+        { "name": "wpdiscuz_nonce_*", "expiry": { "fr": "Session", "en": "Session", "es": "Sesión" }, "thirdParty": false, "description": { "fr": "Nonce de sécurité pour la soumission du formulaire de commentaires wpDiscuz.", "en": "Security nonce for wpDiscuz comment form submission.", "es": "Nonce de seguridad para el envío del formulario de comentarios de wpDiscuz." } }
       ]
     },
     {
@@ -481,12 +481,12 @@
       "_source": "https://translatepress.com/docs/frequently-asked-questions/, https://cookiedatabase.org/service/translatepress/",
       "description": {
         "fr": "Extension de traduction WordPress. Mémorise la langue choisie par le visiteur pour maintenir la navigation cohérente. Fonctionnel, non bloqué par défaut.",
-        "en": "WordPress translation plugin. Stores the visitor's chosen language to maintain consistent navigation. Functional, not blocked by default."
+        "en": "WordPress translation plugin. Stores the visitor's chosen language to maintain consistent navigation. Functional, not blocked by default.", "es": "Plugin de traducción de WordPress. Almacena el idioma elegido por el visitante para mantener una navegación coherente. Es funcional y no se bloquea de forma predeterminada."
       },
       "detect": { "plugins": ["translatepress-multilingual/index.php"] },
       "blocking": { "scriptPatterns": [] },
       "cookies": [
-        { "name": "trp_language", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": false, "description": { "fr": "Mémorise la préférence de langue du visiteur pour la session suivante.", "en": "Stores the visitor's language preference for the next session." } }
+        { "name": "trp_language", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": false, "description": { "fr": "Mémorise la préférence de langue du visiteur pour la session suivante.", "en": "Stores the visitor's language preference for the next session.", "es": "Almacena la preferencia de idioma del visitante para la siguiente sesión." } }
       ]
     },
     {
@@ -499,7 +499,7 @@
       "_source": "https://cookiedatabase.org/cookie/spotify/sp_t/, https://cookiedatabase.org/cookie/spotify/sp_landing/, https://www.spotify.com/us/legal/cookies-policy/",
       "description": {
         "fr": "Le lecteur audio Spotify intégré dépose des témoins d'analyse dès son chargement, avant toute interaction du visiteur. Bloqué par défaut jusqu'au consentement.",
-        "en": "The embedded Spotify audio player sets analytics cookies as soon as it loads, before any visitor interaction. Blocked by default until consent."
+        "en": "The embedded Spotify audio player sets analytics cookies as soon as it loads, before any visitor interaction. Blocked by default until consent.", "es": "El reproductor de audio de Spotify integrado instala cookies de análisis en cuanto se carga, antes de cualquier interacción del visitante. Se bloquea de forma predeterminada hasta obtener el consentimiento."
       },
       "detect": { "plugins": [] },
       "blocking": {
@@ -507,8 +507,8 @@
         "iframePatterns": ["open.spotify.com/embed"]
       },
       "cookies": [
-        { "name": "sp_t", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": true, "description": { "fr": "Mesure l'interaction de l'utilisateur avec le contenu audio Spotify intégré.", "en": "Measures user interaction with the embedded Spotify audio content." } },
-        { "name": "sp_landing", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": true, "description": { "fr": "Mesure la page de destination pour l'attribution Spotify.", "en": "Tracks the landing page for Spotify attribution." } }
+        { "name": "sp_t", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": true, "description": { "fr": "Mesure l'interaction de l'utilisateur avec le contenu audio Spotify intégré.", "en": "Measures user interaction with the embedded Spotify audio content.", "es": "Mide la interacción del usuario con el contenido de audio de Spotify integrado." } },
+        { "name": "sp_landing", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": true, "description": { "fr": "Mesure la page de destination pour l'attribution Spotify.", "en": "Tracks the landing page for Spotify attribution.", "es": "Registra la página de destino para la atribución de Spotify." } }
       ]
     },
     {
@@ -521,16 +521,16 @@
       "_source": "https://help.pinterest.com/en/business/article/pinterest-tag-parameters-and-cookies, https://policy.pinterest.com/en/cookies",
       "description": {
         "fr": "Pixel de suivi Pinterest pour le remarketing et les conversions publicitaires.",
-        "en": "Pinterest tracking pixel for remarketing and advertising conversion tracking."
+        "en": "Pinterest tracking pixel for remarketing and advertising conversion tracking.", "es": "Píxel de seguimiento de Pinterest para remarketing y seguimiento de conversiones publicitarias."
       },
       "detect": { "plugins": [] },
       "blocking": {
         "scriptPatterns": ["ct.pinterest.com", "assets.pinterest.com/js/pinit.js", "s.pinimg.com/ct"]
       },
       "cookies": [
-        { "name": "_pinterest_ct_ua", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": true, "description": { "fr": "Identifiant navigateur Pinterest (équivalent tiers de _pin_unauth).", "en": "Pinterest browser identifier (third-party equivalent of _pin_unauth)." } },
-        { "name": "_epik", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": false, "description": { "fr": "Paramètre de clic publicitaire Pinterest mis en cache pour l'attribution des conversions.", "en": "Pinterest ad click parameter cached for conversion attribution." } },
-        { "name": "_derived_epik", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": false, "description": { "fr": "Résultat de correspondance améliorée Pinterest mis en cache pour les pages suivantes.", "en": "Pinterest enhanced match result cached for future pages." } }
+        { "name": "_pinterest_ct_ua", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": true, "description": { "fr": "Identifiant navigateur Pinterest (équivalent tiers de _pin_unauth).", "en": "Pinterest browser identifier (third-party equivalent of _pin_unauth).", "es": "Identificador de navegador de Pinterest (equivalente de terceros de _pin_unauth)." } },
+        { "name": "_epik", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": false, "description": { "fr": "Paramètre de clic publicitaire Pinterest mis en cache pour l'attribution des conversions.", "en": "Pinterest ad click parameter cached for conversion attribution.", "es": "Parámetro de clic publicitario de Pinterest almacenado en caché para la atribución de conversiones." } },
+        { "name": "_derived_epik", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": false, "description": { "fr": "Résultat de correspondance améliorée Pinterest mis en cache pour les pages suivantes.", "en": "Pinterest enhanced match result cached for future pages.", "es": "Resultado de coincidencia mejorada de Pinterest almacenado en caché para las páginas siguientes." } }
       ]
     },
     {
@@ -543,13 +543,13 @@
       "_source": "https://docs.stripe.com/js/appendix/cookies, https://cookiedatabase.org/cookie/stripe/__stripe_mid/, https://cookiedatabase.org/cookie/stripe/__stripe_sid/",
       "description": {
         "fr": "Stripe.js dépose des témoins pour sécuriser le traitement du paiement et détecter les activités frauduleuses. Classé nécessaire (paiement), non bloqué par défaut.",
-        "en": "Stripe.js sets cookies to secure payment processing and detect fraudulent activity. Classified as necessary (payment), not blocked by default."
+        "en": "Stripe.js sets cookies to secure payment processing and detect fraudulent activity. Classified as necessary (payment), not blocked by default.", "es": "Stripe.js instala cookies para proteger el procesamiento del pago y detectar actividades fraudulentas. Se clasifica como necesario (pago) y no se bloquea de forma predeterminada."
       },
       "detect": { "plugins": ["woocommerce-gateway-stripe/woocommerce-gateway-stripe.php"] },
       "blocking": { "scriptPatterns": ["js.stripe.com"] },
       "cookies": [
-        { "name": "__stripe_mid", "expiry": { "fr": "1 an", "en": "1 year" }, "thirdParty": true, "description": { "fr": "Identifiant machine Stripe pour la prévention des fraudes.", "en": "Stripe machine identifier for fraud prevention." } },
-        { "name": "__stripe_sid", "expiry": { "fr": "30 minutes", "en": "30 minutes" }, "thirdParty": true, "description": { "fr": "Identifiant de session Stripe, déposé au démarrage du processus de paiement.", "en": "Stripe session identifier, set at the start of the payment process." } }
+        { "name": "__stripe_mid", "expiry": { "fr": "1 an", "en": "1 year", "es": "1 año" }, "thirdParty": true, "description": { "fr": "Identifiant machine Stripe pour la prévention des fraudes.", "en": "Stripe machine identifier for fraud prevention.", "es": "Identificador de dispositivo de Stripe para la prevención de fraudes." } },
+        { "name": "__stripe_sid", "expiry": { "fr": "30 minutes", "en": "30 minutes", "es": "30 minutos" }, "thirdParty": true, "description": { "fr": "Identifiant de session Stripe, déposé au démarrage du processus de paiement.", "en": "Stripe session identifier, set at the start of the payment process.", "es": "Identificador de sesión de Stripe, instalado al iniciar el proceso de pago." } }
       ]
     },
     {
@@ -562,14 +562,14 @@
       "_source": "https://www.paypal.com/us/legalhub/paypal/cookie-full, https://developer.paypal.com/sdk/js/",
       "description": {
         "fr": "Le SDK PayPal dépose des témoins dès le chargement des boutons de paiement, avant toute interaction. Classé nécessaire (paiement), non bloqué par défaut.",
-        "en": "The PayPal SDK sets cookies as soon as payment buttons load, before any interaction. Classified as necessary (payment), not blocked by default."
+        "en": "The PayPal SDK sets cookies as soon as payment buttons load, before any interaction. Classified as necessary (payment), not blocked by default.", "es": "El SDK de PayPal instala cookies en cuanto se cargan los botones de pago, antes de cualquier interacción. Se clasifica como necesario (pago) y no se bloquea de forma predeterminada."
       },
       "detect": { "plugins": ["woocommerce-paypal-payments/woocommerce-paypal-payments.php"] },
       "blocking": { "scriptPatterns": ["paypal.com/sdk/js", "paypalobjects.com"] },
       "cookies": [
-        { "name": "ts", "expiry": { "fr": "Session", "en": "Session" }, "thirdParty": true, "description": { "fr": "Témoin de session PayPal pour la détection de fraude.", "en": "PayPal session cookie for fraud detection." } },
-        { "name": "ts_c", "expiry": { "fr": "3 ans", "en": "3 years" }, "thirdParty": true, "description": { "fr": "Identifiant persistant PayPal pour la prévention des fraudes.", "en": "Persistent PayPal identifier for fraud prevention." } },
-        { "name": "AKDC", "expiry": { "fr": "Session", "en": "Session" }, "thirdParty": true, "description": { "fr": "Routage de requêtes réseau PayPal (Akamai).", "en": "PayPal network request routing (Akamai)." } }
+        { "name": "ts", "expiry": { "fr": "Session", "en": "Session", "es": "Sesión" }, "thirdParty": true, "description": { "fr": "Témoin de session PayPal pour la détection de fraude.", "en": "PayPal session cookie for fraud detection.", "es": "Cookie de sesión de PayPal para la detección de fraudes." } },
+        { "name": "ts_c", "expiry": { "fr": "3 ans", "en": "3 years", "es": "3 años" }, "thirdParty": true, "description": { "fr": "Identifiant persistant PayPal pour la prévention des fraudes.", "en": "Persistent PayPal identifier for fraud prevention.", "es": "Identificador persistente de PayPal para la prevención de fraudes." } },
+        { "name": "AKDC", "expiry": { "fr": "Session", "en": "Session", "es": "Sesión" }, "thirdParty": true, "description": { "fr": "Routage de requêtes réseau PayPal (Akamai).", "en": "PayPal network request routing (Akamai).", "es": "Enrutamiento de solicitudes de red de PayPal (Akamai)." } }
       ]
     },
     {
@@ -582,14 +582,14 @@
       "_source": "https://cookiedatabase.org/service/livechat/, https://www.livechat.com/help/prepare-chat-gdpr/",
       "description": {
         "fr": "Widget de chat en direct LiveChat. Dépose des identifiants de visiteur persistants dès le chargement. Des données sont transmises à des pays sans niveau de protection adéquat (RGPD). Requiert le consentement.",
-        "en": "LiveChat live chat widget. Sets persistent visitor identifiers on load. Data is transferred to countries without adequate protection (GDPR). Requires consent."
+        "en": "LiveChat live chat widget. Sets persistent visitor identifiers on load. Data is transferred to countries without adequate protection (GDPR). Requires consent.", "es": "Widget de chat en vivo de LiveChat. Instala identificadores persistentes de visitante al cargarse. Los datos se transfieren a países sin un nivel adecuado de protección (RGPD). Requiere consentimiento."
       },
       "detect": { "plugins": ["wp-live-chat-software-for-wordpress/index.php"] },
       "blocking": { "scriptPatterns": ["cdn.livechatinc.com"] },
       "cookies": [
-        { "name": "__lc_cid", "expiry": { "fr": "2 ans", "en": "2 years" }, "thirdParty": true, "description": { "fr": "Identifiant de session client LiveChat.", "en": "LiveChat client session identifier." } },
-        { "name": "__lc_cst", "expiry": { "fr": "2 ans", "en": "2 years" }, "thirdParty": true, "description": { "fr": "Jeton de session client LiveChat.", "en": "LiveChat client session token." } },
-        { "name": "__lc_visitor_id.*", "expiry": { "fr": "2 ans", "en": "2 years" }, "thirdParty": true, "description": { "fr": "Identifiant unique du visiteur LiveChat, persistant entre les sessions.", "en": "Unique LiveChat visitor identifier, persistent across sessions." } }
+        { "name": "__lc_cid", "expiry": { "fr": "2 ans", "en": "2 years", "es": "2 años" }, "thirdParty": true, "description": { "fr": "Identifiant de session client LiveChat.", "en": "LiveChat client session identifier.", "es": "Identificador de sesión de cliente de LiveChat." } },
+        { "name": "__lc_cst", "expiry": { "fr": "2 ans", "en": "2 years", "es": "2 años" }, "thirdParty": true, "description": { "fr": "Jeton de session client LiveChat.", "en": "LiveChat client session token.", "es": "Token de sesión de cliente de LiveChat." } },
+        { "name": "__lc_visitor_id.*", "expiry": { "fr": "2 ans", "en": "2 years", "es": "2 años" }, "thirdParty": true, "description": { "fr": "Identifiant unique du visiteur LiveChat, persistant entre les sessions.", "en": "Unique LiveChat visitor identifier, persistent across sessions.", "es": "Identificador único del visitante de LiveChat, persistente entre sesiones." } }
       ]
     },
     {
@@ -602,7 +602,7 @@
       "_source": "https://help.tawk.to/article/what-are-tawkto-cookies-and-what-do-they-do, https://www.tawk.to/data-protection/gdpr-2/",
       "description": {
         "fr": "Widget de chat en direct Tawk.to. Identifie les visiteurs récurrents par un UUID unique. Le RGPD exige le consentement avant activation du widget.",
-        "en": "Tawk.to live chat widget. Identifies returning visitors by a unique UUID. GDPR requires consent before widget activation."
+        "en": "Tawk.to live chat widget. Identifies returning visitors by a unique UUID. GDPR requires consent before widget activation.", "es": "Widget de chat en vivo de Tawk.to. Identifica a los visitantes recurrentes mediante un UUID único. El RGPD exige el consentimiento antes de activar el widget."
       },
       "detect": { "plugins": ["tawkto-live-chat/tawkto.php"] },
       "blocking": {
@@ -610,8 +610,8 @@
         "iframePatterns": ["tawk.to"]
       },
       "cookies": [
-        { "name": "tawk_uuid_*", "expiry": { "fr": "6 mois", "en": "6 months" }, "thirdParty": true, "description": { "fr": "Identifiant UUID unique du visiteur, lié à la propriété Tawk.to du site.", "en": "Unique UUID visitor identifier, tied to the site's Tawk.to property." } },
-        { "name": "TawkConnectionTime", "expiry": { "fr": "Session", "en": "Session" }, "thirdParty": true, "description": { "fr": "Horodatage de connexion au serveur Tawk.to.", "en": "Connection timestamp to the Tawk.to server." } }
+        { "name": "tawk_uuid_*", "expiry": { "fr": "6 mois", "en": "6 months", "es": "6 meses" }, "thirdParty": true, "description": { "fr": "Identifiant UUID unique du visiteur, lié à la propriété Tawk.to du site.", "en": "Unique UUID visitor identifier, tied to the site's Tawk.to property.", "es": "Identificador UUID único del visitante, vinculado a la propiedad de Tawk.to del sitio." } },
+        { "name": "TawkConnectionTime", "expiry": { "fr": "Session", "en": "Session", "es": "Sesión" }, "thirdParty": true, "description": { "fr": "Horodatage de connexion au serveur Tawk.to.", "en": "Connection timestamp to the Tawk.to server.", "es": "Marca de tiempo de conexión al servidor de Tawk.to." } }
       ]
     },
     {
@@ -624,12 +624,12 @@
       "_source": "https://docs.crisp.chat/guides/chatbox-sdks/web-sdk/cookie-policies/, https://help.crisp.chat/en/article/crisp-chatbox-cookie-ip-policy-1147xor/",
       "description": {
         "fr": "Widget de chat en direct Crisp. Dépose des témoins de session préfixés crisp-client/ pour maintenir l'historique de conversation. Aucun témoin de suivi publicitaire. Infrastructure hébergée en UE.",
-        "en": "Crisp live chat widget. Sets session cookies with the crisp-client/ prefix to maintain conversation history. No advertising tracking cookies. Infrastructure hosted in the EU."
+        "en": "Crisp live chat widget. Sets session cookies with the crisp-client/ prefix to maintain conversation history. No advertising tracking cookies. Infrastructure hosted in the EU.", "es": "Widget de chat en vivo de Crisp. Instala cookies de sesión con el prefijo crisp-client/ para conservar el historial de conversaciones. No utiliza cookies de seguimiento publicitario. Su infraestructura está alojada en la UE."
       },
       "detect": { "plugins": ["crisp-for-woocommerce/crisp.php", "crisp-live-chat/rtm.php"] },
       "blocking": { "scriptPatterns": ["client.crisp.chat"] },
       "cookies": [
-        { "name": "crisp-client/*", "expiry": { "fr": "6 mois", "en": "6 months" }, "thirdParty": true, "description": { "fr": "Session de chat du visiteur (historique, identité temporaire). Préfixe crisp-client/, uniquement fonctionnel, pas de suivi publicitaire.", "en": "Visitor chat session (history, temporary identity). crisp-client/ prefix, functional only, no advertising tracking." } }
+        { "name": "crisp-client/*", "expiry": { "fr": "6 mois", "en": "6 months", "es": "6 meses" }, "thirdParty": true, "description": { "fr": "Session de chat du visiteur (historique, identité temporaire). Préfixe crisp-client/, uniquement fonctionnel, pas de suivi publicitaire.", "en": "Visitor chat session (history, temporary identity). crisp-client/ prefix, functional only, no advertising tracking.", "es": "Sesión de chat del visitante (historial, identidad temporal). Prefijo crisp-client/, exclusivamente funcional y sin seguimiento publicitario." } }
       ]
     },
     {
@@ -642,16 +642,16 @@
       "_source": "https://optinmonster.com/gdpr/cookies/, https://cookiedatabase.org/cookie/optinmonster/omseen/",
       "description": {
         "fr": "Popups et formulaires d'inscription. Dépose des témoins pour le suivi des campagnes, l'A/B testing et le reciblage sur site. Requiert le consentement.",
-        "en": "Opt-in popups and signup forms. Sets cookies for campaign tracking, A/B testing, and on-site retargeting. Requires consent."
+        "en": "Opt-in popups and signup forms. Sets cookies for campaign tracking, A/B testing, and on-site retargeting. Requires consent.", "es": "Ventanas emergentes y formularios de suscripción. Instala cookies para el seguimiento de campañas, pruebas A/B y remarketing dentro del sitio. Requiere consentimiento."
       },
       "detect": { "plugins": ["optinmonster/optin-monster-wp-api.php"] },
       "blocking": { "scriptPatterns": ["a.omappapi.com", "api.omappapi.com"] },
       "cookies": [
-        { "name": "_omappvp", "expiry": { "fr": "11 ans", "en": "11 years" }, "thirdParty": false, "description": { "fr": "Distingue les visiteurs nouveaux des visiteurs récurrents.", "en": "Distinguishes new visitors from returning visitors." } },
-        { "name": "_omappvs", "expiry": { "fr": "20 minutes", "en": "20 minutes" }, "thirdParty": false, "description": { "fr": "Détecte quand un nouveau visiteur devient récurrent.", "en": "Detects when a new visitor becomes a returning one." } },
-        { "name": "omSeen-*", "expiry": { "fr": "30 jours (configurable)", "en": "30 days (configurable)" }, "thirdParty": false, "description": { "fr": "Mémorise si une campagne a été affichée au visiteur.", "en": "Stores whether a campaign has been shown to the visitor." } },
-        { "name": "om-*", "expiry": { "fr": "30 jours (configurable)", "en": "30 days (configurable)" }, "thirdParty": false, "description": { "fr": "Mémorise l'interaction du visiteur avec une campagne spécifique.", "en": "Stores the visitor's interaction with a specific campaign." } },
-        { "name": "om-success-*", "expiry": { "fr": "365 jours (configurable)", "en": "365 days (configurable)" }, "thirdParty": false, "description": { "fr": "Mémorise qu'un visiteur a soumis un formulaire de campagne (opt-in réussi).", "en": "Records that a visitor successfully submitted a campaign form (successful opt-in)." } }
+        { "name": "_omappvp", "expiry": { "fr": "11 ans", "en": "11 years", "es": "11 años" }, "thirdParty": false, "description": { "fr": "Distingue les visiteurs nouveaux des visiteurs récurrents.", "en": "Distinguishes new visitors from returning visitors.", "es": "Distingue a los visitantes nuevos de los recurrentes." } },
+        { "name": "_omappvs", "expiry": { "fr": "20 minutes", "en": "20 minutes", "es": "20 minutos" }, "thirdParty": false, "description": { "fr": "Détecte quand un nouveau visiteur devient récurrent.", "en": "Detects when a new visitor becomes a returning one.", "es": "Detecta cuándo un visitante nuevo pasa a ser recurrente." } },
+        { "name": "omSeen-*", "expiry": { "fr": "30 jours (configurable)", "en": "30 days (configurable)", "es": "30 días (configurable)" }, "thirdParty": false, "description": { "fr": "Mémorise si une campagne a été affichée au visiteur.", "en": "Stores whether a campaign has been shown to the visitor.", "es": "Almacena si se mostró una campaña al visitante." } },
+        { "name": "om-*", "expiry": { "fr": "30 jours (configurable)", "en": "30 days (configurable)", "es": "30 días (configurable)" }, "thirdParty": false, "description": { "fr": "Mémorise l'interaction du visiteur avec une campagne spécifique.", "en": "Stores the visitor's interaction with a specific campaign.", "es": "Almacena la interacción del visitante con una campaña específica." } },
+        { "name": "om-success-*", "expiry": { "fr": "365 jours (configurable)", "en": "365 days (configurable)", "es": "365 días (configurable)" }, "thirdParty": false, "description": { "fr": "Mémorise qu'un visiteur a soumis un formulaire de campagne (opt-in réussi).", "en": "Records that a visitor successfully submitted a campaign form (successful opt-in).", "es": "Registra que un visitante envió correctamente un formulario de campaña (suscripción completada)." } }
       ]
     }
   ]

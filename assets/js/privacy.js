@@ -310,6 +310,24 @@
     }
   };
 
+  // Traduction independante du chat, preparee seulement : resolveLang reste inchange.
+  DEFAULT_TEXTS.es = {
+    title: 'Su privacidad',
+    description: 'Este sitio utiliza cookies: algunas son necesarias para que funcione; otras ayudan a medir la audiencia o a personalizar el contenido. Usted puede aceptar, rechazar o personalizar estas opciones y modificarlas en cualquier momento.',
+    acceptAll: 'Aceptar todo', refuseAll: 'Rechazar todo', customize: 'Personalizar',
+    confirm: 'Confirmar mis opciones', manage: 'Administrar mis cookies', policyLabel: 'Política de privacidad',
+    close: 'Cerrar', footer: '',
+    recordLabel: 'Solicitar mi expediente de consentimiento', recordIdLabel: 'ID de consentimiento',
+    cookieTable: { show: 'Mostrar las cookies ({n})', hide: 'Ocultar las cookies', headName: 'Nombre', headDomain: 'Dominio', headExpiry: 'Expiración', headDesc: 'Descripción' },
+    embed: { blocked: 'Contenido de {provider} bloqueado', desc: 'Este contenido permanece oculto hasta que usted acepte las cookies de «{cat}».', activate: 'Activar y mostrar' },
+    categories: {
+      necessary: { label: 'Necesarias', desc: 'Son indispensables para que el sitio funcione. Siempre están activas y nunca se utilizan para rastrearlo.' },
+      statistics: { label: 'Analíticas', desc: 'Nos ayudan a comprender cómo se utiliza el sitio para mejorarlo. Datos agregados.' },
+      marketing: { label: 'Marketing', desc: 'Permiten mostrar anuncios relevantes y medir su eficacia. Pueden rastrearlo entre sitios web.' },
+      preferences: { label: 'Preferencias', desc: 'Almacenan sus preferencias (idioma, región) para personalizar su experiencia.' }
+    }
+  };
+
   var config = null;
   var lang = 'fr';
   var T = DEFAULT_TEXTS.fr;
