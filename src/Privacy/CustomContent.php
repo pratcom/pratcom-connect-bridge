@@ -409,7 +409,7 @@ class CustomContent
         if (!self::is_enabled()) {
             return '';
         }
-        $lang = Langues::normaliser($lang, code_exact: true);
+        $lang = Langues::normaliser($lang, code_exact: true, inclure_inactives: true);
         $out  = '';
         foreach (self::blocks() as $b) {
             $subtitle = trim((string) ($b['subtitle'][$lang] ?? ''));

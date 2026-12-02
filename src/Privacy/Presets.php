@@ -120,7 +120,7 @@ class Presets
      */
     public static function cookie_rows(string $lang): array
     {
-        $lang = Langues::normaliser($lang, code_exact: true);
+        $lang = Langues::normaliser($lang, code_exact: true, inclure_inactives: true);
         $rows = [];
         $seen = [];
         foreach (self::selected() as $preset) {
