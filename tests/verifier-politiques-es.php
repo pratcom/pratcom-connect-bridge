@@ -18,6 +18,7 @@ use Pratcom\Connect\Bridge\Privacy\CookieScan;
 use Pratcom\Connect\Bridge\Privacy\CustomContent;
 use Pratcom\Connect\Bridge\Privacy\LocalPolicy;
 use Pratcom\Connect\Bridge\Privacy\LocalPolicyReference;
+use Pratcom\Connect\Bridge\Privacy\Multilang;
 use Pratcom\Connect\Bridge\Privacy\PolicyHeading;
 use Pratcom\Connect\Bridge\Privacy\PolicyLanguage;
 use Pratcom\Connect\Bridge\Privacy\PolicyPage;
@@ -131,8 +132,10 @@ function do_action($tag, $data)
 }
 // Declaration conditionnelle : WPML et Polylang sont exerces dans deux processus.
 if ($provider === 'polylang') {
-    function pll_languages_list() { return $GLOBALS['languages']; }
-    function pll_default_language() { return $GLOBALS['default_language']; }
+    // Comme le bouchon WPML, aucun reglage de langue quand le site n'est pas
+    // multilingue : Polylang renvoie alors une liste vide et false.
+    function pll_languages_list() { return $GLOBALS['multilingual'] ? $GLOBALS['languages'] : []; }
+    function pll_default_language() { return $GLOBALS['multilingual'] ? $GLOBALS['default_language'] : false; }
     function pll_set_post_language($id, $lang) { $GLOBALS['post_languages'][$id] = $lang; }
     function pll_get_post_language($id, $field = 'slug') { return $GLOBALS['post_languages'][$id] ?? ''; }
     function pll_save_post_translations($map) {}
@@ -293,7 +296,10 @@ $GLOBALS['options'][CookiePolicyPage::OPTION_PAGE_IDS_BY_LANG] = [];
 foreach (['privacy', 'cookie'] as $role) {
     verifier("$role lien de repli sur la page courante", str_contains(PolicyLanguage::notice('es', $role), esc_url(get_permalink() . '?' . PolicyLanguage::ORIGINAL_QUERY . '=en')));
 }
+$GLOBALS['options']['WPLANG'] = 'fr_CA';
+verifier('langue du fournisseur prioritaire sur WPLANG', PolicyLanguage::original_language() === 'en');
 $GLOBALS['multilingual'] = false;
+verifier('fournisseur sans reglage de langue', Multilang::default_language() === '');
 $GLOBALS['options']['WPLANG'] = 'en_CA';
 verifier('site monolingue anglais', PolicyLanguage::original_language() === 'en');
 $GLOBALS['options']['WPLANG'] = '';
