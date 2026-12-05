@@ -5,6 +5,7 @@ namespace Pratcom\Connect\Bridge\Admin;
 use Pratcom\Connect\Bridge\Langues;
 use Pratcom\Connect\Bridge\Hotes;
 use Pratcom\Connect\Bridge\Plugin;
+use Pratcom\Connect\Bridge\ApiKeyStore;
 use Pratcom\Connect\Bridge\Admin\Tabs\AbstractTab;
 use Pratcom\Connect\Bridge\Admin\Tabs\AppearanceTab;
 use Pratcom\Connect\Bridge\Admin\Tabs\ChatTab;
@@ -254,6 +255,7 @@ class AdminShell
         // phpcs:disable WordPress.Security.NonceVerification.Recommended -- lecture seule de parametres de notice (affichage).
         $notice = isset($_GET['pratcom_notice']) ? sanitize_key(wp_unslash($_GET['pratcom_notice'])) : '';
         $msg = isset($_GET['pratcom_msg']) ? sanitize_text_field(wp_unslash($_GET['pratcom_msg'])) : '';
+        $msg = ApiKeyStore::redact($msg);
         // phpcs:enable WordPress.Security.NonceVerification.Recommended
         if (!$notice) return;
 
@@ -292,7 +294,7 @@ class AdminShell
         $url = add_query_arg([
             'page'           => $page_slug,
             'pratcom_notice' => $notice,
-            'pratcom_msg'    => $msg,
+            'pratcom_msg'    => ApiKeyStore::redact($msg),
         ], admin_url('admin.php'));
         wp_safe_redirect($url);
         exit;

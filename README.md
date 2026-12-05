@@ -91,7 +91,11 @@ API Pratcom Connect (api.connect.pratcom.net)
    |       (chat.snippet_url, privacy.bundle_url, ...)
 ```
 
-La cle API en clair est stockee dans une option WP (`pratcom_connect_bridge_api_key`) avec usage exclusif sortant (jamais affichee dans l'admin). Le serveur ne stocke que le hash argon2id avec un PEPPER en variable d'environnement.
+La cle API est chiffree dans l'option WP privee `pratcom_connect_bridge_api_key`, sans chargement automatique (`autoload=false`). Le chiffrement authentifie libsodium (`secretbox`, nonce aleatoire par ecriture) utilise une cle derivee par HKDF des sels d'authentification WordPress (`wp_salt('auth')`, qui incorpore `AUTH_KEY` et `AUTH_SALT`). Les anciennes valeurs en clair sont migrees en place au premier chargement du plugin, sans nouvelle saisie. Seuls les quatre derniers caracteres sont affiches dans les ecrans d'administration. Les reponses distantes sont expurgees des cles avant leur utilisation dans les notices et caches ; aucune cle n'est renvoyee par les routes REST du plugin.
+
+WordPress fournit sodium_compat pour les hotes sans extension sodium native. Si aucun des deux moteurs n'est disponible, une nouvelle connexion est refusee sans stockage en clair ; une ancienne connexion reste utilisable et sa migration est retentee a la lecture suivante. Une panne d'ecriture de l'option heritee suit le meme comportement. Une valeur chiffree alteree ou devenue illisible ne remplace jamais la valeur conservee. Apres rotation des sels WordPress ou restauration sur une installation avec des sels differents, il faut saisir de nouveau la cle Connect. Le chiffrement protege une copie de la base seule, pas un acces au serveur et a ses sels. Le serveur Connect ne stocke que le hash argon2id avec un PEPPER en variable d'environnement.
+
+Banc hors ligne : `php tests/verifier-cle-api.php`. La CI existante le joue avec tous les `tests/*.php`.
 
 ---
 

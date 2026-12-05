@@ -76,6 +76,7 @@ function esc_html($t) { return htmlspecialchars((string) $t, ENT_QUOTES); }
 function esc_attr($t) { return htmlspecialchars((string) $t, ENT_QUOTES); }
 function esc_url($u) { return (string) $u; }
 function wp_json_encode($v, $o = 0) { return json_encode($v, $o); }
+function wp_salt($schema = '') { return 'sel-fictif-du-banc'; }
 function wp_print_inline_script_tag($js) { echo '<script>' . $js . '</script>'; }
 function wp_print_script_tag($a) { echo '<script src="' . $a['src'] . '"></script>'; }
 function wp_next_scheduled($hook) { return $GLOBALS['banc_cron'][$hook] ?? false; }
@@ -135,7 +136,7 @@ function repondre(array $corps, int $code = 200): void
 
 function connecter(): void
 {
-    update_option(Plugin::OPTION_API_KEY_PLAINTEXT, 'cle-du-banc');
+    update_option(Plugin::OPTION_API_KEY_PLAINTEXT, 'pck_espace-banc_' . str_repeat('a', 32));
     update_option(Plugin::OPTION_WORKSPACE_ID, 'ws-banc');
     update_option(Plugin::OPTION_WORKSPACE_SLUG, 'espace-banc');
     update_option(Plugin::OPTION_STATUS, 'connected');
