@@ -4,7 +4,9 @@ namespace Pratcom\Connect\Bridge;
 
 class Plugin
 {
-    public const OPTION_API_KEY_PLAINTEXT = 'pratcom_connect_bridge_api_key';
+    public const OPTION_API_KEY = 'pratcom_connect_bridge_api_key';
+    /** @deprecated Nom conserve pour les integrations, valeur desormais chiffree. */
+    public const OPTION_API_KEY_PLAINTEXT = self::OPTION_API_KEY;
     public const OPTION_KEY_PREFIX = 'pratcom_connect_bridge_key_prefix';
     public const OPTION_KEY_LAST_FOUR = 'pratcom_connect_bridge_key_last_four';
     public const OPTION_WORKSPACE_ID = 'pratcom_connect_bridge_workspace_id';
@@ -21,6 +23,8 @@ class Plugin
 
     public static function boot(): void
     {
+        // Migre aussi les sites dont le premier chargement est public.
+        self::get_api_key();
         Privacy\LocalRegistry::maybe_install();
 
         if (is_admin()) {
@@ -82,7 +86,7 @@ class Plugin
     public static function on_uninstall(): void
     {
         $options = [
-            self::OPTION_API_KEY_PLAINTEXT,
+            self::OPTION_API_KEY,
             self::OPTION_KEY_PREFIX,
             self::OPTION_KEY_LAST_FOUR,
             self::OPTION_WORKSPACE_ID,
@@ -147,8 +151,7 @@ class Plugin
 
     public static function get_api_key(): ?string
     {
-        $v = get_option(self::OPTION_API_KEY_PLAINTEXT);
-        return $v ? (string) $v : null;
+        return ApiKeyStore::read();
     }
 
     /**

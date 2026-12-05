@@ -36,8 +36,8 @@ final class OrgManagePanel
     public static function render(string $title, string $intro, string $module, string $cta): void
     {
         $slug      = (string) get_option(Plugin::OPTION_WORKSPACE_SLUG, '');
-        $prefix    = (string) get_option(Plugin::OPTION_KEY_PREFIX, '');
-        $last_four = (string) get_option(Plugin::OPTION_KEY_LAST_FOUR, '');
+        $api_key   = Plugin::get_api_key();
+        $last_four = $api_key !== null ? substr($api_key, -4) : '';
 
         $dashboard_url = $slug !== ''
             ? Hotes::base('app') . '/crm/' . rawurlencode($slug) . '/' . rawurlencode($module)
@@ -53,10 +53,10 @@ final class OrgManagePanel
             </div>
             <?php endif; ?>
 
-            <?php if ($prefix !== '' || $last_four !== ''): ?>
+            <?php if ($last_four !== ''): ?>
             <div class="pc-card__row">
                 <span class="pc-card__label"><?php esc_html_e('Clé API', 'pratcom-connect'); ?></span>
-                <span class="pc-card__value"><?php echo esc_html($prefix); ?>&hellip;<?php echo esc_html($last_four); ?></span>
+                <span class="pc-card__value">&hellip;<?php echo esc_html($last_four); ?></span>
             </div>
             <?php endif; ?>
 

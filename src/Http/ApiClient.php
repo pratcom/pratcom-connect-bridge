@@ -3,6 +3,7 @@
 namespace Pratcom\Connect\Bridge\Http;
 
 use Pratcom\Connect\Bridge\Hotes;
+use Pratcom\Connect\Bridge\ApiKeyStore;
 use Pratcom\Connect\Bridge\Plugin;
 
 /**
@@ -116,13 +117,15 @@ class ApiClient
         }
 
         $response = wp_remote_request($this->api_base . $path, $args);
+        $request_key = $bearer ?? ($body['api_key'] ?? null);
 
         if (is_wp_error($response)) {
-            return ['ok' => false, 'error' => $response->get_error_message()];
+            return ['ok' => false, 'error' => ApiKeyStore::redact($response->get_error_message(), $request_key)];
         }
 
         $code = wp_remote_retrieve_response_code($response);
         $data = json_decode(wp_remote_retrieve_body($response), true);
+        $data = self::redact_response($data, $request_key);
 
         // E-15 : un 2xx dont le corps n'est pas un objet JSON n'est pas un
         // succes (page de portail, proxy, maintenance).
@@ -139,5 +142,22 @@ class ApiClient
             'error' => is_array($data) && is_string($data['error'] ?? null) ? $data['error'] : 'http_error',
             'details' => $data,
         ];
+    }
+
+    /** Ne laisse pas une reponse distante propager la cle aux notices/caches. */
+    private static function redact_response($data, ?string $request_key)
+    {
+        if (is_string($data)) {
+            return ApiKeyStore::redact($data, $request_key);
+        }
+        if (is_array($data)) {
+            $clean = [];
+            foreach ($data as $key => $value) {
+                $key = is_string($key) ? ApiKeyStore::redact($key, $request_key) : $key;
+                $clean[$key] = self::redact_response($value, $request_key);
+            }
+            return $clean;
+        }
+        return $data;
     }
 }
