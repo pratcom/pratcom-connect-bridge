@@ -504,12 +504,6 @@ msgstr "Activar el aviso de Privacy Free (100 % local, sin llamadas al servidor)
 msgid "La bannière utilise les presets cochés ci-dessous pour bloquer les scripts non essentiels avant le consentement du visiteur."
 msgstr "El aviso utiliza los ajustes predefinidos seleccionados abajo para bloquear los scripts no esenciales antes del consentimiento del visitante."
 
-msgid "Afficher le badge « Propulsé par Pratcom Connect » dans la bannière"
-msgstr "Mostrar la insignia «Impulsado por Pratcom Connect» en el aviso"
-
-msgid "Crédit discret, affiché par défaut. Décochez pour le retirer. Les développeurs peuvent aussi le retirer par code via le filtre pratcom_connect_branding."
-msgstr "Crédito discreto, visible de forma predeterminada. Desmarque la casilla para retirarlo. Los desarrolladores también pueden retirarlo mediante código con el filtro pratcom_connect_branding."
-
 msgid "Presets détectés sur ce site"
 msgstr "Ajustes predefinidos detectados en este sitio"
 

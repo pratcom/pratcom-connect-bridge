@@ -44,6 +44,13 @@ class Loader
         if (!empty($theme['primary'])) {
             $config['theme'] = $theme;
         }
+        // Le filtre de retrait concerne uniquement Privacy Connect. Sans
+        // retrait explicite, le loader conserve sa configuration serveur.
+        if (FeaturePacks::is_active('privacy')
+            && !(bool) apply_filters('pratcom_connect_branding', true, 'privacy', $workspace_id)
+        ) {
+            $config['showBadge'] = ['privacy' => false];
+        }
         $config_json = wp_json_encode($config, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 
         $loader_url = Hotes::base('app') . '/loader.js';
