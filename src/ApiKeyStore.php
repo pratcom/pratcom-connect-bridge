@@ -40,6 +40,35 @@ final class ApiKeyStore
         }
     }
 
+    /**
+     * Une option est presente mais ne rend aucune cle : sels WordPress
+     * changes, base copiee d'un autre site, valeur alteree. Seule une
+     * nouvelle saisie retablit la connexion.
+     */
+    public static function unreadable(): bool
+    {
+        $stored = get_option(Plugin::OPTION_API_KEY);
+        if ($stored === false || $stored === null || $stored === '') {
+            return false;
+        }
+        return self::read() === null;
+    }
+
+    /**
+     * Migration au chargement, sans requete de plus sur les pages publiques :
+     * l'ancienne valeur en clair etait chargee automatiquement, donc presente
+     * dans le cache des options autoload. Une valeur deja chiffree (hors
+     * autoload) n'est ni relue ni dechiffree ici ; le cron horaire et
+     * l'administration la lisent au besoin.
+     */
+    public static function migrate_autoloaded(): void
+    {
+        $autoloaded = wp_load_alloptions();
+        if (is_array($autoloaded) && array_key_exists(Plugin::OPTION_API_KEY, $autoloaded)) {
+            self::read();
+        }
+    }
+
     /** Une nouvelle connexion n'est jamais enregistree en clair. */
     public static function save(string $plain): bool
     {

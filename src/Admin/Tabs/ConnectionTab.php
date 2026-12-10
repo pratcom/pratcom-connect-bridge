@@ -135,6 +135,9 @@ class ConnectionTab extends AbstractTab
                 <p style="color: var(--pc-text-muted); margin: 0 0 16px 0;">
                     <?php esc_html_e('Collez la clé API fournie par Pratcom Média. Format : pck_workspace_xxxx (48 caractères).', 'pratcom-connect'); ?>
                 </p>
+                <?php if ($last_error !== '' && in_array($status, ['error', 'revoked'], true)): ?>
+                    <p style="color: var(--pc-danger); margin: 0 0 16px 0;"><?php echo esc_html($last_error); ?></p>
+                <?php endif; ?>
 
                 <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
                     <input type="hidden" name="action" value="pratcom_connect_bridge_connect" />

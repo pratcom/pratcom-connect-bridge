@@ -58,7 +58,7 @@ Le header affiche le logo Pratcom Connect, la version du plugin, et un badge de 
 - 🟢 **Connecte** : cle valide, handshake reussi recemment
 - ⚪ **Non connecte** : aucune cle saisie
 - 🔴 **Cle revoquee** : cle invalidee cote serveur (mode degrade actif)
-- 🔴 **Erreur** : derniere verification a echoue (probleme reseau, format de cle, etc.)
+- 🔴 **Erreur** : derniere verification a echoue (probleme reseau, format de cle, cle illisible apres changement des sels, etc.)
 
 Captures :
 
@@ -93,7 +93,13 @@ API Pratcom Connect (api.connect.pratcom.net)
 
 La cle API est chiffree dans l'option WP privee `pratcom_connect_bridge_api_key`, sans chargement automatique (`autoload=false`). Le chiffrement authentifie libsodium (`secretbox`, nonce aleatoire par ecriture) utilise une cle derivee par HKDF des sels d'authentification WordPress (`wp_salt('auth')`, qui incorpore `AUTH_KEY` et `AUTH_SALT`). Les anciennes valeurs en clair sont migrees en place au premier chargement du plugin, sans nouvelle saisie. Seuls les quatre derniers caracteres sont affiches dans les ecrans d'administration. Les reponses distantes sont expurgees des cles avant leur utilisation dans les notices et caches ; aucune cle n'est renvoyee par les routes REST du plugin.
 
-WordPress fournit sodium_compat pour les hotes sans extension sodium native. Si aucun des deux moteurs n'est disponible, une nouvelle connexion est refusee sans stockage en clair ; une ancienne connexion reste utilisable et sa migration est retentee a la lecture suivante. Une panne d'ecriture de l'option heritee suit le meme comportement. Une valeur chiffree alteree ou devenue illisible ne remplace jamais la valeur conservee. Apres rotation des sels WordPress ou restauration sur une installation avec des sels differents, il faut saisir de nouveau la cle Connect. Le chiffrement protege une copie de la base seule, pas un acces au serveur et a ses sels. Le serveur Connect ne stocke que le hash argon2id avec un PEPPER en variable d'environnement.
+WordPress fournit sodium_compat pour les hotes sans extension sodium native. Si aucun des deux moteurs n'est disponible, une nouvelle connexion est refusee sans stockage en clair ; une ancienne connexion reste utilisable et sa migration est retentee a la lecture suivante. Une panne d'ecriture de l'option heritee suit le meme comportement. Une valeur chiffree alteree ou devenue illisible ne remplace jamais la valeur conservee. Apres rotation des sels WordPress ou restauration sur une installation avec des sels differents (copie de staging vers le site en ligne, par exemple), il faut saisir de nouveau la cle Connect : l'option ne se dechiffre plus, le site passe au statut `error` (il ne se dit plus connecte) et l'ecran Compte affiche le formulaire de saisie avec le message qui le demande. Le controle se fait au cron horaire et a la premiere page d'administration.
+
+Portee du chiffrement : il protege une copie de la base seule si les sels sont definis dans `wp-config.php` (constantes `AUTH_KEY` et `AUTH_SALT`). Quand ces constantes manquent, WordPress genere les sels et les range dans la table des options : une copie de la base contient alors de quoi dechiffrer la cle. Dans tous les cas, il ne protege pas contre un acces au serveur et a ses sels.
+
+Retour vers 2.2.x apres la migration : l'option contient alors une valeur chiffree (`pcbs1:...`) que 2.2.x lit comme une cle en clair et envoie telle quelle ; le handshake est refuse. Il faut saisir de nouveau la cle Connect apres le retour en arriere.
+
+Au chargement d'une page publique, le plugin ne lit l'option que si elle est encore dans le cache des options chargees automatiquement (ancienne valeur en clair a migrer) : aucune requete SQL de plus une fois la cle chiffree. Le serveur Connect ne stocke que le hash argon2id avec un PEPPER en variable d'environnement.
 
 Banc hors ligne : `php tests/verifier-cle-api.php`. La CI existante le joue avec tous les `tests/*.php`.
 

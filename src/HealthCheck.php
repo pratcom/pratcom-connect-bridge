@@ -83,6 +83,30 @@ class HealthCheck
         Suspension::deprogrammer();
     }
 
+    /** Message enregistre quand l'option existe mais ne se dechiffre plus. */
+    public const ERREUR_CLE_ILLISIBLE = 'Cle Connect illisible : les sels WordPress ont change ou la base vient d\'un autre site. Saisir de nouveau la cle dans l\'onglet Compte.';
+
+    /**
+     * F16 : une option presente mais indechiffrable (rotation des sels, copie
+     * de staging vers live) ne doit pas laisser `connected` : l'admin verrait
+     * Connexion active sans cle utilisable. Le statut passe a `error` avec un
+     * message qui demande une nouvelle saisie. Ecritures seulement au
+     * changement. Rend true si la cle est illisible.
+     */
+    public static function signaler_cle_illisible(): bool
+    {
+        if (!ApiKeyStore::unreadable()) {
+            return false;
+        }
+        if (get_option(Plugin::OPTION_STATUS) !== 'error') {
+            update_option(Plugin::OPTION_STATUS, 'error');
+        }
+        if (get_option(Plugin::OPTION_LAST_ERROR) !== self::ERREUR_CLE_ILLISIBLE) {
+            update_option(Plugin::OPTION_LAST_ERROR, self::ERREUR_CLE_ILLISIBLE);
+        }
+        return true;
+    }
+
     /** I-25 : reseau (code 0), 429, 5xx, ou 2xx dont le corps n'est pas du JSON. */
     public static function echec_passager(int $http, string $err): bool
     {
@@ -97,6 +121,9 @@ class HealthCheck
     {
         $api_key = Plugin::get_api_key();
         if (!$api_key) {
+            if (self::signaler_cle_illisible()) {
+                return ['ok' => false, 'status' => 'error', 'error' => 'api_key_unreadable'];
+            }
             return ['ok' => false, 'status' => 'disconnected', 'error' => 'no_api_key'];
         }
 

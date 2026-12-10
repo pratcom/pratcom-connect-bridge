@@ -35,7 +35,19 @@ $GLOBALS['salt'] = 'sel-fictif-du-banc-f16';
 $GLOBALS['cron'] = [];
 $GLOBALS['response'] = ['code' => 200, 'body' => '{"ok":true}'];
 
-function get_option($name, $default = false) { return $GLOBALS['options'][$name] ?? $default; }
+$GLOBALS['lectures_cle'] = 0;
+function get_option($name, $default = false)
+{
+    if ($name === 'pratcom_connect_bridge_api_key') {
+        $GLOBALS['lectures_cle']++;
+    }
+    return $GLOBALS['options'][$name] ?? $default;
+}
+// Comme WP : le cache autoload ne contient que les options chargees automatiquement.
+function wp_load_alloptions()
+{
+    return array_intersect_key($GLOBALS['options'], array_filter($GLOBALS['autoload']));
+}
 function update_option($name, $value, $autoload = null)
 {
     // Comme WP : une valeur identique ne permet pas de changer autoload.
@@ -283,7 +295,54 @@ $rest = $controller->handle(new F16Request($key));
 verifier('REST : reponse sans cle ni option privee', $rest->status === 200 && sans_cle($rest->data, $key) && !array_key_exists('api_key', $rest->data));
 update_option($option, 'pcbs1:invalide');
 verifier('REST : chiffre illisible refuse', $controller->authorize(new F16Request($key)) instanceof WP_Error);
-verifier('cron : chiffre illisible jamais transmis', (new HealthCheck())->run()['error'] === 'no_api_key');
+unset($GLOBALS['request']);
+$result = (new HealthCheck())->run();
+verifier('cron : chiffre illisible jamais transmis', !isset($GLOBALS['request']) && $result['error'] === 'api_key_unreadable');
+
+// Constat de relecture (10/12) : option presente mais indechiffrable apres
+// rotation des sels ou copie de base. Le site ne doit plus se dire connecte.
+ApiKeyStore::save($key);
+update_option(Plugin::OPTION_STATUS, 'connected');
+update_option(Plugin::OPTION_WORKSPACE_ID, 'ws-banc');
+delete_option(Plugin::OPTION_LAST_ERROR);
+verifier('cle lisible : pas illisible', !ApiKeyStore::unreadable() && !HealthCheck::signaler_cle_illisible() && Plugin::is_connected());
+$GLOBALS['salt'] = 'sel-tourne-fictif';
+verifier('sels tournes : cle illisible detectee', ApiKeyStore::unreadable());
+unset($GLOBALS['request']);
+$result = (new HealthCheck())->run();
+verifier('sels tournes : cron en erreur, aucune requete', $result === ['ok' => false, 'status' => 'error', 'error' => 'api_key_unreadable'] && !isset($GLOBALS['request']));
+verifier('sels tournes : statut error, plus connecte', get_option(Plugin::OPTION_STATUS) === 'error' && !Plugin::is_connected());
+verifier('sels tournes : message demande une nouvelle saisie', get_option(Plugin::OPTION_LAST_ERROR) === HealthCheck::ERREUR_CLE_ILLISIBLE && str_contains(HealthCheck::ERREUR_CLE_ILLISIBLE, 'Saisir de nouveau la cle'));
+$writes = $GLOBALS['writes'];
+verifier('sels tournes : signalement repete sans ecriture', HealthCheck::signaler_cle_illisible() && $GLOBALS['writes'] === $writes);
+$markup = html(static function (): void { (new ConnectionTab())->render(); });
+verifier('compte : plus de Connexion active, formulaire et message', !str_contains($markup, 'Connexion active') && str_contains($markup, 'pratcom_api_key') && str_contains($markup, esc_html(HealthCheck::ERREUR_CLE_ILLISIBLE)));
+$markup = html(static function (): void { (new Notices())->render(); });
+verifier('notice globale : erreur de cle illisible', str_contains($markup, esc_html(HealthCheck::ERREUR_CLE_ILLISIBLE)));
+verifier('sels tournes : chiffre conserve', str_starts_with((string) get_option($option), 'pcbs1:'));
+$GLOBALS['salt'] = 'sel-fictif-du-banc-f16';
+response(['ok' => true, 'workspace_id' => 'ws-banc']);
+verifier('sels restaures : le cron retablit la connexion', (new HealthCheck())->run()['ok'] === true && Plugin::is_connected() && get_option(Plugin::OPTION_LAST_ERROR) === false);
+update_option(Plugin::OPTION_STATUS, 'connected');
+$GLOBALS['salt'] = 'sel-tourne-fictif';
+verifier('nouvelle saisie apres rotation : connexion retablie', ConnectionTab::enregistrer_connexion($key, ['workspace_id' => 'ws-banc']) && Plugin::is_connected() && Plugin::get_api_key() === $key && !ApiKeyStore::unreadable());
+$GLOBALS['salt'] = 'sel-fictif-du-banc-f16';
+delete_option($option);
+verifier('option absente : rien a signaler', !ApiKeyStore::unreadable() && !HealthCheck::signaler_cle_illisible());
+ApiKeyStore::save($key);
+
+// Mineur de relecture : aucune lecture de l'option chiffree (hors autoload)
+// au chargement d'une page publique ; l'ancienne valeur en clair, chargee
+// automatiquement, est encore migree des le premier chargement.
+$GLOBALS['lectures_cle'] = 0;
+ApiKeyStore::migrate_autoloaded();
+verifier('chargement : cle chiffree ni relue ni dechiffree', $GLOBALS['lectures_cle'] === 0);
+update_option($option, $key, true);
+ApiKeyStore::migrate_autoloaded();
+verifier('chargement : cle en clair autoload migree', str_starts_with((string) get_option($option), 'pcbs1:') && $GLOBALS['autoload'][$option] === false && Plugin::get_api_key() === $key);
+$GLOBALS['lectures_cle'] = 0;
+ApiKeyStore::migrate_autoloaded();
+verifier('chargement suivant : plus aucune lecture', $GLOBALS['lectures_cle'] === 0);
 ConnectionTab::purger_connexion();
 verifier('deconnexion : cle et indices supprimes', get_option($option) === false && get_option(Plugin::OPTION_KEY_PREFIX) === false && get_option(Plugin::OPTION_KEY_LAST_FOUR) === false && Plugin::get_api_key() === null);
 ApiKeyStore::save($key);

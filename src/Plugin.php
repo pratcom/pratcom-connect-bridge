@@ -23,11 +23,15 @@ class Plugin
 
     public static function boot(): void
     {
-        // Migre aussi les sites dont le premier chargement est public.
-        self::get_api_key();
+        // Migre aussi les sites dont le premier chargement est public, sans
+        // lire l'option chiffree (hors autoload) a chaque page publique.
+        ApiKeyStore::migrate_autoloaded();
         Privacy\LocalRegistry::maybe_install();
 
         if (is_admin()) {
+            // Une cle devenue illisible passe le site en erreur des la
+            // premiere page d'administration, sans attendre le cron.
+            HealthCheck::signaler_cle_illisible();
             new Admin\AdminShell();
             new Admin\Notices();
             new Privacy\PolicyPage();
