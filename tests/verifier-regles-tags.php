@@ -18,6 +18,12 @@ function verifier(string $libelle, bool $ok): void
 $doc = (string) file_get_contents(dirname(__DIR__) . '/docs/regles-tags-v.md');
 preg_match_all('/^```json\R(.*?)^```/ms', $doc, $blocs);
 verifier('deux corps JSON pour deux requetes POST', count($blocs[1]) === 2);
+// Depot public : aucun outil interne ni chemin prive dans la proposition. Le
+// role public (responsable des versions) remplace tout nom de personne.
+foreach (['/vigie/i', '/geste_tag_/i', '/_portfolio/i', '/dropbox/i', '/[A-Z]:\\\\/'] as $motif) {
+    verifier("doc publique : aucune mention privee $motif", preg_match($motif, $doc) === 0);
+}
+verifier('doc publique : role du responsable des versions', str_contains($doc, 'responsable des versions'));
 $corps = [];
 foreach ($blocs[1] as $bloc) {
     try {

@@ -1,18 +1,20 @@
 # Protection proposee des tags v*
 
 Proposition E-43 du 5 decembre 2026 pour `pratcom/pratcom-connect-bridge`.
-Ces regles ne sont pas appliquees par cette PR. La Super Vigie les appliquera
-apres relecture. Aucun tag, aucune release et aucun reglage ne sont modifies.
+Ces regles ne sont pas appliquees par cette PR. Un administrateur du depot les
+appliquera apres relecture. Aucun tag, aucune release et aucun reglage ne sont modifies.
 
 ## Politique et portee
 
-- Le geste de publication reste reserve a Martin. Techniquement, seuls les
+- Le geste de publication reste reserve au responsable des versions.
+  Techniquement, seuls les
   comptes ayant le role **Admin** du depot pourront creer un tag `v*`.
   Le role `RepositoryRole` d'identifiant `5` designe ce role, pas un compte.
   Tout autre administrateur aura donc aussi cette capacite technique.
 - Les collaborateurs ayant seulement Write ou Maintain et le jeton ordinaire
   de GitHub Actions ne disposent d'aucun contournement de la creation.
-- Personne, y compris Martin et les autres administrateurs, ne pourra supprimer
+- Personne, y compris le responsable des versions et les autres administrateurs,
+  ne pourra supprimer
   ni deplacer un tag `v*` tant que les rulesets restent actifs. Un push force
   qui change la cible du tag sera refuse comme toute autre mise a jour.
 - Le motif exact est `refs/tags/v*`, sans exclusion. Il couvre `v2.3.0` et les
@@ -23,11 +25,12 @@ apres relecture. Aucun tag, aucune release et aucun reglage ne sont modifies.
   a DeployKey ni a GitHub Actions. Les branches, dont `main`, ne sont pas visees.
 
 Le choix du role Admin permet des corps JSON complets sans inventer
-l'identifiant d'une equipe ni attribuer un role a Martin. Avant activation,
-la Super Vigie devra confirmer que le compte utilise par Martin a bien Admin,
+l'identifiant d'une equipe ni attribuer un role a un compte nominatif. Avant
+activation, il faudra confirmer que le compte du responsable des versions a
+bien Admin,
 recenser les autres administrateurs et examiner les rulesets deja applicables
-(depot et organisation). Pour restreindre techniquement la creation a Martin
-seul, une equipe dediee et son identifiant verifie seraient necessaires ;
+(depot et organisation). Pour restreindre techniquement la creation au
+responsable des versions seul, une equipe dediee et son identifiant verifie seraient necessaires ;
 ce serait une autre proposition.
 
 ## Deux rulesets obligatoires
@@ -40,7 +43,7 @@ rulesets dont les restrictions se cumulent :
 1. Immuabilite : `update` et `deletion`, sans aucun contournement.
 2. Creation : `creation`, avec contournement uniquement pour le role Admin.
 
-La Super Vigie soumettra les deux corps ci-dessous, separement, a
+L'administrateur qui applique la proposition soumettra les deux corps ci-dessous, separement, a
 `POST /repos/pratcom/pratcom-connect-bridge/rulesets`, avec
 `Accept: application/vnd.github+json` et `X-GitHub-Api-Version: 2022-11-28`.
 Ce sont des objets JSON complets, pas un tableau a envoyer en une requete.
@@ -99,20 +102,20 @@ Les administrateurs pouvant editer les reglages du depot peuvent encore
 modifier ou desactiver ces protections. La proposition interdit les operations
 Git tant qu'elle est active ; elle ne retire pas le droit d'administration.
 
-## Effet sur le geste de Martin pour v2.3.0
+## Effet sur le geste de publication de v2.3.0
 
-Le fichier prive `Geste_Tag_Bridge_230_20261128.md` du portfolio n'est pas fourni
-dans ce worktree. Les points suivants constituent le complement a y reporter,
-sans pretendre avoir relu son contenu :
+La procedure interne de publication n'est pas reproduite dans ce depot. Les
+points suivants constituent le complement a y reporter, sans pretendre avoir
+relu son contenu :
 
 1. Garder le go de publication et la verification du commit de `main` retenu.
    L'historique local contient les fusions #80 (`522fb53`), #81 (`ece8350`)
    et #82 (`4a8d2b0`). L'en-tete et la constante du plugin ainsi que le
    `Stable tag` valent deja `2.3.0` ; aucun changement de version n'est requis.
-2. Utiliser le compte de Martin ayant Admin. Verifier avant le geste que
+2. Utiliser le compte du responsable des versions ayant Admin. Verifier avant le geste que
    `refs/tags/v2.3.0` n'existe pas sur GitHub et que les autres rulesets
    n'ajoutent pas de restriction. L'absence du tag dans la copie locale ne
-   prouve pas son absence distante. Ces verifications attendent la Super Vigie.
+   prouve pas son absence distante. Ces verifications precedent le geste.
 3. Creer une seule fois le tag `v2.3.0` sur le commit valide, puis pousser
    uniquement ce tag, sans `--force` et sans `--tags`. Tags annotes et legers
    sont compatibles avec la proposition. Le compte qui pousse fait foi.
@@ -126,13 +129,13 @@ sans pretendre avoir relu son contenu :
    meme tag si son commit est correct. Ce workflow utilise `--verify-tag` et
    n'a pas besoin de creer, de deplacer ou de supprimer un tag. Si le commit
    est incorrect, preparer une nouvelle version avec un nouveau tag sur go
-   de Martin ; ne jamais tenter de recycler `v2.3.0`.
+   du responsable des versions ; ne jamais tenter de recycler `v2.3.0`.
 
 La creation de `v2.3.0` par un Admin est autorisee par les deux corps proposes :
 le premier n'interdit pas la creation et le second exempte Admin. Leur absence
 de regle sur les signatures ou sur les versions n'ajoute aucun prerequis au
 tag 2.3.0. Le banc `php tests/verifier-regles-tags.php` modelise cette
-compatibilite hors ligne ; il ne verifie pas les droits de Martin ni la
+compatibilite hors ligne ; il ne verifie pas les droits du responsable des versions ni la
 configuration actuellement active sur GitHub.
 
 ## Limite : publication manuelle d'une release
