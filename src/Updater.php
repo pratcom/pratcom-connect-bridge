@@ -35,10 +35,11 @@ class Updater
             'pratcom-connect-bridge'
         );
 
-        // E-28 : l'asset de la release est designe par son nom exact. Deux
-        // workflows joignent chacun un zip a la meme release (premium ici,
-        // `pratcom-connect-org.zip` par build-org.yml) : sans motif, PUC prend
-        // le premier asset, quel qu'il soit. REQUIRE (valeur 2 de PUC 5.7) :
+        // E-28 / E-34 : seul release.yml joint pratcom-connect-bridge.zip
+        // a une release en brouillon, verifie son empreinte puis la publie.
+        // build-org.yml garde pratcom-connect-org.zip comme artefact Actions,
+        // jamais comme asset de release. Le motif exact reste une defense
+        // contre un asset inattendu. REQUIRE (valeur 2 de PUC 5.7) :
         // tant que le zip premium n'est pas joint, aucune mise a jour n'est
         // proposee, plutot que l'archive source sans vendor/.
         if (method_exists($checker, 'getVcsApi')) {
