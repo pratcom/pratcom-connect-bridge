@@ -197,7 +197,7 @@ function verifier(string $nom, bool $condition, string $detail = ''): void
 
 function connecter(): void
 {
-    update_option(Plugin::OPTION_API_KEY_PLAINTEXT, 'cle-du-banc');
+    update_option(Plugin::OPTION_API_KEY_PLAINTEXT, 'pck_espace-banc_' . str_repeat('a', 32));
     update_option(Plugin::OPTION_WORKSPACE_ID, 'ws-banc');
     update_option(Plugin::OPTION_WORKSPACE_SLUG, 'espace-banc');
     update_option(Plugin::OPTION_STATUS, 'connected');

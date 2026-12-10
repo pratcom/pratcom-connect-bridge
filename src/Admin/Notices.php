@@ -3,6 +3,7 @@
 namespace Pratcom\Connect\Bridge\Admin;
 
 use Pratcom\Connect\Bridge\Plugin;
+use Pratcom\Connect\Bridge\ApiKeyStore;
 use Pratcom\Connect\Bridge\Suspension;
 
 class Notices
@@ -30,7 +31,7 @@ class Notices
         $status = get_option(Plugin::OPTION_STATUS);
         if ($status === 'connected' || $status === 'disconnected') return;
 
-        $last_error = get_option(Plugin::OPTION_LAST_ERROR, '');
+        $last_error = ApiKeyStore::redact((string) get_option(Plugin::OPTION_LAST_ERROR, ''));
         $settings_url = admin_url('options-general.php?page=pratcom-connect');
 
         if ($status === 'revoked') {

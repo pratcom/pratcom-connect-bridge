@@ -3,6 +3,7 @@
 namespace Pratcom\Connect\Bridge\Admin\Tabs;
 
 use Pratcom\Connect\Bridge\Plugin;
+use Pratcom\Connect\Bridge\ApiKeyStore;
 use Pratcom\Connect\Bridge\Http\ApiClient;
 use Pratcom\Connect\Bridge\HealthCheck;
 use Pratcom\Connect\Bridge\Hotes;
@@ -47,14 +48,14 @@ class ConnectionTab extends AbstractTab
     public function render(): void
     {
         $status = (string) get_option(Plugin::OPTION_STATUS, 'disconnected');
-        $prefix = (string) get_option(Plugin::OPTION_KEY_PREFIX, '');
-        $last_four = (string) get_option(Plugin::OPTION_KEY_LAST_FOUR, '');
+        $api_key = Plugin::get_api_key();
+        $last_four = $api_key !== null ? substr($api_key, -4) : '';
         $workspace_slug = (string) get_option(Plugin::OPTION_WORKSPACE_SLUG, '');
         $workspace_id = (string) get_option(Plugin::OPTION_WORKSPACE_ID, '');
         $last_handshake = (string) get_option(Plugin::OPTION_LAST_HANDSHAKE, '');
-        $last_error = (string) get_option(Plugin::OPTION_LAST_ERROR, '');
+        $last_error = ApiKeyStore::redact((string) get_option(Plugin::OPTION_LAST_ERROR, ''), $api_key);
         $connected = Plugin::is_connected();
-        $has_key = !empty(Plugin::get_api_key());
+        $has_key = $api_key !== null;
         ?>
         <h1 class="pc-content__title"><?php esc_html_e('Compte', 'pratcom-connect'); ?></h1>
         <p class="pc-content__subtitle">
@@ -74,7 +75,7 @@ class ConnectionTab extends AbstractTab
                 </div>
                 <div class="pc-card__row">
                     <span class="pc-card__label"><?php esc_html_e('Clé API', 'pratcom-connect'); ?></span>
-                    <span class="pc-card__value"><?php echo esc_html($prefix); ?>&hellip;<?php echo esc_html($last_four); ?></span>
+                    <span class="pc-card__value">&hellip;<?php echo esc_html($last_four); ?></span>
                 </div>
                 <div class="pc-card__row">
                     <span class="pc-card__label"><?php esc_html_e('Dernier handshake', 'pratcom-connect'); ?></span>
@@ -110,7 +111,7 @@ class ConnectionTab extends AbstractTab
                         : __('Erreur de connexion', 'pratcom-connect')); ?>
                 </h2>
                 <p style="color: var(--pc-text-muted);"><?php echo esc_html($last_error); ?></p>
-                <p><span class="pc-card__value"><?php echo esc_html($prefix); ?>&hellip;<?php echo esc_html($last_four); ?></span></p>
+                <p><span class="pc-card__value">&hellip;<?php echo esc_html($last_four); ?></span></p>
                 <div class="pc-actions">
                     <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" style="display:inline;">
                         <input type="hidden" name="action" value="pratcom_connect_bridge_check_now" />
@@ -134,6 +135,9 @@ class ConnectionTab extends AbstractTab
                 <p style="color: var(--pc-text-muted); margin: 0 0 16px 0;">
                     <?php esc_html_e('Collez la clé API fournie par Pratcom Média. Format : pck_workspace_xxxx (48 caractères).', 'pratcom-connect'); ?>
                 </p>
+                <?php if ($last_error !== '' && in_array($status, ['error', 'revoked'], true)): ?>
+                    <p style="color: var(--pc-danger); margin: 0 0 16px 0;"><?php echo esc_html($last_error); ?></p>
+                <?php endif; ?>
 
                 <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
                     <input type="hidden" name="action" value="pratcom_connect_bridge_connect" />
@@ -187,7 +191,10 @@ class ConnectionTab extends AbstractTab
             $this->redirect_with_notice(self::PAGE_SLUG, 'error', $msg);
         }
 
-        self::enregistrer_connexion($raw_key, $res);
+        if (!self::enregistrer_connexion($raw_key, $res)) {
+            $this->redirect_with_notice(self::PAGE_SLUG, 'error', __('Erreur de connexion', 'pratcom-connect'));
+            return;
+        }
         $this->redirect_with_notice(DashboardTab::PAGE_SLUG, 'connected', '');
     }
 
@@ -200,15 +207,14 @@ class ConnectionTab extends AbstractTab
      *
      * @param array<string, mixed> $res Reponse reussie du handshake.
      */
-    public static function enregistrer_connexion(string $raw_key, array $res): void
+    public static function enregistrer_connexion(string $raw_key, array $res): bool
     {
-        preg_match('/^(pck_[a-z0-9-]+_)([A-Za-z0-9]{32})$/', $raw_key, $m);
-        $prefix = $m[1] ?? '';
-        $last_four = isset($m[2]) ? substr($m[2], -4) : '';
+        if (!ApiKeyStore::save($raw_key)) {
+            return false;
+        }
 
-        update_option(Plugin::OPTION_API_KEY_PLAINTEXT, $raw_key);
-        update_option(Plugin::OPTION_KEY_PREFIX, $prefix);
-        update_option(Plugin::OPTION_KEY_LAST_FOUR, $last_four);
+        delete_option(Plugin::OPTION_KEY_PREFIX);
+        update_option(Plugin::OPTION_KEY_LAST_FOUR, substr($raw_key, -4));
         update_option(Plugin::OPTION_WORKSPACE_ID, $res['workspace_id'] ?? '');
         update_option(Plugin::OPTION_WORKSPACE_SLUG, $res['workspace_slug'] ?? '');
 
@@ -218,6 +224,7 @@ class ConnectionTab extends AbstractTab
         HealthCheck::schedule(HOUR_IN_SECONDS);
         HealthCheck::decaler();
         HealthCheck::appliquer($res);
+        return true;
     }
 
     public function handle_disconnect(): void
@@ -235,7 +242,7 @@ class ConnectionTab extends AbstractTab
      */
     public static function purger_connexion(): void
     {
-        delete_option(Plugin::OPTION_API_KEY_PLAINTEXT);
+        delete_option(Plugin::OPTION_API_KEY);
         delete_option(Plugin::OPTION_KEY_PREFIX);
         delete_option(Plugin::OPTION_KEY_LAST_FOUR);
         delete_option(Plugin::OPTION_WORKSPACE_ID);
