@@ -28,7 +28,7 @@ use Pratcom\Connect\Bridge\Privacy\CustomContent;
  * PATTERN : fichier neuf petit (leçon #4), jamais d'édition inline du monolithe.
  *
  * Sections :
- *   ① Toggle FreeBanner::OPTION_ENABLED + badge + avertissement module Connect.
+ *   ① Toggle FreeBanner::OPTION_ENABLED + avertissement module Connect.
  *   ② Bandeau de suggestions Presets::suggested() (détection passive locale).
  *   ③ Cases à cocher Presets::all() groupées par provenance (kind) puis catégorie.
  *   ④ Informations entreprise (LocalPolicy::OPTION_VARS), handler dédié.
@@ -107,11 +107,7 @@ class PrivacyTab extends AbstractTab
         $enabled = !empty($_POST['privacy_free_enabled']) ? '1' : '';
         update_option(FreeBanner::OPTION_ENABLED, $enabled);
 
-        // ①b Badge « Propulsé par Pratcom Connect », défaut ON ; case décochée = retrait.
-        $badge = !empty($_POST['privacy_free_badge']) ? '1' : '0';
-        update_option(FreeBanner::OPTION_BADGE_ENABLED, $badge);
-
-        // ①c Google Consent Mode v2 (Privacy v2), emet le `consent default`
+        // ①b Google Consent Mode v2 (Privacy v2), emet le `consent default`
         // inline avant GTM. OFF par defaut.
         $consent_mode = !empty($_POST['privacy_consent_mode']) ? '1' : '0';
         update_option(ConsentMode::OPTION_ENABLED, $consent_mode);
@@ -267,7 +263,6 @@ class PrivacyTab extends AbstractTab
         }
 
         $banner_enabled = (bool) get_option(FreeBanner::OPTION_ENABLED);
-        $badge_enabled  = get_option(FreeBanner::OPTION_BADGE_ENABLED, '1') === '1';
         $consent_mode_enabled = get_option(ConsentMode::OPTION_ENABLED, '0') === '1';
         $selected_ids   = (array) get_option(Presets::OPTION_SELECTED, []);
         $all_presets    = Presets::all();
@@ -353,16 +348,6 @@ class PrivacyTab extends AbstractTab
                 </label>
                 <p class="pc-form-help">
                     <?php esc_html_e('La bannière utilise les presets cochés ci-dessous pour bloquer les scripts non essentiels avant le consentement du visiteur.', 'pratcom-connect'); ?>
-                </p>
-
-                <label class="pc-form-toggle" style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:18px;">
-                    <input type="checkbox" name="privacy_free_badge" value="1"
-                           <?php checked($badge_enabled); ?>
-                           style="width:18px;height:18px;cursor:pointer;" />
-                    <span><?php esc_html_e('Afficher le badge « Propulsé par Pratcom Connect » dans la bannière', 'pratcom-connect'); ?></span>
-                </label>
-                <p class="pc-form-help">
-                    <?php esc_html_e('Crédit discret, affiché par défaut. Décochez pour le retirer. Les développeurs peuvent aussi le retirer par code via le filtre pratcom_connect_branding.', 'pratcom-connect'); ?>
                 </p>
             </div><!-- /.pc-card -->
 

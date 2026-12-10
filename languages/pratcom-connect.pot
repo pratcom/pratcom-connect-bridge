@@ -561,15 +561,6 @@ msgid ""
 "non essentiels avant le consentement du visiteur."
 msgstr ""
 
-msgid "Afficher le badge « Propulsé par Pratcom Connect » dans la bannière"
-msgstr ""
-
-msgid ""
-"Crédit discret, affiché par défaut. Décochez pour le retirer. Les "
-"développeurs peuvent aussi le retirer par code via le filtre "
-"pratcom_connect_branding."
-msgstr ""
-
 msgid "Presets détectés sur ce site"
 msgstr ""
 

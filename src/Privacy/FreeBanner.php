@@ -22,6 +22,7 @@ use Pratcom\Connect\Bridge\Suspension;
 class FreeBanner
 {
     public const OPTION_ENABLED = 'pratcom_connect_privacy_free_enabled';
+    // Ancienne option, conservee uniquement pour le nettoyage a la desinstallation.
     public const OPTION_BADGE_ENABLED = 'pratcom_connect_privacy_free_badge';
     public const HANDLE = 'pratcom-connect-privacy-free';
 
@@ -100,21 +101,15 @@ class FreeBanner
             $config['settings']['consentModeV2'] = true;
         }
 
-        // Badge « Propulsé par Pratcom Connect » (spec Badge §5.4), affiché par
-        // défaut, retirable via la case de l'onglet Confidentialité OU le filtre
-        // pratcom_connect_branding (conformité guideline WP.org : retrait
-        // documenté, voir readme « Attribution Notice »). privacy.js lit
-        // config.showBadge.privacy (=== false pour masquer) et config.showBadge.url
-        // (cible du lien du badge dans le chemin gratuit).
-        $badge_enabled = get_option(self::OPTION_BADGE_ENABLED, '1') === '1';
-        $show_badge = (bool) apply_filters('pratcom_connect_branding', $badge_enabled, 'privacy', null);
+        // En mode gratuit, le badge reste affiche, meme si l'ancienne option
+        // etait desactivee. Le filtre de retrait est reserve au loader connecte.
         // Lien du badge → page produit publique (filtrable, échappé).
         $badge_url = (string) apply_filters(
             'pratcom_connect_branding_url',
             'https://pratcom.net/connect/'
         );
         $config['showBadge'] = [
-            'privacy' => $show_badge,
+            'privacy' => true,
             'url'     => esc_url_raw($badge_url),
         ];
 

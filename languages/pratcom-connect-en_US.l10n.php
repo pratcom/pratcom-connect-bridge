@@ -172,8 +172,6 @@ return [
         'Ne pas activer si le module Privacy Connect est déjà actif sur ce site, les deux bannières ne doivent pas coexister.' => 'Do not enable if the Privacy Connect module is already active on this site; the two banners must not coexist.',
         'Activer la bannière Privacy Free (100 % locale, zéro appel serveur)' => 'Enable the Privacy Free banner (100% local, zero server calls)',
         'La bannière utilise les presets cochés ci-dessous pour bloquer les scripts non essentiels avant le consentement du visiteur.' => 'The banner uses the presets checked below to block non-essential scripts before the visitor consents.',
-        'Afficher le badge « Propulsé par Pratcom Connect » dans la bannière' => 'Show the “Powered by Pratcom Connect” badge in the banner',
-        'Crédit discret, affiché par défaut. Décochez pour le retirer. Les développeurs peuvent aussi le retirer par code via le filtre pratcom_connect_branding.' => 'A discreet credit, shown by default. Uncheck to remove it. Developers can also remove it programmatically with the pratcom_connect_branding filter.',
         'Presets détectés sur ce site' => 'Presets detected on this site',
         'Ces plugins sont actifs, leurs presets ne sont pas encore activés :' => 'These plugins are active, their presets are not enabled yet:',
         'Cochez les presets correspondants dans la section ci-dessous, puis enregistrez.' => 'Check the matching presets in the section below, then save.',

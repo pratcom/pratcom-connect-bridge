@@ -606,17 +606,6 @@ msgstr ""
 "The banner uses the presets checked below to block non-essential scripts "
 "before the visitor consents."
 
-msgid "Afficher le badge « Propulsé par Pratcom Connect » dans la bannière"
-msgstr "Show the “Powered by Pratcom Connect” badge in the banner"
-
-msgid ""
-"Crédit discret, affiché par défaut. Décochez pour le retirer. Les "
-"développeurs peuvent aussi le retirer par code via le filtre "
-"pratcom_connect_branding."
-msgstr ""
-"A discreet credit, shown by default. Uncheck to remove it. Developers can "
-"also remove it programmatically with the pratcom_connect_branding filter."
-
 msgid "Presets détectés sur ce site"
 msgstr "Presets detected on this site"
 
