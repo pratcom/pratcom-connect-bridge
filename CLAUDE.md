@@ -14,10 +14,20 @@ Ce fichier s'adresse à une session qui ne sait encore rien. Chaque règle porte
 
 - aucune clé, jeton, mot de passe, chaîne de connexion ;
 - **aucun nom ni domaine de client** ;
+- **aucun chemin de poste ni chemin Dropbox** (écris `%USERPROFILE%`, `$LOCALAPPDATA` ou « dossier interne ») ;
 - aucune capture d'écran d'un environnement réel ;
 - aucun extrait de journal de production.
 
 Un secret poussé sur un dépôt public est compromis à la seconde, même supprimé ensuite : il reste dans l'historique et dans les miroirs.
+
+**La CI le contrôle** (`.github/workflows/hygiene.yml`) : fichiers suivis, titre et corps de la PR. Les messages de commit ne sont **pas** relus par elle : c'est à toi de les garder neutres. Le journal de la CI dit le fichier et la ligne, jamais le texte trouvé. Avant de pousser :
+
+```bash
+node .github/hygiene/banc.mjs
+node .github/hygiene/verifier.mjs chemins
+```
+
+La liste des clients n'est pas ici : la CI compare des empreintes à clé, reçues par `HYGIENE_CLIENTS`. Elle se met à jour avec `.github/hygiene/empreintes.mjs` (mode d'emploi en tête du fichier).
 
 ## 2. Les portes que tu ne franchis pas
 
@@ -36,7 +46,7 @@ git diff --cached --name-only | grep -E "pratcom-connect-bridge\.php|readme\.txt
 
 **Un seul tag en file d'attente à la fois, tous projets du portefeuille confondus.** C'est un plafond de cadence assumé, pas un oubli : deux versions en vol rendent impossible de savoir laquelle un client a reçue. Au 14/08, le créneau `v2.1.14` est réservé au pack Emplois — la file passe par la Super Vigie.
 
-**N'écris jamais** dans `_Portfolio\Ecosysteme_Connect_Etat.md` ni dans un `*_Chantiers_Etat.md`.
+**N'écris jamais** dans les fichiers d'état du portefeuille (écosystème ou chantiers) : ils sont tenus par la Super Vigie, hors de ce dépôt.
 
 ## 3. La règle des prémisses
 
@@ -72,7 +82,7 @@ export PATH="/c/Program Files/GitHub CLI:$PATH"
 **PHP 8.4.24 est installé** sur le poste, mais **pas dans le PATH d'un shell déjà ouvert** :
 
 ```bash
-export PATH="$(ls -d /c/Users/DELL/AppData/Local/Microsoft/WinGet/Packages/PHP.PHP.8.4*):$PATH"
+export PATH="$(ls -d "$(cygpath -u "$LOCALAPPDATA")"/Microsoft/WinGet/Packages/PHP.PHP.8.4*):$PATH"
 php -v
 ```
 
@@ -114,8 +124,6 @@ Ce plugin **consomme** l'API (`/api/bridge/handshake`, `/config`, `/events`, `/f
 
 ## 9. Ton relais
 
-```
-C:\Users\DELL\PratCom Media Dropbox\PratCom Média Inc\Claude\Desktop\Projets\_Portfolio\Relais_Local_<Sujet>_<AAAAMMJJ>.md
-```
+Un fichier `Relais_Local_<Sujet>_<AAAAMMJJ>.md`, dans le dossier interne du portefeuille. Son emplacement est dans ta mission ou dans tes consignes de poste, **jamais dans ce dépôt**.
 
 C'est le seul canal par lequel la Super Vigie apprend ce que tu as fait. Dis ce qui a frotté, ce que tu n'as **pas** pu vérifier, et ce que tu juges le plus à risque.
