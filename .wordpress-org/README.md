@@ -11,4 +11,4 @@ Convention 10up/wordpress-org-plugin-deploy action.
 
 Branding : fond dégradé `#2F3D44 → #377BA6`, logo Pratcom Connect, tagline FR « Loi 25, formulaires & chat IA pour PME ».
 
-> Les PNG binaires sont a uploader manuellement depuis `Dropbox/Pratcom Connect/Plugin-org-assets/` si le push MCP a echoue.
+> Les PNG binaires sont a uploader manuellement depuis le dossier interne des visuels du plugin (hors depot) si le push MCP a echoue.

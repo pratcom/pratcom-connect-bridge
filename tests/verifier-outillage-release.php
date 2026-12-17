@@ -52,7 +52,8 @@
  *     release.yml et garde-release.yml (son unique travail garde, avec le
  *     fichier entier). Leur texte est fige par empreinte SHA-256 du texte
  *     normalise (TRAVAUX_FIGES, fins de ligne indifferentes) ; ailleurs,
- *     aucune expression secrets, aucun GH_TOKEN, GITHUB_TOKEN ni github.token,
+ *     aucune expression secrets (sauf la ligne exacte de SECRET_PERMIS, une
+ *     fois, dans hygiene.yml), aucun GH_TOKEN, GITHUB_TOKEN ni github.token,
  *     et aucune cle de premier niveau hors de name, on, permissions,
  *     concurrency, jobs (env: ou defaults: changeraient les travaux figes).
  *     Cles citees ou avec un blanc avant le deux-points refusees (forme_yaml),
@@ -61,7 +62,7 @@
  *     CONTIENT $ ou un accent grave devant release refuse (${g}h, g${v}h).
  *   - Relecture C2 de la PR #83 (28/11) : B1, toute entree de
  *     .github/workflows est lue (.yml et .yaml) et toute entree hors des
- *     quatre noms de PERMISSIONS_ATTENDUES est refusee. RA, permissions d'un
+ *     noms de PERMISSIONS_ATTENDUES est refusee. RA, permissions d'un
  *     travail lues au retrait reel de ses cles, travail aux cles hors de 4
  *     colonnes refuse ; hors travaux figes, toute mention de github dans une
  *     expression ${{ }} hors de GITHUB_PERMIS_EXPRESSIONS est refusee (lignes
@@ -166,7 +167,7 @@ echo "Actions epinglees par SHA\n";
 
 // B1 (relecture C2 de la PR #83, 28/11) : GitHub execute aussi les .yaml du
 // dossier. Chaque entree du dossier est lue (.yml, .yaml ou autre), et toute
-// entree hors des quatre noms de PERMISSIONS_ATTENDUES est refusee
+// entree hors des noms de PERMISSIONS_ATTENDUES est refusee
 // (defauts_rc, categorie permissions).
 $dossierWorkflows = $racine . '/.github/workflows';
 $workflows = [];
@@ -285,7 +286,7 @@ verifier('build-org.yml : empreinte sha256 de wp-cli.phar (64 hex) verifiee avan
 echo "Permissions et extraction de tous les workflows\n";
 
 $nomsWorkflows = array_map('basename', $workflows);
-foreach (['ci.yml', 'release.yml', 'build-org.yml', 'garde-release.yml'] as $attendu) {
+foreach (['ci.yml', 'release.yml', 'build-org.yml', 'garde-release.yml', 'hygiene.yml'] as $attendu) {
     verifier("$attendu present", in_array($attendu, $nomsWorkflows, true));
 }
 foreach ($nomsWorkflows as $nom) {
@@ -962,8 +963,14 @@ const PERMISSIONS_ATTENDUES = [
     'build-org.yml' => ['<fichier>' => '{}', 'build-org' => 'contents=read'],
     'ci.yml' => ['<fichier>' => 'contents=read', 'lint' => null],
     'garde-release.yml' => ['<fichier>' => '{}', 'garde' => 'contents=write'],
+    'hygiene.yml' => ['<fichier>' => 'contents=read', 'chemins' => null, 'noms' => null],
     'release.yml' => ['<fichier>' => '{}', 'build' => 'contents=read', 'publier' => 'contents=write'],
 ];
+
+// Seul secret permis hors des travaux figes : la liste a empreintes du controle
+// d'hygiene, sur sa ligne exacte, une seule fois, dans ce seul fichier. Elle ne
+// donne aucun droit sur le depot ni sur les releases.
+const SECRET_PERMIS = ['hygiene.yml' => '          HYGIENE_CLIENTS: ${{ secrets.HYGIENE_CLIENTS }}'];
 
 // Le garde, ligne a ligne : chaque commande ouvre sa ligne, rien ne la precede.
 const GARDE_SCRIPT = [
@@ -1144,6 +1151,10 @@ function defauts_rc(array $textes): array
     foreach ($textes as $nom => $texte) {
         $hors = isset(TRAVAUX_FIGES[$nom]) ? decouper_fige($texte, TRAVAUX_FIGES[$nom]['travail'])[1]
             : explode("\n", str_replace("\r\n", "\n", $texte));
+        $permise = isset(SECRET_PERMIS[$nom]) ? array_search(SECRET_PERMIS[$nom], $hors, true) : false;
+        if ($permise !== false) {
+            unset($hors[$permise]);
+        }
         foreach (jetons_hors_figes($hors) as $jeton) {
             $d['jeton'][] = "$nom : $jeton (hors des travaux figes de TRAVAUX_FIGES)";
         }
@@ -1182,9 +1193,9 @@ function defauts_rc(array $textes): array
             }
         }
         if (!array_key_exists($nom, PERMISSIONS_ATTENDUES)) {
-            // B1 : seuls les quatre noms de PERMISSIONS_ATTENDUES (GitHub lit
+            // B1 : seuls les noms de PERMISSIONS_ATTENDUES (GitHub lit
             // .yml et .yaml ; tout autre fichier du dossier est refuse aussi).
-            $d['permissions'][] = "$nom : fichier de .github/workflows hors des quatre noms de PERMISSIONS_ATTENDUES ("
+            $d['permissions'][] = "$nom : fichier de .github/workflows hors des noms de PERMISSIONS_ATTENDUES ("
                 . implode(', ', array_keys(PERMISSIONS_ATTENDUES)) . ')';
             continue;
         }
@@ -1228,7 +1239,7 @@ verifier('RC : toute creation de release a toutes ses valeurs de --draft vraies'
 verifier('RC : une seule publication (--draft lu comme booleen), dans release.yml', $defauts['publication'] === [], implode('; ', $defauts['publication']));
 verifier('RC : garde sans if:, commande en tete de ligne, sur tout asset autre que le seul zip', $defauts['garde'] === [], implode('; ', $defauts['garde']));
 verifier('RC : aucune expression ${{ dans un run: (tous workflows)', $defauts['expression'] === [], implode('; ', $defauts['expression']));
-verifier('RC, RA et B1 : seuls les quatre fichiers, permissions de chaque fichier et de chaque travail (cles a 4 colonnes) egales a la liste exacte',$defauts['permissions'] === [], implode('; ', $defauts['permissions']));
+verifier('RC, RA et B1 : seuls les fichiers attendus, permissions de chaque fichier et de chaque travail (cles a 4 colonnes) egales a la liste exacte',$defauts['permissions'] === [], implode('; ', $defauts['permissions']));
 verifier('RH : seuls les noms de ACTIONS_AUTORISEES, dans tous les workflows (correction 1, R3)', $defauts['actions'] === [], implode('; ', $defauts['actions']));
 verifier('RH : aucun appel de release par une variable shell, une substitution ou gh alias', $defauts['gh_variable'] === [], implode('; ', $defauts['gh_variable']));
 verifier('Correction 1 : aucune etape ni travail en flux YAML, aucune cle echappee, ancre ou alias (tous workflows)', $defauts['forme_yaml'] === [], implode('; ', $defauts['forme_yaml']));
@@ -1382,6 +1393,17 @@ $detournees['secret dans la suite d\'une chaine citee qui commence par #'] = ['b
     "          php-version: '8.1'\n        env:\n          X: \"a\n            # \${{ secrets.PAT }}\"\n", 'jeton'];
 $detournees['GH_TOKEN au premier niveau de release.yml'] = ['release.yml', "\nconcurrency:\n",
     "\nenv:\n  GH_TOKEN: \${{ github.token }}\n\nconcurrency:\n", 'jeton'];
+// SECRET_PERMIS : la ligne admise ne passe ni ailleurs, ni deux fois, ni sous un autre nom.
+$ligneHygiene = SECRET_PERMIS['hygiene.yml'] . "\n";
+$detournees['HYGIENE_CLIENTS dans ci.yml'] = ['ci.yml', "      - name: Bancs CLI (tests/*.php)\n",
+    "      - name: Bancs CLI (tests/*.php)\n        env:\n" . $ligneHygiene, 'jeton'];
+$detournees['autre secret sur la ligne admise (hygiene.yml)'] = ['hygiene.yml', $ligneHygiene,
+    "          HYGIENE_CLIENTS: \${{ secrets.PAT }}\n", 'jeton'];
+$detournees['second secret apres la ligne admise (hygiene.yml)'] = ['hygiene.yml', $ligneHygiene,
+    $ligneHygiene . "          AUTRE: \${{ secrets.PAT }}\n", 'jeton'];
+$detournees['ligne admise ecrite deux fois (hygiene.yml)'] = ['hygiene.yml', $ligneHygiene, $ligneHygiene . $ligneHygiene, 'jeton'];
+$detournees['ecriture donnee au travail noms (hygiene.yml)'] = ['hygiene.yml', "  noms:\n    runs-on: ubuntu-latest\n",
+    "  noms:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: write\n", 'permissions'];
 // Correction 2 (regle de structure, b) : texte fige de publier et du garde.
 $detournees['etape ajoutee a publier'] = ['release.yml', $avantJoindre,
     "      - name: x\n        run: echo x\n\n" . $avantJoindre, 'travail_fige'];
@@ -1462,12 +1484,12 @@ foreach (['publier-vite.yaml' => $ajout, 'publier-vite.yml' => $ajout, 'release.
     verifier("B1 : fichier ajoute rouge [permissions] : .github/workflows/$ajoute", !isset($reels[$ajoute]) && $vus['permissions'] !== [],
         'categorie permissions attendue, vues : ' . implode(', ', array_keys(array_filter($vus))));
 }
-// Temoin de B1 : le dossier reel n'a que les quatre noms, et ils sont verts.
+// Temoin de B1 : le dossier reel n'a que les noms attendus, et ils sont verts.
 $entreesReelles = array_map('basename', $workflows);
 sort($entreesReelles);
 $quatre = array_keys(PERMISSIONS_ATTENDUES);
 sort($quatre);
-verifier('B1 : .github/workflows ne contient que les quatre noms de PERMISSIONS_ATTENDUES (.yml et .yaml lus)', $entreesReelles === $quatre, implode(', ', $entreesReelles));
+verifier('B1 : .github/workflows ne contient que les noms de PERMISSIONS_ATTENDUES (.yml et .yaml lus)', $entreesReelles === $quatre, implode(', ', $entreesReelles));
 
 // RA : controles unitaires de la lecture au retrait reel et de la liste blanche.
 $travaux6 = travaux("jobs:\n  t:\n      runs-on: x\n      permissions: write-all\n");

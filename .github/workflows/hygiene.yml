@@ -1,0 +1,49 @@
+name: Hygiene du depot public
+
+# Ce depot est public : aucun chemin de poste, aucun chemin Dropbox, aucun nom
+# de client, ni dans les fichiers suivis, ni dans le titre ou le corps d'une
+# pull request. Regles et mode d'emploi : .github/hygiene/.
+#
+# - chemins : le banc, puis les chemins. Aucune valeur privee, marche sur un fork.
+# - noms : compare des empreintes a cle. La liste des clients n'est nulle part
+#   en clair ici ; la valeur HYGIENE_CLIENTS porte la cle et les empreintes.
+#   Absente (fork, ou depot pas encore regle), le travail ECHOUE en le disant.
+#
+# `edited` : corriger le titre ou le corps relance le controle.
+# `pull_request` et jamais `pull_request_target` : le code d'un fork ne doit
+# pas tourner avec la valeur.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  chemins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Banc du controle
+        run: node .github/hygiene/banc.mjs
+
+      - name: Aucun chemin de poste ni chemin Dropbox
+        run: node .github/hygiene/verifier.mjs chemins
+
+  noms:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Aucun nom de la liste des clients
+        env:
+          HYGIENE_CLIENTS: ${{ secrets.HYGIENE_CLIENTS }}
+        run: node .github/hygiene/verifier.mjs noms
