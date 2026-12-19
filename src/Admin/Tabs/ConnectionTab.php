@@ -8,7 +8,6 @@ use Pratcom\Connect\Bridge\Http\ApiClient;
 use Pratcom\Connect\Bridge\HealthCheck;
 use Pratcom\Connect\Bridge\Hotes;
 use Pratcom\Connect\Bridge\Suspension;
-use Pratcom\Connect\Bridge\Admin\AdminShell;
 
 /**
  * Onglet Connexion : liaison du site au workspace Pratcom Connect (cle pck_).
@@ -159,7 +158,7 @@ class ConnectionTab extends AbstractTab
                         <button type="submit" class="pc-btn pc-btn--primary">
                             <?php esc_html_e('Connecter', 'pratcom-connect'); ?>
                         </button>
-                        <a href="<?php echo esc_url(AdminShell::marketing_url('')); ?>" target="_blank" rel="noopener" class="pc-btn pc-btn--secondary">
+                        <a href="<?php echo esc_url(self::url_obtenir_cle()); ?>" target="_blank" rel="noopener" class="pc-btn pc-btn--secondary">
                             <?php esc_html_e('Obtenir votre clé', 'pratcom-connect'); ?>
                         </a>
                     </div>
@@ -167,6 +166,36 @@ class ConnectionTab extends AbstractTab
             </div>
         <?php endif; ?>
         <?php
+    }
+
+    /**
+     * Adresse de « Obtenir votre cle » : l'ecran Installer du CRM, ou le client
+     * inscrit l'adresse de son site puis copie sa cle.
+     *
+     * Avant la premiere connexion, le site ne connait pas son espace. Le lien
+     * passe donc par l'entree du CRM, qui retrouve l'espace du compte connecte
+     * et continue vers Installer. Un espace deja connu (cle a saisir de nouveau
+     * apres un changement de sels, par exemple) est nomme dans le lien.
+     *
+     * `site` ne porte que l'origine (schema, hote, port) : le CRM la propose,
+     * le client la confirme. Aucune cle ni donnee de compte ne part dans le lien.
+     */
+    public static function url_obtenir_cle(): string
+    {
+        $parametres = ['vers' => 'installer'];
+
+        $parties = wp_parse_url(home_url());
+        if (is_array($parties) && !empty($parties['scheme']) && !empty($parties['host'])) {
+            $parametres['site'] = $parties['scheme'] . '://' . $parties['host']
+                . (isset($parties['port']) ? ':' . $parties['port'] : '');
+        }
+
+        $espace = (string) get_option(Plugin::OPTION_WORKSPACE_SLUG, '');
+        if ($espace !== '') {
+            $parametres['espace'] = $espace;
+        }
+
+        return Hotes::base('app') . '/crm?' . http_build_query($parametres, '', '&', PHP_QUERY_RFC3986);
     }
 
     public function handle_connect(): void
