@@ -233,6 +233,7 @@ return [
         'Page de politique de confidentialité' => 'Privacy policy page',
         'Page publiée et liée, la bannière y pointe automatiquement.' => 'Page published and linked, the banner points to it automatically.',
         'Voir la page' => 'View the page',
+        'WordPress utilise déjà votre page « %s ». Pratcom Connect ne la remplace pas. Le bouton ci-dessous met la page de Pratcom Connect à sa place ; votre page reste dans WordPress.' => 'WordPress already uses your page “%s”. Pratcom Connect does not replace it. The button below puts the Pratcom Connect page in its place; your page stays in WordPress.',
         'Une page contenant le shortcode existe mais n\'est pas publiée.' => 'A page containing the shortcode exists but is not published.',
         'La page existe mais n\'est pas enregistrée comme page de politique de confidentialité de WordPress.' => 'The page exists but is not set as the WordPress privacy policy page.',
         'Aucune page de politique de confidentialité détectée.' => 'No privacy policy page detected.',

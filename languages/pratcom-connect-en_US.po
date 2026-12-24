@@ -841,6 +841,11 @@ msgstr "Page published and linked, the banner points to it automatically."
 msgid "Voir la page"
 msgstr "View the page"
 
+#. translators: %s: title of the privacy policy page chosen in WordPress
+#, php-format
+msgid "WordPress utilise déjà votre page « %s ». Pratcom Connect ne la remplace pas. Le bouton ci-dessous met la page de Pratcom Connect à sa place ; votre page reste dans WordPress."
+msgstr "WordPress already uses your page “%s”. Pratcom Connect does not replace it. The button below puts the Pratcom Connect page in its place; your page stays in WordPress."
+
 msgid "Une page contenant le shortcode existe mais n'est pas publiée."
 msgstr "A page containing the shortcode exists but is not published."
 

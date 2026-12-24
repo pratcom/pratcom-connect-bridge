@@ -78,14 +78,13 @@ class FreeBanner
         wp_enqueue_script(self::HANDLE, self::script_url(), [], PRATCOM_CONNECT_BRIDGE_VERSION, false);
         wp_script_add_data(self::HANDLE, 'strategy', 'defer');
 
-        $policy = PolicyPage::status();
         $config = [
             'version'  => (int) get_option(LocalRegistry::OPTION_BANNER_VERSION, 1),
             'texts'    => (object) [], // défauts FR/EN de privacy.js
             'settings' => [
                 'categories'      => ['statistics', 'marketing', 'preferences'],
                 'reconsentMonths' => 12,
-                'policyUrl'       => $policy['linked'] ? $policy['url'] : '',
+                'policyUrl'       => PolicyPage::url_publique(),
                 'defaultLang'     => Langues::depuis_locale(get_locale()),
             ],
             'theme'    => Plugin::get_theme() ?: null,

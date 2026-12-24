@@ -34,6 +34,17 @@ class PolicyPage
         add_action('admin_post_' . self::ACTION, [$this, 'handle_create']);
     }
 
+    /**
+     * Le contenu porte-t-il ce shortcode ? has_shortcode() répond toujours non
+     * pendant l'activation : l'extension est chargée après `plugins_loaded`,
+     * ses shortcodes ne sont pas encore enregistrés. Chaque réactivation créait
+     * donc une page de plus.
+     */
+    public static function contient(string $contenu, string $shortcode): bool
+    {
+        return preg_match('/(?<!\[)\[' . preg_quote($shortcode, '/') . '(?![\w-])/', $contenu) === 1;
+    }
+
     /** Page liée (option, sinon détection par contenu). null si absente. */
     public static function find_page(): ?\WP_Post
     {
@@ -43,7 +54,7 @@ class PolicyPage
             if ($page instanceof \WP_Post
                 && $page->post_type === 'page'
                 && $page->post_status !== 'trash'
-                && has_shortcode($page->post_content, self::SHORTCODE)
+                && self::contient($page->post_content, self::SHORTCODE)
             ) {
                 return $page;
             }
@@ -51,12 +62,70 @@ class PolicyPage
 
         $pages = get_pages(['number' => 200, 'post_status' => 'publish,draft']);
         foreach ($pages as $page) {
-            if (has_shortcode($page->post_content, self::SHORTCODE)) {
+            if (self::contient($page->post_content, self::SHORTCODE)) {
                 update_option(self::OPTION_PAGE_ID, $page->ID);
                 return $page;
             }
         }
         return null;
+    }
+
+    /**
+     * I-26 : la page de politique que le site a choisie dans WordPress
+     * (Réglages > Confidentialité) et qui n'est pas la nôtre. null si aucune,
+     * si elle est à la corbeille, si elle porte notre shortcode, ou si c'est
+     * le brouillon d'exemple de WordPress resté tel quel. Un brouillon en
+     * cours d'écriture est une page du site.
+     */
+    public static function page_du_site(): ?\WP_Post
+    {
+        $id = (int) get_option('wp_page_for_privacy_policy', 0);
+        $page = $id > 0 ? get_post($id) : null;
+        if (!$page instanceof \WP_Post
+            || $page->post_type !== 'page'
+            || in_array($page->post_status, ['trash', 'auto-draft'], true)
+            || self::contient($page->post_content, self::SHORTCODE)
+            || self::est_exemple_intact($page)
+        ) {
+            return null;
+        }
+        return $page;
+    }
+
+    /**
+     * Le brouillon posé par l'installation de WordPress, jamais modifié. Lui
+     * seul est un brouillon avec une date GMT : WordPress la laisse à zéro
+     * pour un brouillon créé à la main, et change post_modified à la première
+     * modification.
+     */
+    private static function est_exemple_intact(\WP_Post $page): bool
+    {
+        return $page->post_status === 'draft'
+            && $page->post_date_gmt !== '0000-00-00 00:00:00'
+            && $page->post_modified_gmt === $page->post_date_gmt;
+    }
+
+    /**
+     * À l'activation : crée et lie notre page, sauf si le site a déjà la
+     * sienne. Dans ce cas rien n'est créé, publié ni remplacé ; le bouton de
+     * l'onglet Confidentialité reste offert.
+     */
+    public static function a_l_activation(): void
+    {
+        if (self::page_du_site() === null) {
+            self::ensure_page();
+        }
+    }
+
+    /** Adresse de la politique pour la bannière : la nôtre si liée, sinon celle du site si publiée. */
+    public static function url_publique(): string
+    {
+        $status = self::status();
+        if ($status['linked']) {
+            return $status['url'];
+        }
+        $page = self::page_du_site();
+        return $page && $page->post_status === 'publish' ? (string) get_permalink($page) : '';
     }
 
     /**
@@ -204,7 +273,7 @@ class PolicyPage
                 if ($post instanceof \WP_Post
                     && $post->post_type === 'page'
                     && $post->post_status !== 'trash'
-                    && has_shortcode($post->post_content, self::SHORTCODE)
+                    && self::contient($post->post_content, self::SHORTCODE)
                 ) {
                     return (int) $tid;
                 }
@@ -214,7 +283,7 @@ class PolicyPage
         // b) Balayage : page portant le shortcode déjà rattachée à $lang.
         $pages = get_pages(['number' => 200, 'post_status' => 'publish,draft']);
         foreach ($pages as $page) {
-            if (!has_shortcode($page->post_content, self::SHORTCODE)) {
+            if (!self::contient($page->post_content, self::SHORTCODE)) {
                 continue;
             }
             if (Multilang::post_language((int) $page->ID) === $lang) {
@@ -271,7 +340,11 @@ class PolicyPage
             return;
         }
 
-        if ($status['page_id'] && !$status['published']) {
+        $du_site = self::page_du_site();
+        if ($du_site) {
+            /* translators: %s: title of the privacy policy page chosen in WordPress */
+            echo '<p>' . esc_html(sprintf(__('WordPress utilise déjà votre page « %s ». Pratcom Connect ne la remplace pas. Le bouton ci-dessous met la page de Pratcom Connect à sa place ; votre page reste dans WordPress.', 'pratcom-connect'), get_the_title($du_site))) . '</p>';
+        } elseif ($status['page_id'] && !$status['published']) {
             echo '<p style="color:#9a6700;">⚠ '
                 . esc_html__('Une page contenant le shortcode existe mais n\'est pas publiée.', 'pratcom-connect') . '</p>';
         } elseif ($status['page_id'] && !$status['linked']) {
