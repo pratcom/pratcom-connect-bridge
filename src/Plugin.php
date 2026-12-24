@@ -83,7 +83,9 @@ class Plugin
         // Auto-creation des pages legales (idempotent : ne duplique jamais une
         // page contenant deja le shortcode). L'utilisateur active le plugin :
         // creation acceptable, conforme au modele Complianz / Cookiebot.
-        Privacy\PolicyPage::ensure_page();
+        // I-26 : sauf si le site a deja sa propre page de politique. La notre
+        // reste en brouillon tant qu'elle porte « [à compléter] ».
+        Privacy\PolicyPage::a_l_activation();
         Privacy\CookiePolicyPage::ensure_page();
     }
 

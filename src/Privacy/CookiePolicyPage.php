@@ -43,7 +43,7 @@ class CookiePolicyPage
             if ($page instanceof \WP_Post
                 && $page->post_type === 'page'
                 && $page->post_status !== 'trash'
-                && has_shortcode($page->post_content, self::SHORTCODE)
+                && PolicyPage::contient($page->post_content, self::SHORTCODE)
             ) {
                 return $page;
             }
@@ -51,7 +51,7 @@ class CookiePolicyPage
 
         $pages = get_pages(['number' => 200, 'post_status' => 'publish,draft']);
         foreach ($pages as $page) {
-            if (has_shortcode($page->post_content, self::SHORTCODE)) {
+            if (PolicyPage::contient($page->post_content, self::SHORTCODE)) {
                 update_option(self::OPTION_PAGE_ID, $page->ID);
                 return $page;
             }
@@ -189,7 +189,7 @@ class CookiePolicyPage
                 if ($post instanceof \WP_Post
                     && $post->post_type === 'page'
                     && $post->post_status !== 'trash'
-                    && has_shortcode($post->post_content, self::SHORTCODE)
+                    && PolicyPage::contient($post->post_content, self::SHORTCODE)
                 ) {
                     return (int) $tid;
                 }
@@ -198,7 +198,7 @@ class CookiePolicyPage
 
         $pages = get_pages(['number' => 200, 'post_status' => 'publish,draft']);
         foreach ($pages as $page) {
-            if (!has_shortcode($page->post_content, self::SHORTCODE)) {
+            if (!PolicyPage::contient($page->post_content, self::SHORTCODE)) {
                 continue;
             }
             if (Multilang::post_language((int) $page->ID) === $lang) {

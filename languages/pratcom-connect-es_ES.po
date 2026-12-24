@@ -687,6 +687,30 @@ msgstr "Página publicada y vinculada; el aviso dirige a ella automáticamente."
 msgid "Voir la page"
 msgstr "Ver la página"
 
+#. translators: %s: title of the privacy policy page chosen in WordPress
+#, php-format
+msgid "WordPress utilise déjà votre page « %s ». Pratcom Connect ne la remplace pas."
+msgstr "WordPress ya usa su página «%s». Pratcom Connect no la reemplaza."
+
+msgid "Le bouton ci-dessous met la page de Pratcom Connect à sa place ; votre page reste dans WordPress."
+msgstr "El botón de abajo pone la página de Pratcom Connect en su lugar; su página permanece en WordPress."
+
+#. translators: %s: title of a page of the site that looks like a privacy policy
+#, php-format
+msgid "Votre site a déjà une page « %s ». Si c'est votre politique, choisissez-la dans Réglages, Confidentialité. Sinon, utilisez le bouton ci-dessous."
+msgstr "Su sitio ya tiene una página «%s». Si es su política, selecciónela en Ajustes, Privacidad. De lo contrario, use el botón de abajo."
+
+msgid "Cette page publiée contient encore « [à compléter] »."
+msgstr "Esta página publicada todavía contiene «[por completar]»."
+
+msgid "Pratcom Connect ne publie pas sa page tant qu'elle contient « [à compléter] »."
+msgstr "Pratcom Connect no publica su página mientras contenga «[por completar]»."
+
+#. translators: %s: comma-separated list of the company fields left empty
+#, php-format
+msgid "À remplir dans « Informations de l'entreprise », plus haut : %s."
+msgstr "Para completar en «Información de la empresa», más arriba: %s."
+
 msgid "Une page contenant le shortcode existe mais n'est pas publiée."
 msgstr "Existe una página que contiene el shortcode, pero no está publicada."
 
