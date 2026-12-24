@@ -1,7 +1,8 @@
 <?php
 /**
  * Banc CLI : la page de politique du site n'est jamais remplacee a
- * l'activation (I-26) ; une preuve de consentement n'est pas perdue parce que
+ * l'activation, et la notre reste en brouillon tant qu'elle porte
+ * « [à compléter] » (I-26) ; une preuve de consentement n'est pas perdue parce que
  * des visiteurs partagent l'adresse d'un mandataire (I-27, F47).
  *
  *   php tests/verifier-page-du-site-et-mandataire.php [--src=/autre/dossier/src]
@@ -40,6 +41,7 @@ $GLOBALS['mandataires'] = [];
 $GLOBALS['lignes'] = [];
 $GLOBALS['langues'] = [];
 $GLOBALS['langue_page'] = [];
+$GLOBALS['serveur'] = null; // Fragment de politique rendu par le serveur ; null = panne.
 
 class WP_Post
 {
@@ -47,6 +49,7 @@ class WP_Post
     public $post_type = 'page';
     public $post_status = 'publish';
     public $post_title = '';
+    public $post_name = '';
     public $post_content = '';
     public $post_date_gmt = '2026-01-01 00:00:00';
     public $post_modified_gmt = '2026-01-01 00:00:00';
@@ -80,6 +83,21 @@ function get_transient($k) { return $GLOBALS['transients'][$k] ?? false; }
 function set_transient($k, $v, $d = 0) { $GLOBALS['transients'][$k] = $v; return true; }
 function get_post($id) { return $GLOBALS['pages'][(int) $id] ?? null; }
 function get_pages($a = []) { return array_values(array_filter($GLOBALS['pages'], static fn($p) => $p->post_type === 'page' && in_array($p->post_status, ['publish', 'draft'], true))); }
+function get_posts($a = []) { return array_values(array_filter($GLOBALS['pages'], static fn($p) => $p->post_type === $a['post_type'] && in_array($p->post_status, $a['post_status'], true))); }
+function sanitize_title($t) { return trim((string) preg_replace('/[^a-z0-9]+/', '-', strtr(mb_strtolower($t), ['é' => 'e', 'è' => 'e', 'à' => 'a', 'í' => 'i', 'ó' => 'o', '’' => '', "'" => ''])), '-'); }
+function get_locale() { return 'fr_CA'; }
+function get_bloginfo($k = '') { return 'Site exemple'; }
+function date_i18n($f, $t = false) { return '24 décembre 2026'; }
+function shortcode_atts($d, $a, $t = '') { return array_merge($d, array_intersect_key((array) $a, $d)); }
+function add_shortcode($t, $f) { $GLOBALS['codes'][$t] = $f; }
+function add_filter(...$a) { return true; }
+function wp_load_alloptions() { return []; }
+function register_rest_route(...$a) { return true; }
+function wp_kses_post($t) { return $t; }
+function wp_remote_get($u, $a = []) { return $GLOBALS['serveur']; }
+function wp_remote_retrieve_response_code($r) { return $r === null ? 500 : 200; }
+function wp_remote_retrieve_body($r) { return (string) $r; }
+function add_query_arg($k, $v, $u = '') { return $u . '?' . $k . '=' . $v; }
 function get_permalink($p) { return 'https://site.exemple/page-' . ($p instanceof WP_Post ? $p->ID : (int) $p) . '/'; }
 function get_the_title($p) { return $p->post_title; }
 // Comme pendant une vraie activation : shortcodes pas encore enregistres.
@@ -98,7 +116,7 @@ function apply_filters($t, $v, ...$a)
     if ($t === 'wpml_element_language_details') { return (object) ['language_code' => $GLOBALS['langue_page'][$a[0]['element_id']] ?? '']; }
     return $v;
 }
-function is_admin() { return false; }
+function is_admin() { return $GLOBALS['admin'] ?? false; }
 function plugin_basename($f) { return basename($f); }
 function wp_next_scheduled($h) { return 1; }
 function admin_url($p = '') { return 'https://site.exemple/wp-admin/' . $p; }
@@ -127,6 +145,7 @@ namespace Banc {
 use Pratcom\Connect\Bridge\Plugin;
 use Pratcom\Connect\Bridge\Privacy\AdresseVisiteur;
 use Pratcom\Connect\Bridge\Privacy\CookiePolicyPage;
+use Pratcom\Connect\Bridge\Privacy\LocalPolicy;
 use Pratcom\Connect\Bridge\Privacy\LocalRegistry;
 use Pratcom\Connect\Bridge\Privacy\PolicyPage;
 
@@ -141,11 +160,17 @@ function verifier(string $nom, bool $vrai, string $detail = ''): void
 }
 
 const NATIVE = 'wp_page_for_privacy_policy';
+/** Informations de l'entreprise completes : la politique n'a plus de trou. */
+const INFOS = ['contactPhone' => '450 555-0100', 'address' => '1, rue Exemple', 'officerName' => 'Responsable exemple', 'contactEmail' => 'info@site.exemple'];
 
 /** Site neuf dont la page 3 est designee dans WordPress ; joue la vraie activation. */
-function activer(?array $page, array $langues = []): void
+function activer(?array $page, array $langues = [], array $infos = []): void
 {
-    $GLOBALS['options'] = [LocalRegistry::OPTION_DB_VERSION => LocalRegistry::DB_VERSION];
+    $GLOBALS['options'] = [LocalRegistry::OPTION_DB_VERSION => LocalRegistry::DB_VERSION, 'admin_email' => 'admin@site.exemple'];
+    $GLOBALS['transients'] = [];
+    if ($infos !== []) {
+        $GLOBALS['options'][LocalPolicy::OPTION_VARS] = $infos;
+    }
     $GLOBALS['pages'] = [];
     $GLOBALS['langue_page'] = [];
     $GLOBALS['langues'] = $langues;
@@ -157,7 +182,18 @@ function activer(?array $page, array $langues = []): void
 }
 function notres(): int
 {
-    return count(array_filter($GLOBALS['pages'], static fn($p) => strpos($p->post_content, '[' . PolicyPage::SHORTCODE) !== false));
+    return count(nos_statuts());
+}
+/** Statut de chacune de nos pages de politique. */
+function nos_statuts(): array
+{
+    return array_values(array_map(static fn($p) => $p->post_status, array_filter($GLOBALS['pages'], static fn($p) => strpos($p->post_content, '[' . PolicyPage::SHORTCODE) !== false)));
+}
+function onglet(): string
+{
+    ob_start();
+    PolicyPage::render_admin_section();
+    return (string) ob_get_clean();
 }
 
 echo "I-26. Activation : la page de politique du site reste en place\n";
@@ -183,13 +219,20 @@ foreach ([[], ['fr', 'en']] as $langues) {
         'page a la corbeille' => ['post_status' => 'trash'] + $ecrite,
     ];
     foreach ($remplacees as $nom => $page) {
-        activer($page, $langues);
-        $id = (int) get_option(NATIVE);
-        verifier("$mode, $nom : notre page est creee et liee", $id !== 3 && $id > 0 && PolicyPage::status()['linked'], (string) $id);
-        verifier("$mode, $nom : une page par langue", notres() === max(1, count($langues)));
-        $avant = count($GLOBALS['pages']);
-        Plugin::on_activate();
-        verifier("$mode, $nom : reactivation sans page en double", (int) get_option(NATIVE) === $id && count($GLOBALS['pages']) === $avant, (string) (count($GLOBALS['pages']) - $avant));
+        foreach (['draft' => [], 'publish' => INFOS] as $statut => $infos) {
+            $cas = "$mode, $nom, " . ($infos === [] ? 'a completer' : 'complete');
+            activer($page, $langues, $infos);
+            $id = (int) get_option(NATIVE);
+            verifier("$cas : notre page est creee et designee", $id !== 3 && $id > 0 && PolicyPage::status()['page_id'] === $id, (string) $id);
+            verifier("$cas : statut $statut", nos_statuts() === array_fill(0, max(1, count($langues)), $statut), implode(',', nos_statuts()));
+            verifier("$cas : la banniere ne pointe que vers une page publiee", PolicyPage::url_publique() === ($infos === [] ? '' : get_permalink($id)));
+            $avant = serialize([$GLOBALS['pages'], get_option(NATIVE)]);
+            Plugin::on_activate();
+            verifier("$cas : reactivation sans page en double ni changement", serialize([$GLOBALS['pages'], get_option(NATIVE)]) === $avant);
+            $GLOBALS['options'][LocalPolicy::OPTION_VARS] = INFOS;
+            Plugin::on_activate();
+            verifier("$cas : reactivation, un brouillon n'est jamais publie d'office", nos_statuts()[0] === $statut);
+        }
     }
 }
 foreach (['[pratcom_privacy_policy]' => true, '[pratcom_privacy_policy lang="fr"]' => true, '[[pratcom_privacy_policy]]' => false, '[pratcom_privacy_policy_x]' => false, 'pratcom_privacy_policy' => false] as $contenu => $attendu) {
@@ -198,7 +241,7 @@ foreach (['[pratcom_privacy_policy]' => true, '[pratcom_privacy_policy lang="fr"
 activer(null);
 $GLOBALS['options'][NATIVE] = 99;
 Plugin::on_activate();
-verifier('reglage vers une page effacee : notre page est liee', PolicyPage::status()['linked']);
+verifier('reglage vers une page effacee : notre page est designee', get_option(NATIVE) === PolicyPage::status()['page_id'] && get_option(NATIVE) !== 99);
 
 echo "I-26. Le site est revenu a sa page, puis reactive l'extension\n";
 activer(null);
@@ -210,18 +253,138 @@ Plugin::on_activate();
 verifier('la page choisie reste', get_option(NATIVE) === 7);
 verifier('notre brouillon n\'est pas republie', $notre->post_status === 'draft');
 
+echo "I-26. Politique du site publiee, mais non choisie dans Reglages\n";
+/** Site dont la page 5 porte ce titre et cette adresse ; reglage natif vide. */
+function activer_avec_page(array $page, array $langues = []): void
+{
+    activer(null, $langues);
+    $GLOBALS['pages'] = [5 => new \WP_Post(['ID' => 5] + $page + ['post_content' => '<p>Texte du site.</p>', 'post_modified_gmt' => '2026-02-01 00:00:00'])];
+    unset($GLOBALS['options'][NATIVE], $GLOBALS['options'][PolicyPage::OPTION_PAGE_ID], $GLOBALS['options'][PolicyPage::OPTION_PAGE_IDS_BY_LANG], $GLOBALS['options'][CookiePolicyPage::OPTION_PAGE_ID]);
+    Plugin::on_activate();
+}
+$reconnues = [
+    ['post_title' => 'Politique de confidentialité'],
+    ['post_title' => 'Notre politique de confidentialité et de cookies'],
+    ['post_title' => 'Politique relative à la collecte et à l\'utilisation des renseignements personnels'],
+    ['post_title' => 'Protection des renseignements personnels'],
+    ['post_title' => 'Vie privée'],
+    ['post_title' => 'Loi 25'],
+    ['post_title' => 'Privacy Policy'],
+    ['post_title' => 'Política de privacidad'],
+    ['post_title' => 'Mentions', 'post_name' => 'politique-de-confidentialite-2'],
+    ['post_title' => 'Privacy Policy', 'post_status' => 'private'],
+    ['post_title' => 'Politique de confidentialité', 'post_status' => 'draft', 'post_date_gmt' => '0000-00-00 00:00:00', 'post_modified_gmt' => '0000-00-00 00:00:00'],
+];
+foreach ([[], ['fr', 'en']] as $langues) {
+    foreach ($reconnues as $page) {
+        activer_avec_page($page, $langues);
+        $nom = ($langues === [] ? '' : 'multilingue, ') . $page['post_title'] . ' (' . ($page['post_name'] ?? $page['post_status'] ?? 'publish') . ')';
+        $p5 = $GLOBALS['pages'][5];
+        verifier("$nom : aucune politique creee, reglage inchange", notres() === 0 && get_option(NATIVE) === false);
+        verifier("$nom : page intacte", $p5->post_title === $page['post_title'] && $p5->post_status === ($page['post_status'] ?? 'publish') && $p5->post_content === '<p>Texte du site.</p>');
+    }
+}
+foreach (['Accueil', 'Politique de retour', 'Politique relative aux témoins', 'Conditions d\'utilisation', 'Avis de nos clients', 'Private events'] as $titre) {
+    activer_avec_page(['post_title' => $titre]);
+    verifier("$titre : pas une politique, la notre est creee", notres() === 1);
+}
+activer_avec_page(['post_title' => 'Privacy Policy', 'post_status' => 'draft', 'post_modified_gmt' => '2026-01-01 00:00:00']);
+verifier('exemple de WordPress intact, non choisi : la notre est creee', notres() === 1);
+activer_avec_page(['post_title' => 'Politique <b>de confidentialité</b>']);
+$html = onglet();
+verifier('onglet : la page trouvee est nommee et echappee', strpos($html, 'Politique &lt;b&gt;de confidentialité') !== false && strpos($html, 'Aucune page') === false);
+verifier('onglet : le bouton reste offert', strpos($html, '<button>Créer la page</button>') !== false);
+verifier('banniere : jamais de lien devine d\'apres un nom', PolicyPage::url_publique() === '');
+activer(null, [], INFOS);
+$id = (int) get_option(NATIVE);
+$GLOBALS['pages'][7] = new \WP_Post(['ID' => 7, 'post_title' => 'Politique de confidentialité'] + $ecrite);
+Plugin::on_activate();
+verifier('notre page deja liee le reste, meme si une autre porte ce nom', get_option(NATIVE) === $id && PolicyPage::status()['linked'] && notres() === 1);
+activer(null, ['fr', 'en'], INFOS);
+$GLOBALS['pages'][7] = new \WP_Post(['ID' => 7, 'post_title' => 'Politique de confidentialité'] + $ecrite);
+$GLOBALS['langues'][] = 'es';
+Plugin::on_activate();
+verifier('notre page deja liee : une langue ajoutee recoit la sienne a la reactivation', notres() === 3);
+
+echo "I-26. Site qui a deja notre page publiee avec des trous (version precedente)\n";
+activer(null);
+$id = (int) get_option(NATIVE);
+$GLOBALS['pages'][$id]->post_status = 'publish';
+$avant = serialize([$GLOBALS['pages'], $GLOBALS['options'][NATIVE]]);
+$GLOBALS['admin'] = true;
+Plugin::boot();
+Plugin::boot();
+$GLOBALS['admin'] = false;
+verifier('mise a jour (chargement sans activation) : aucune page creee, publiee, renommee ni remplacee', serialize([$GLOBALS['pages'], $GLOBALS['options'][NATIVE]]) === $avant);
+Plugin::on_activate();
+verifier('reactivation : elle n\'est pas depubliee', serialize([$GLOBALS['pages'], $GLOBALS['options'][NATIVE]]) === $avant);
+PolicyPage::ensure_page();
+verifier('bouton : elle n\'est pas depubliee', $GLOBALS['pages'][$id]->post_status === 'publish');
+$html = onglet();
+verifier('onglet : la page publiee a completer est signalee', strpos($html, 'Page publiée et liée') !== false && strpos($html, 'Cette page publiée contient encore « [à compléter] »') !== false);
+verifier('onglet : les champs vides sont nommes', strpos($html, 'Téléphone de contact, Adresse postale, Responsable de la protection des renseignements.') !== false);
+$GLOBALS['options'][NATIVE] = 0;
+verifier('onglet : publiee mais non liee, le bouton reste offert', strpos(onglet(), '<button>Publier et lier la page</button>') !== false);
+
+echo "I-26. Du brouillon a la publication\n";
+foreach ([[], ['fr', 'en']] as $langues) {
+    $mode = $langues === [] ? 'une langue' : 'multilingue';
+    activer(null, $langues);
+    $id = (int) get_option(NATIVE);
+    $html = onglet();
+    verifier("$mode : l'onglet dit pourquoi, sans bouton sans effet", strpos($html, 'ne publie pas sa page tant') !== false && strpos($html, '<button>') === false);
+    PolicyPage::ensure_page();
+    verifier("$mode : meme par le bouton, une page a completer reste en brouillon", array_unique(nos_statuts()) === ['draft']);
+    foreach (array_keys(INFOS) as $cle) {
+        if ($cle === 'contactEmail') { continue; } // Repli : courriel d'administration.
+        $GLOBALS['options'][LocalPolicy::OPTION_VARS] = array_diff_key(INFOS, [$cle => 1]);
+        PolicyPage::ensure_page();
+        verifier("$mode : il manque $cle, encore en brouillon", array_unique(nos_statuts()) === ['draft'] && count(LocalPolicy::champs_manquants()) === 1);
+    }
+    $GLOBALS['options'][LocalPolicy::OPTION_VARS] = INFOS;
+    $html = onglet();
+    verifier("$mode : complete, le bouton revient et l'avertissement part", strpos($html, '<button>Publier et lier la page</button>') !== false && strpos($html, 'à compléter') === false);
+    PolicyPage::ensure_page();
+    verifier("$mode : le bouton publie et lie", array_unique(nos_statuts()) === ['publish'] && PolicyPage::status()['linked'] && (int) get_option(NATIVE) === $id);
+    verifier("$mode : une page par langue", notres() === max(1, count($langues)));
+}
+activer(null, [], INFOS);
+$id = (int) get_option(NATIVE);
+$GLOBALS['pages'][$id]->post_status = 'draft';
+$GLOBALS['pages'][$id]->post_content .= '<p>Adresse : [à compléter]</p>';
+PolicyPage::ensure_page();
+verifier('trou ecrit dans la page elle-meme : encore en brouillon', $GLOBALS['pages'][$id]->post_status === 'draft');
+
+echo "I-26. Site connecte : le texte vient du serveur\n";
+foreach (['serveur a trous' => ['<p>[à compléter]</p>', 'draft'], 'serveur complet' => ['<p>Politique complete.</p>', 'publish'], 'serveur en panne' => [null, 'draft']] as $nom => [$fragment, $statut]) {
+    activer(null);
+    $GLOBALS['pages'] = [];
+    $GLOBALS['transients'] = [];
+    $GLOBALS['options'] = [Plugin::OPTION_STATUS => 'connected', Plugin::OPTION_WORKSPACE_ID => 'e-1', Plugin::OPTION_WORKSPACE_SLUG => 'exemple', Plugin::OPTION_FEATURE_PACKS => ['privacy' => true]] + $GLOBALS['options'];
+    unset($GLOBALS['options'][NATIVE]);
+    $GLOBALS['serveur'] = $fragment;
+    Plugin::on_activate();
+    verifier("$nom : statut $statut", nos_statuts() === [$statut], implode(',', nos_statuts()));
+}
+$GLOBALS['options'][LocalPolicy::OPTION_VARS] = array_diff_key(INFOS, ['contactEmail' => 1]);
+verifier('connecte : le courriel de contact fait partie des champs a remplir', LocalPolicy::champs_manquants() === ['Courriel de contact']);
+$GLOBALS['options'][Plugin::OPTION_STATUS] = 'disconnected';
+verifier('non connecte : le courriel a un repli', LocalPolicy::champs_manquants() === []);
+$GLOBALS['serveur'] = null;
+
 echo "I-26. Banniere et onglet\n";
 activer($ecrite);
 verifier('la banniere pointe vers la page du site', PolicyPage::url_publique() === 'https://site.exemple/page-3/', PolicyPage::url_publique());
-ob_start();
-PolicyPage::render_admin_section();
-$html = (string) ob_get_clean();
+$html = onglet();
 verifier('onglet : la page du site est nommee', strpos($html, 'Notre politique') !== false && strpos($html, 'Aucune page') === false);
-verifier('onglet : le bouton reste offert', strpos($html, '<button>Créer la page</button>') !== false);
+verifier('onglet : a completer, pas de bouton', strpos($html, '<button>') === false && strpos($html, 'Le bouton ci-dessous') === false);
+PolicyPage::ensure_page();
+verifier('bouton, a completer : notre brouillon ne prend pas la place de la page du site', get_option(NATIVE) === 3 && nos_statuts() === ['draft']);
+activer($ecrite, [], INFOS);
 $GLOBALS['pages'][3]->post_title = '<script>x</script>';
-ob_start();
-PolicyPage::render_admin_section();
-verifier('onglet : titre echappe', strpos((string) ob_get_clean(), '<script>') === false);
+$html = onglet();
+verifier('onglet : complete, le bouton est offert et explique', strpos($html, '<button>Créer la page</button>') !== false && strpos($html, 'Le bouton ci-dessous') !== false);
+verifier('onglet : titre echappe', strpos($html, '<script>') === false);
 $id = PolicyPage::ensure_page();
 verifier('bouton : notre page est liee a la demande', $id !== 3 && get_option(NATIVE) === $id && PolicyPage::url_publique() === get_permalink($id));
 verifier('bouton : la page du site n\'est pas touchee', $GLOBALS['pages'][3]->post_status === 'publish');

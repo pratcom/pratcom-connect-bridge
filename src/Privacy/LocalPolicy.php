@@ -3,6 +3,7 @@
 namespace Pratcom\Connect\Bridge\Privacy;
 
 use Pratcom\Connect\Bridge\Langues;
+use Pratcom\Connect\Bridge\Plugin;
 
 /**
  * Template LOCAL de la politique de confidentialité (tier Free / fallback).
@@ -28,6 +29,48 @@ class LocalPolicy
     public const TEMPLATE_VERSION = '2026-06-09.1';
     public const OPTION_VARS = 'pratcom_connect_privacy_policy_vars';
     public const OPTION_COOKIES = 'pratcom_connect_privacy_cookies';
+
+    /** Texte affiché à la place d'un renseignement manquant, par langue. */
+    public const A_COMPLETER = ['fr' => '[à compléter]', 'en' => '[to be completed]', 'es' => '[por completar]'];
+
+    /** Le texte porte-t-il encore « [à compléter] », dans une langue ou l'autre ? */
+    public static function porte_a_completer(string $texte): bool
+    {
+        foreach (self::A_COMPLETER as $marque) {
+            if (strpos($texte, $marque) !== false) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Champs de « Informations de l'entreprise » encore vides et sans valeur
+     * de repli : ceux que variables() remplace par « [à compléter] ».
+     *
+     * @return array<int, string> libellés de l'onglet Confidentialité
+     */
+    public static function champs_manquants(): array
+    {
+        $libelles = [
+            'contactPhone' => __('Téléphone de contact', 'pratcom-connect'),
+            'address'      => __('Adresse postale', 'pratcom-connect'),
+            'officerName'  => __('Responsable de la protection des renseignements', 'pratcom-connect'),
+        ];
+        $variables = self::variables('fr');
+        $manquants = array_values(array_filter(
+            $libelles,
+            static fn(string $cle): bool => $variables[$cle] === self::A_COMPLETER['fr'],
+            ARRAY_FILTER_USE_KEY
+        ));
+        // Site connecté : le texte local ne sert que si le courriel est saisi
+        // lui aussi (has_company_info), sinon celui du serveur reste affiché.
+        $saisies = get_option(self::OPTION_VARS, []);
+        if (Plugin::is_connected() && trim((string) (is_array($saisies) ? $saisies['contactEmail'] ?? '' : '')) === '') {
+            array_unshift($manquants, __('Courriel de contact', 'pratcom-connect'));
+        }
+        return $manquants;
+    }
 
     /**
      * Les informations d'entreprise locales (option OPTION_VARS) ont-elles été
@@ -60,8 +103,7 @@ class LocalPolicy
     /** @return array<string, string> */
     private static function variables(string $lang): array
     {
-        $missing_labels = ['fr' => '[à compléter]', 'en' => '[to be completed]', 'es' => '[por completar]'];
-        $missing = $missing_labels[$lang];
+        $missing = self::A_COMPLETER[$lang];
         $saved = get_option(self::OPTION_VARS, []);
         if (!is_array($saved)) {
             $saved = [];

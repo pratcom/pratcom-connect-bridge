@@ -106,14 +106,119 @@ class PolicyPage
     }
 
     /**
+     * I-26 : une page du site qui a l'air d'une politique de confidentialité
+     * d'après son titre ou son adresse, sans être choisie dans Réglages >
+     * Confidentialité. Une page publiée passe avant une autre. En cas d'erreur
+     * sur le nom, rien n'est créé à l'activation et le bouton reste offert.
+     */
+    public static function page_au_nom_de_politique(): ?\WP_Post
+    {
+        $pages = get_posts([
+            'post_type'        => 'page',
+            'post_status'      => ['publish', 'private', 'draft', 'pending', 'future'],
+            'numberposts'      => -1,
+            'orderby'          => 'ID',
+            'order'            => 'ASC',
+            'suppress_filters' => true, // WPML : pages de toutes les langues.
+            'lang'             => '',   // Polylang : idem.
+        ]);
+        $trouvee = null;
+        foreach ($pages as $page) {
+            if (!$page instanceof \WP_Post
+                || self::contient($page->post_content, self::SHORTCODE)
+                || self::contient($page->post_content, CookiePolicyPage::SHORTCODE)
+                || self::est_exemple_intact($page)
+                || !(self::nom_de_politique($page->post_name) || self::nom_de_politique(sanitize_title($page->post_title)))
+            ) {
+                continue;
+            }
+            if ($page->post_status === 'publish') {
+                return $page;
+            }
+            $trouvee = $trouvee ?? $page;
+        }
+        return $trouvee;
+    }
+
+    /** $nom : titre ou adresse de page, sans accents, mots séparés par « - ». */
+    private static function nom_de_politique(string $nom): bool
+    {
+        return preg_match(
+            '/^(confidentialite|vie-privee|loi-25|privacy|privacidad)(-\d+)?$'
+            . '|(^|-)(politique|declaration|avis|charte|protection)-([a-z0-9]+-){0,8}(confidentialite|vie-privee|(renseignements|donnees)-personnel(le)?s)(-|$)'
+            . '|(^|-)privacy-(policy|notice|statement)(-|$)'
+            . '|(^|-)(politica|aviso|declaracion)-([a-z0-9]+-){0,3}(privacidad|datos-personales)(-|$)/',
+            $nom
+        ) === 1;
+    }
+
+    /**
      * À l'activation : crée et lie notre page, sauf si le site a déjà la
      * sienne. Dans ce cas rien n'est créé, publié ni remplacé ; le bouton de
-     * l'onglet Confidentialité reste offert.
+     * l'onglet Confidentialité reste offert. Notre page déjà là n'est ni
+     * publiée ni dépubliée : son statut est le choix du site.
      */
     public static function a_l_activation(): void
     {
-        if (self::page_du_site() === null) {
-            self::ensure_page();
+        if (self::page_du_site() !== null) {
+            return;
+        }
+        $notre = self::find_page();
+        $liee = $notre && (int) get_option('wp_page_for_privacy_policy', 0) === $notre->ID;
+        if ($liee || self::page_au_nom_de_politique() === null) {
+            self::ensure_page(false);
+        }
+    }
+
+    /**
+     * Le visiteur lirait-il « [à compléter] » sur une page qui a ce contenu ?
+     * On regarde le vrai rendu : sur un site connecté, il peut venir du serveur.
+     */
+    private static function a_completer(string $contenu): bool
+    {
+        if (LocalPolicy::porte_a_completer($contenu)) {
+            return true;
+        }
+        preg_match_all('/(?<!\[)\[' . self::SHORTCODE . '(?![\w-])[^\]]*/', $contenu, $codes);
+        foreach ($codes[0] as $code) {
+            $lang = preg_match('/\slang=["\']?([a-z]+)/i', $code, $m) === 1 ? $m[1] : '';
+            if (LocalPolicy::porte_a_completer((new PolicyShortcode())->render(['lang' => $lang]))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Insère notre page : publiée si elle est complète, sinon en brouillon. 0 si échec. */
+    private static function inserer(string $titre, string $contenu): int
+    {
+        $page_id = wp_insert_post([
+            'post_type'    => 'page',
+            'post_status'  => self::a_completer($contenu) ? 'draft' : 'publish',
+            'post_title'   => $titre,
+            'post_content' => $contenu,
+        ]);
+        return (!is_wp_error($page_id) && $page_id) ? (int) $page_id : 0;
+    }
+
+    /** Publie notre page, sauf si elle porte encore « [à compléter] ». */
+    private static function publier_si_complete(int $page_id): void
+    {
+        $page = get_post($page_id);
+        if ($page instanceof \WP_Post && $page->post_status !== 'publish' && !self::a_completer($page->post_content)) {
+            wp_update_post(['ID' => $page_id, 'post_status' => 'publish']);
+        }
+    }
+
+    /**
+     * Enregistre notre page dans le réglage WP natif (Réglages > Confidentialité).
+     * Un brouillon ne prend jamais la place de la page choisie par le site.
+     */
+    private static function lier(int $page_id): void
+    {
+        $page = get_post($page_id);
+        if ($page instanceof \WP_Post && ($page->post_status === 'publish' || self::page_du_site() === null)) {
+            update_option('wp_page_for_privacy_policy', $page_id);
         }
     }
 
@@ -154,45 +259,44 @@ class PolicyPage
      * Cree (ou publie) la page de politique si nécessaire ET l'enregistre
      * comme page de politique de confidentialité native de WordPress.
      * Idempotent : ne duplique jamais une page contenant déjà le shortcode.
+     * Jamais publiée par nous tant qu'elle porte « [à compléter] ».
+     *
+     * $publier : publier aussi notre brouillon existant, une fois complet
+     * (bouton de l'onglet). Faux à l'activation.
      *
      * Multilingue (WPML / Polylang) : crée + lie une page dans CHAQUE langue
      * active ; OPTION_PAGE_ID = page de la langue par défaut. Repli mono-page
      * sinon. Renvoie l'ID de la page (langue par défaut) ou 0. Sert au
      * handler admin-post ET à l'auto-création à l'activation du plugin.
      */
-    public static function ensure_page(): int
+    public static function ensure_page(bool $publier = true): int
     {
         if (Multilang::is_active()) {
-            $default_id = self::ensure_multilingual();
+            $default_id = self::ensure_multilingual($publier);
             if ($default_id > 0) {
-                update_option('wp_page_for_privacy_policy', $default_id);
+                self::lier($default_id);
             }
             return $default_id;
         }
 
         $page = self::find_page();
-        if (!$page) {
-            $page_id = wp_insert_post([
-                'post_type'    => 'page',
-                'post_status'  => 'publish',
-                'post_title'   => __('Politique de confidentialité', 'pratcom-connect'),
-                'post_content' => '<!-- wp:shortcode -->[' . self::SHORTCODE . ']<!-- /wp:shortcode -->',
-            ]);
-            if (!is_wp_error($page_id) && $page_id) {
-                update_option(self::OPTION_PAGE_ID, (int) $page_id);
-                $page = get_post($page_id);
+        $page_id = $page ? (int) $page->ID : 0;
+        if ($page_id === 0) {
+            $page_id = self::inserer(
+                __('Politique de confidentialité', 'pratcom-connect'),
+                '<!-- wp:shortcode -->[' . self::SHORTCODE . ']<!-- /wp:shortcode -->'
+            );
+            if ($page_id > 0) {
+                update_option(self::OPTION_PAGE_ID, $page_id);
             }
-        } elseif ($page->post_status !== 'publish') {
-            wp_update_post(['ID' => $page->ID, 'post_status' => 'publish']);
-            $page = get_post($page->ID);
+        } elseif ($publier) {
+            self::publier_si_complete($page_id);
         }
 
-        if ($page instanceof \WP_Post) {
-            // Enregistrement dans le réglage WP natif (Réglages > Confidentialité)
-            update_option('wp_page_for_privacy_policy', $page->ID);
-            return (int) $page->ID;
+        if ($page_id > 0) {
+            self::lier($page_id);
         }
-        return 0;
+        return $page_id;
     }
 
     /**
@@ -203,7 +307,7 @@ class PolicyPage
      *
      * Appelé uniquement quand Multilang::is_active() est vrai.
      */
-    private static function ensure_multilingual(): int
+    private static function ensure_multilingual(bool $publier): int
     {
         $languages = Multilang::languages();
         $default   = Multilang::default_language();
@@ -224,9 +328,8 @@ class PolicyPage
         foreach ($ordered as $lang) {
             $existing = self::find_page_for_lang($lang, $source_id);
             if ($existing > 0) {
-                $post = get_post($existing);
-                if ($post instanceof \WP_Post && $post->post_status !== 'publish') {
-                    wp_update_post(['ID' => $existing, 'post_status' => 'publish']);
+                if ($publier) {
+                    self::publier_si_complete($existing);
                 }
                 $page_id = $existing;
             } else {
@@ -293,16 +396,13 @@ class PolicyPage
         return 0;
     }
 
-    /** Insère une page (publiée) pour une langue ; shortcode forcé sur $lang. */
+    /** Insère une page pour une langue ; shortcode forcé sur $lang. */
     private static function insert_lang_page(string $lang): int
     {
-        $page_id = wp_insert_post([
-            'post_type'    => 'page',
-            'post_status'  => 'publish',
-            'post_title'   => Multilang::page_title('privacy', $lang),
-            'post_content' => '<!-- wp:shortcode -->[' . self::SHORTCODE . ' lang="' . esc_attr($lang) . '"]<!-- /wp:shortcode -->',
-        ]);
-        return (!is_wp_error($page_id) && $page_id) ? (int) $page_id : 0;
+        return self::inserer(
+            Multilang::page_title('privacy', $lang),
+            '<!-- wp:shortcode -->[' . self::SHORTCODE . ' lang="' . esc_attr($lang) . '"]<!-- /wp:shortcode -->'
+        );
     }
 
     /** Handler admin-post (cap manage_options + nonce). */
@@ -330,6 +430,8 @@ class PolicyPage
     public static function render_admin_section(): void
     {
         $status = self::status();
+        $notre = self::find_page();
+        $a_completer = self::a_completer($notre ? $notre->post_content : '[' . self::SHORTCODE . ']');
         echo '<h2>' . esc_html__('Page de politique de confidentialité', 'pratcom-connect') . '</h2>';
 
         if ($status['linked']) {
@@ -337,13 +439,25 @@ class PolicyPage
                 . esc_html__('Page publiée et liée, la bannière y pointe automatiquement.', 'pratcom-connect')
                 . ' <a href="' . esc_url($status['url']) . '" target="_blank" rel="noopener">'
                 . esc_html__('Voir la page', 'pratcom-connect') . '</a></p>';
+            if ($a_completer) {
+                self::render_a_completer(__('Cette page publiée contient encore « [à compléter] ».', 'pratcom-connect'));
+            }
             return;
         }
 
         $du_site = self::page_du_site();
+        $nommee = $du_site || $notre ? null : self::page_au_nom_de_politique();
+        // Pas de bouton sans effet : incomplète, notre page ne serait ni publiée, ni liée à la place de celle du site.
+        $bouton = !$a_completer || $status['published'] || (!$notre && !$du_site);
         if ($du_site) {
             /* translators: %s: title of the privacy policy page chosen in WordPress */
-            echo '<p>' . esc_html(sprintf(__('WordPress utilise déjà votre page « %s ». Pratcom Connect ne la remplace pas. Le bouton ci-dessous met la page de Pratcom Connect à sa place ; votre page reste dans WordPress.', 'pratcom-connect'), get_the_title($du_site))) . '</p>';
+            echo '<p>' . esc_html(sprintf(__('WordPress utilise déjà votre page « %s ». Pratcom Connect ne la remplace pas.', 'pratcom-connect'), get_the_title($du_site))) . '</p>';
+            if ($bouton) {
+                echo '<p>' . esc_html__('Le bouton ci-dessous met la page de Pratcom Connect à sa place ; votre page reste dans WordPress.', 'pratcom-connect') . '</p>';
+            }
+        } elseif ($nommee) {
+            /* translators: %s: title of a page of the site that looks like a privacy policy */
+            echo '<p>' . esc_html(sprintf(__('Votre site a déjà une page « %s ». Si c\'est votre politique, choisissez-la dans Réglages, Confidentialité. Sinon, utilisez le bouton ci-dessous.', 'pratcom-connect'), get_the_title($nommee))) . '</p>';
         } elseif ($status['page_id'] && !$status['published']) {
             echo '<p style="color:#9a6700;">⚠ '
                 . esc_html__('Une page contenant le shortcode existe mais n\'est pas publiée.', 'pratcom-connect') . '</p>';
@@ -352,6 +466,15 @@ class PolicyPage
                 . esc_html__('La page existe mais n\'est pas enregistrée comme page de politique de confidentialité de WordPress.', 'pratcom-connect') . '</p>';
         } else {
             echo '<p>' . esc_html__('Aucune page de politique de confidentialité détectée.', 'pratcom-connect') . '</p>';
+        }
+
+        if ($a_completer) {
+            self::render_a_completer($status['published']
+                ? __('Cette page publiée contient encore « [à compléter] ».', 'pratcom-connect')
+                : __('Pratcom Connect ne publie pas sa page tant qu\'elle contient « [à compléter] ».', 'pratcom-connect'));
+        }
+        if (!$bouton) {
+            return;
         }
 
         echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
@@ -369,5 +492,17 @@ class PolicyPage
         echo '<p class="description">'
             . esc_html__('La page contient le shortcode [pratcom_privacy_policy] : contenu généré automatiquement, tableau des témoins inclus, mis à jour sans intervention.', 'pratcom-connect')
             . '</p>';
+    }
+
+    /** Avertissement « [à compléter] » et champs à remplir, s'il en manque. */
+    private static function render_a_completer(string $constat): void
+    {
+        echo '<p style="color:#9a6700;">⚠ ' . esc_html($constat);
+        $champs = LocalPolicy::champs_manquants();
+        if ($champs !== []) {
+            /* translators: %s: comma-separated list of the company fields left empty */
+            echo ' ' . esc_html(sprintf(__('À remplir dans « Informations de l\'entreprise », plus haut : %s.', 'pratcom-connect'), implode(', ', $champs)));
+        }
+        echo '</p>';
     }
 }

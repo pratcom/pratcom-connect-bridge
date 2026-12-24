@@ -775,7 +775,26 @@ msgstr ""
 
 #. translators: %s: title of the privacy policy page chosen in WordPress
 #, php-format
-msgid "WordPress utilise déjà votre page « %s ». Pratcom Connect ne la remplace pas. Le bouton ci-dessous met la page de Pratcom Connect à sa place ; votre page reste dans WordPress."
+msgid "WordPress utilise déjà votre page « %s ». Pratcom Connect ne la remplace pas."
+msgstr ""
+
+msgid "Le bouton ci-dessous met la page de Pratcom Connect à sa place ; votre page reste dans WordPress."
+msgstr ""
+
+#. translators: %s: title of a page of the site that looks like a privacy policy
+#, php-format
+msgid "Votre site a déjà une page « %s ». Si c'est votre politique, choisissez-la dans Réglages, Confidentialité. Sinon, utilisez le bouton ci-dessous."
+msgstr ""
+
+msgid "Cette page publiée contient encore « [à compléter] »."
+msgstr ""
+
+msgid "Pratcom Connect ne publie pas sa page tant qu'elle contient « [à compléter] »."
+msgstr ""
+
+#. translators: %s: comma-separated list of the company fields left empty
+#, php-format
+msgid "À remplir dans « Informations de l'entreprise », plus haut : %s."
 msgstr ""
 
 msgid "Une page contenant le shortcode existe mais n'est pas publiée."
