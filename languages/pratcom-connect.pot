@@ -773,6 +773,11 @@ msgstr ""
 msgid "Voir la page"
 msgstr ""
 
+#. translators: %s: title of the privacy policy page chosen in WordPress
+#, php-format
+msgid "WordPress utilise déjà votre page « %s ». Pratcom Connect ne la remplace pas. Le bouton ci-dessous met la page de Pratcom Connect à sa place ; votre page reste dans WordPress."
+msgstr ""
+
 msgid "Une page contenant le shortcode existe mais n'est pas publiée."
 msgstr ""
 

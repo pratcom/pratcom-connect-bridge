@@ -9,7 +9,8 @@ namespace Pratcom\Connect\Bridge\Privacy;
  * - Table dédiée {prefix}pratcom_consents (install via dbDelta, idempotent).
  * - REST POST /wp-json/pratcom-connect/v1/consent : enregistré par la
  *   bannière en mode local (privacy.js data-mode="local"). Public (les
- *   visiteurs ne sont pas connectés), rate-limité par IP, IP jamais en
+ *   visiteurs ne sont pas connectés), rate-limité par IP (celle du visiteur
+ *   derrière un CDN ou un mandataire, voir AdresseVisiteur), IP jamais en
  *   clair (hash SHA-256 + sel du site). E-24 (27/11) : refusé sans en-tête
  *   Origin du site (le navigateur l'envoie sur tout POST de privacy.js).
  *   Pas de nonce : il casserait les pages mises en cache.
@@ -35,6 +36,12 @@ class LocalRegistry
     public const EXPORT_ACTION = 'pratcom_privacy_export_csv';
     private const RATE_LIMIT = 20;          // requêtes max…
     private const RATE_WINDOW = HOUR_IN_SECONDS; // …par IP par heure
+    /**
+     * I-27, F47 : limite d'une adresse que plusieurs visiteurs peuvent partager
+     * (mandataire dont on ne peut pas tirer l'adresse du visiteur). Sous
+     * PLAFOND_GLOBAL : une seule adresse ne remplit pas le compteur du site.
+     */
+    public const LIMITE_ADRESSE_PARTAGEE = 300;
     /**
      * E-24, E-29 : plafond pour tout le site, par tranche horaire UTC fixe
      * (filtre `pratcom_connect_registre_plafond_global`).
@@ -111,18 +118,22 @@ class LocalRegistry
         ]);
     }
 
-    private static function ip_hash(): string
+    private static function hacher(string $adresse): string
     {
-        $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash((string) $_SERVER['REMOTE_ADDR'])) : '';
-        return hash('sha256', wp_salt('auth') . '|' . $ip);
+        return hash('sha256', wp_salt('auth') . '|' . $adresse);
     }
 
-    /** Plafond par IP (20 par heure). Le plafond global ne joue pas ici. */
-    private function rate_limited(): bool
+    /**
+     * Plafond par visiteur (20 par heure), ou LIMITE_ADRESSE_PARTAGEE si
+     * l'adresse peut en cacher plusieurs. Le plafond global ne joue pas ici.
+     *
+     * @param array{ip: string, partagee: bool} $adresse
+     */
+    private function rate_limited(array $adresse): bool
     {
-        $key = 'pratcom_consent_rl_' . substr(self::ip_hash(), 0, 32);
+        $key = 'pratcom_consent_rl_' . substr(self::hacher(AdresseVisiteur::groupe($adresse['ip'])), 0, 32);
         $count = (int) get_transient($key);
-        if ($count >= self::RATE_LIMIT) {
+        if ($count >= ($adresse['partagee'] ? self::LIMITE_ADRESSE_PARTAGEE : self::RATE_LIMIT)) {
             return true;
         }
         set_transient($key, $count + 1, self::RATE_WINDOW);
@@ -171,7 +182,8 @@ class LocalRegistry
      */
     public function handle_consent($request)
     {
-        if ($this->rate_limited()) {
+        $adresse = AdresseVisiteur::lire((array) wp_unslash($_SERVER));
+        if ($this->rate_limited($adresse)) {
             return new \WP_REST_Response(['error' => 'rate_limited'], 429);
         }
 
@@ -221,7 +233,7 @@ class LocalRegistry
             'template_version' => LocalPolicy::TEMPLATE_VERSION,
             'language'         => $lang,
             'source_url'       => $source,
-            'ip_hash'          => self::ip_hash(),
+            'ip_hash'          => self::hacher($adresse['ip']),
             'user_agent'       => $ua,
         ]);
 
