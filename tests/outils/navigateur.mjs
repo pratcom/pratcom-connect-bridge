@@ -24,7 +24,7 @@ const TRACEURS = [
 
 export async function ouvrirChrome(port) {
   const exe = [process.env.CHROME, '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium',
-    'C:/Program Files/Google/Chrome/Application/chrome.exe'].find((c) => c && existsSync(c));
+    process.env.ProgramFiles && join(process.env.ProgramFiles, 'Google/Chrome/Application/chrome.exe')].find((c) => c && existsSync(c));
   if (!exe) {
     console.log('SKIP EXPLICITE : aucun Chrome sur ce poste, poser CHROME=<chemin>.');
     process.exit(process.env.GITHUB_ACTIONS ? 1 : 2);
