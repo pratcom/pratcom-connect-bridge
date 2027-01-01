@@ -25,9 +25,18 @@ class FreeBanner
     public const OPTION_BADGE_ENABLED = 'pratcom_connect_privacy_free_badge';
     public const HANDLE = 'pratcom-connect-privacy-free';
 
+    /** Catégorie « Analytiques » d'un site sans les statistiques de Connect. */
+    private const TEXTE_STATISTIQUES = [
+        'fr' => 'Nous aident à comprendre comment le site est utilisé afin de l’améliorer. Données agrégées.',
+        'en' => 'Help us understand how the site is used so we can improve it. Aggregated data.',
+        'es' => 'Nos ayudan a comprender cómo se utiliza el sitio para mejorarlo. Datos agregados.',
+    ];
+
     public function __construct()
     {
         add_action('wp_enqueue_scripts', [$this, 'maybe_enqueue'], 1);
+        // wp_head 1 : juste apres wp_enqueue_scripts, avant les autres balises.
+        add_action('wp_head', [$this, 'imprimer'], 1);
     }
 
     public static function is_active(): bool
@@ -76,7 +85,8 @@ class FreeBanner
         }
 
         wp_enqueue_script(self::HANDLE, self::script_url(), [], PRATCOM_CONNECT_BRIDGE_VERSION, false);
-        wp_script_add_data(self::HANDLE, 'strategy', 'defer');
+        // Jamais `defer` ni `async` : une balise de mesure placee dans la page
+        // s'executerait avant la banniere, et reposerait ses temoins apres un retrait.
 
         $policy = PolicyPage::status();
         $config = [
@@ -91,6 +101,20 @@ class FreeBanner
             'theme'    => Plugin::get_theme() ?: null,
             'trackers' => Presets::trackers_for_banner(),
         ];
+
+        // Langues que le site sert vraiment (FR/EN sans attribution).
+        $config['settings']['langues'] = Langues::servies();
+
+        // privacy.js décrit les statistiques détaillées de Connect (parcours
+        // relié au dossier). Sans le loader de Connect, elles n'existent pas :
+        // texte simple, et le oui donné sous ce texte ne les couvre pas.
+        $statistiques_connect = Plugin::is_connected() && !Suspension::est_suspendu();
+        if (!$statistiques_connect) {
+            $config['texts'] = array_map(
+                static fn(string $texte): array => ['categories' => ['statistics' => ['desc' => $texte]]],
+                self::TEXTE_STATISTIQUES
+            );
+        }
 
         // Google Consent Mode v2 (Privacy v2), couplage local. Si activé, la
         // config locale porte consentModeV2 pour que privacy.js émette les
@@ -122,6 +146,9 @@ class FreeBanner
             'config'          => $config,
             'consentEndpoint' => rest_url('pratcom-connect/v1/consent'),
         ];
+        if (!$statistiques_connect) {
+            $local['revisionStatistiques'] = 1;
+        }
 
         wp_add_inline_script(
             self::HANDLE,
@@ -129,6 +156,14 @@ class FreeBanner
             'before'
         );
         add_filter('script_loader_tag', [$this, 'filter_tag'], 10, 2);
+    }
+
+    /** Imprime privacy.js tout de suite ; WordPress ne le reimprime pas ensuite. */
+    public function imprimer(): void
+    {
+        if (wp_script_is(self::HANDLE, 'enqueued')) {
+            wp_print_scripts([self::HANDLE]);
+        }
     }
 
     /** Ajoute data-mode="local" + data-client sur le tag de privacy.js. */

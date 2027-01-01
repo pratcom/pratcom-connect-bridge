@@ -256,8 +256,7 @@ function feuilles(array $objet, string $prefixe = ''): array
 $js = file_get_contents($racine . '/assets/js/privacy.js');
 preg_match('/var DEFAULT_TEXTS = (\{.*?\n  \});/s', $js, $m);
 $initiaux = objet_js($m[1]);
-preg_match('/DEFAULT_TEXTS\.es = (\{.*?\n  \});/s', $js, $m);
-$espagnol = feuilles(objet_js($m[1]));
+$espagnol = feuilles($initiaux['es'] ?? []);
 $francais = feuilles($initiaux['fr']);
 verifier('JS memes cles es et fr', array_keys($espagnol) === array_keys($francais));
 verifier('JS memes cles en et fr', array_keys(feuilles($initiaux['en'])) === array_keys($francais));
@@ -265,10 +264,8 @@ foreach ($francais as $cle => $texte) {
     verifier("JS $cle es non vide sauf footer", isset($espagnol[$cle]) && ($cle === 'footer' || trim($espagnol[$cle]) !== ''));
     verifier("JS $cle marqueurs", marqueurs($espagnol[$cle] ?? '') === marqueurs($texte));
 }
-$sans_ajout = preg_replace('/  \/\/ Traduction independante du chat[^\n]*\n  DEFAULT_TEXTS\.es = \{.*?\n  \};\n\n/s', '', $js, 1, $remplacements);
-verifier('JS un seul ajout dormant', $remplacements === 1);
-verifier('JS FR/EN et selecteur identiques avant/apres', hash('sha256', $sans_ajout) === $figees['privacy_js']);
-echo 'privacy.js : ' . count($espagnol) . " cles par langue, es inactif.\n";
+// L'integrite du fichier lui-meme est tenue par verifier-copie-privacy.php.
+echo 'privacy.js : ' . count($espagnol) . " cles par langue.\n";
 
 echo "Langues ES : $ok verifications OK, " . count($echecs) . " echec(s).\n";
 exit($echecs === [] ? 0 : 1);

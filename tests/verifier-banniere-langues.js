@@ -10,19 +10,26 @@ const vm = require('node:vm');
 const fichier = process.argv[2] || path.join(__dirname, '../assets/js/privacy.js');
 const source = fs.readFileSync(fichier, 'utf8');
 new vm.Script(source, { filename: fichier });
-const selecteur = source.match(/  function resolveLang\(\) \{[\s\S]*?\n  \}(?=\n  function deepMerge)/);
-assert.ok(selecteur, 'selecteur de langue present dans privacy.js');
-const programme = new vm.Script(selecteur[0] + '\nresolveLang();', { filename: fichier });
+// Le selecteur et la liste des langues qu'il consulte, pris dans le vrai fichier.
+const langues = source.match(/  var SUPPORTED_LANGUAGES = [\s\S]*?(?=\n  if \(window\.__pratcomPrivacyLoaded\))/);
+const selecteur = source.match(/  function resolveLang\(\) \{[\s\S]*?\n  \}(?=\n  function textesPublics)/);
+assert.ok(langues && selecteur, 'selecteur de langue present dans privacy.js');
+const programme = new vm.Script(langues[0] + '\n' + selecteur[0] + '\nresolveLang();', { filename: fichier });
 
-// La traduction ES preparee et des textes personnalises ne valent pas activation.
+// Des textes personnalises ne valent pas activation. L'espagnol n'est servi que
+// si l'espace l'attribue : FreeBanner envoie Langues::servies() et un defaut
+// pris dans cette liste (verifier-copie-privacy.php).
 const configurations = [
   [null, 'fr'],
   [{}, 'fr'],
   [{ settings: {} }, 'fr'],
   ...[
-    ['fr', 'fr'], ['en', 'en'], ['es', 'fr'], ['de', 'fr'], ['fil', 'fr'],
+    ['fr', 'fr'], ['en', 'en'], ['de', 'fr'], ['fil', 'fr'],
     ['', 'fr'], [null, 'fr'], [false, 'fr'], ['en_CA', 'fr'],
-  ].map(([defaultLang, repli]) => [{ settings: { defaultLang }, texts: { es: { title: 'Titulo ficticio' } } }, repli]),
+  ].flatMap(([defaultLang, repli]) => [undefined, ['fr', 'en']].map((servies) =>
+    [{ settings: { defaultLang, langues: servies }, texts: { es: { title: 'Titulo ficticio' } } }, repli])),
+  [{ settings: { defaultLang: 'en', langues: ['fr', 'en', 'es'] } }, 'en', 'es'],
+  [{ settings: { defaultLang: 'es', langues: ['fr', 'en', 'es'] } }, 'es', 'es'],
 ];
 
 // Priorite historique : data-lang, puis document.lang, puis defaultLang.
@@ -34,14 +41,15 @@ const cas = [
 ];
 
 let ok = 0;
-for (const [config, repli] of configurations) {
+for (const [config, repli, espagnol] of configurations) {
   for (const [attribut, locale, attendue] of cas) {
     const resultat = programme.runInNewContext({
       config,
       script: { getAttribute: (nom) => nom === 'data-lang' ? attribut : null },
       document: { documentElement: { lang: locale } },
     }, { timeout: 1000 });
-    assert.equal(resultat, attendue || repli,
+    const demandeEs = (attribut || locale).slice(0, 2) === 'es';
+    assert.equal(resultat, attendue || (demandeEs && espagnol) || repli,
       JSON.stringify({ attribut, locale, config }));
     ok++;
   }

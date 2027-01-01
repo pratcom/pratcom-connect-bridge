@@ -87,14 +87,45 @@ class Presets
     }
 
     /**
-     * Liste de trackers (format privacy.js : id/category/scriptPatterns)
-     * dérivée des presets sélectionnés, sert à la bannière Free locale.
+     * Traceurs que la bannière bloque toujours, cochés ou non : la liste
+     * `TRACKERS` de privacy.js. Elle est répétée ici parce que privacy.js
+     * REMPLACE sa liste par celle qu'on lui donne (sur un espace Connect, le
+     * serveur envoie la liste entière).
+     * tests/verifier-copie-privacy.php compare les deux.
+     */
+    private const TRACEURS_DE_BASE = [
+        'ga4'              => ['statistics', ['googletagmanager.com/gtag/js', 'google-analytics.com']],
+        'gtm'              => ['marketing', ['googletagmanager.com/gtm.js']],
+        'google-ads'       => ['marketing', ['googleadservices.com', 'doubleclick.net', 'googlesyndication.com']],
+        'meta-pixel'       => ['marketing', ['connect.facebook.net']],
+        'hotjar'           => ['statistics', ['static.hotjar.com', 'script.hotjar.com']],
+        'clarity'          => ['statistics', ['clarity.ms']],
+        'linkedin-insight' => ['marketing', ['snap.licdn.com']],
+        'tiktok-pixel'     => ['marketing', ['analytics.tiktok.com']],
+        'bing-uet'         => ['marketing', ['bat.bing.com']],
+        'pinterest-tag'    => ['marketing', ['s.pinimg.com/ct/']],
+        'hubspot'          => ['marketing', ['hs-scripts.com', 'hs-analytics.net', 'hsadspixel.net']],
+        'x-pixel'          => ['marketing', ['static.ads-twitter.com']],
+        'snapchat-pixel'   => ['marketing', ['sc-static.net/scevent']],
+    ];
+
+    /**
+     * Liste de trackers (format privacy.js : id/category/scriptPatterns) de la
+     * bannière Free locale : les traceurs de base, COMPLÉTÉS par les presets
+     * cochés. Cocher un preset n'en débloque jamais un autre.
      *
-     * @return array<int, array{id: string, category: string, scriptPatterns: string[]}>
+     * `temoins` : noms (`*` admis) des témoins que le preset déclare sur le
+     * site même. Un retrait les efface ; ceux d'un tiers sont hors de portée
+     * d'une page.
+     *
+     * @return array<int, array{id: string, category: string, scriptPatterns: string[], temoins: string[]}>
      */
     public static function trackers_for_banner(): array
     {
         $trackers = [];
+        foreach (self::TRACEURS_DE_BASE as $id => [$categorie, $motifs]) {
+            $trackers[$id] = ['id' => $id, 'category' => $categorie, 'scriptPatterns' => $motifs, 'temoins' => []];
+        }
         foreach (self::selected() as $preset) {
             if (empty($preset['blockedByDefault'])) {
                 continue; // nécessaires (Woo, reCAPTCHA) : jamais bloqués
@@ -103,13 +134,24 @@ class Presets
             if (!is_array($patterns) || !count($patterns)) {
                 continue;
             }
-            $trackers[] = [
-                'id'             => (string) ($preset['id'] ?? ''),
+            $temoins = [];
+            foreach (is_array($preset['cookies'] ?? null) ? $preset['cookies'] : [] as $c) {
+                if (empty($c['thirdParty']) && !empty($c['name'])) {
+                    $temoins[] = (string) $c['name'];
+                }
+            }
+            $id = (string) ($preset['id'] ?? '');
+            $trackers[$id] = [
+                'id'             => $id,
                 'category'       => (string) ($preset['category'] ?? 'marketing'),
-                'scriptPatterns' => array_values(array_map('strval', $patterns)),
+                'scriptPatterns' => array_values(array_unique(array_merge(
+                    $trackers[$id]['scriptPatterns'] ?? [],
+                    array_map('strval', $patterns)
+                ))),
+                'temoins'        => $temoins,
             ];
         }
-        return $trackers;
+        return array_values($trackers);
     }
 
     /**
