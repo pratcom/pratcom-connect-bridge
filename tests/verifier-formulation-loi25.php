@@ -74,11 +74,11 @@ foreach ($fichiers as $chemin) {
 }
 
 // 2. Sous-titre de l'onglet Privacy et ses traductions.
-$fr = 'Vous aide à respecter vos obligations de la Loi 25 : consentement, blocage des traceurs, registre et tableau de bord, au-delà de Privacy Free.';
-$en = 'Helps you meet your Law 25 obligations: consent, tracker blocking, registry and dashboard, beyond Privacy Free.';
+$fr = 'Vous aide à respecter vos obligations de la Loi 25 : consentement, blocage des traceurs, registre et tableau de bord.';
+$en = 'Helps you meet your Law 25 obligations: consent, tracker blocking, registry and dashboard.';
 $traductions = [
     'en' => $en,
-    'es' => 'Le ayuda a cumplir sus obligaciones de la Ley 25 de Quebec: consentimiento, bloqueo de rastreadores, registro y panel, más allá de Privacy Free.',
+    'es' => 'Le ayuda a cumplir sus obligaciones de la Ley 25 de Quebec: consentimiento, bloqueo de rastreadores, registro y panel.',
 ];
 
 verifier('PrivacyTab.php porte le sous-titre FR', str_contains(file_get_contents($racine . '/src/Admin/Tabs/PrivacyTab.php'), "__('" . $fr . "'"));

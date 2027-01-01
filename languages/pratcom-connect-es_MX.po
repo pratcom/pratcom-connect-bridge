@@ -474,8 +474,11 @@ msgstr "Privacidad"
 msgid "Permission refusée."
 msgstr "Permiso denegado."
 
-msgid "Privacy Free : bannière de consentement locale (Loi 25), presets de plugins populaires, registre de consentements et pages légales (politique + déclaration de témoins)."
-msgstr "Privacy Free: aviso de consentimiento local (Ley 25 de Quebec), ajustes predefinidos para plugins populares, registro de consentimientos y páginas legales (política y declaración de cookies)."
+msgid "Bannière de consentement, registre de consentements et pages légales, avec le module Privacy Connect."
+msgstr "Aviso de consentimiento, registro de consentimientos y páginas legales, con el módulo Privacy Connect."
+
+msgid "Presets de plugins populaires, registre de consentements et pages légales (politique et déclaration de témoins)."
+msgstr "Ajustes predefinidos para plugins populares, registro de consentimientos y páginas legales (política y declaración de cookies)."
 
 msgid "Réglages de confidentialité enregistrés."
 msgstr "Ajustes de privacidad guardados."
@@ -492,14 +495,17 @@ msgstr "Cookies detectadas eliminadas."
 msgid "Témoins détectés ajoutés à la liste manuelle (à classer)."
 msgstr "Cookies detectadas agregadas a la lista manual (pendientes de clasificación)."
 
-msgid "Bannière de consentement Free"
-msgstr "Aviso de consentimiento Free"
+msgid "Bannière de consentement locale"
+msgstr "Aviso de consentimiento local"
 
 msgid "Ne pas activer si le module Privacy Connect est déjà actif sur ce site, les deux bannières ne doivent pas coexister."
 msgstr "No lo active si el módulo Privacy Connect ya está activo en este sitio; los dos avisos no deben coexistir."
 
-msgid "Activer la bannière Privacy Free (100 % locale, zéro appel serveur)"
-msgstr "Activar el aviso de Privacy Free (100 % local, sin llamadas al servidor)"
+msgid "Cette bannière n'est plus proposée aux nouveaux sites. Sur le vôtre, elle continue de fonctionner : vous pouvez la désactiver et la réactiver ici."
+msgstr "Este aviso ya no se ofrece a los sitios nuevos. En el suyo sigue funcionando: puede desactivarlo y volver a activarlo aquí."
+
+msgid "Activer la bannière locale (zéro appel serveur)"
+msgstr "Activar el aviso local (sin llamadas al servidor)"
 
 msgid "La bannière utilise les presets cochés ci-dessous pour bloquer les scripts non essentiels avant le consentement du visiteur."
 msgstr "El aviso utiliza los ajustes predefinidos seleccionados abajo para bloquear los scripts no esenciales antes del consentimiento del visitante."
@@ -627,8 +633,8 @@ msgstr "Exportar CSV"
 msgid "Privacy Connect"
 msgstr "Privacy Connect"
 
-msgid "Vous aide à respecter vos obligations de la Loi 25 : consentement, blocage des traceurs, registre et tableau de bord, au-delà de Privacy Free."
-msgstr "Le ayuda a cumplir sus obligaciones de la Ley 25 de Quebec: consentimiento, bloqueo de rastreadores, registro y panel, más allá de Privacy Free."
+msgid "Vous aide à respecter vos obligations de la Loi 25 : consentement, blocage des traceurs, registre et tableau de bord."
+msgstr "Le ayuda a cumplir sus obligaciones de la Ley 25 de Quebec: consentimiento, bloqueo de rastreadores, registro y panel."
 
 msgid "Bannière de consentement, blocage automatique des traceurs et registre vérifiable, avec dossier self-service et tableau de bord des consentements."
 msgstr "Aviso de consentimiento, bloqueo automático de rastreadores y registro verificable, con expediente de autoservicio y panel de consentimientos."
@@ -650,9 +656,6 @@ msgstr "Google Consent Mode v2"
 
 msgid "Alertes nouveau traceur"
 msgstr "Alertas de nuevos rastreadores"
-
-msgid "Module fourni par le service Pratcom Connect (abonnement requis). Privacy Free ci-dessus reste disponible gratuitement."
-msgstr "Módulo proporcionado por el servicio Pratcom Connect (requiere suscripción). Privacy Free, descrito arriba, sigue disponible de forma gratuita."
 
 msgid "Découvrir Connect Privacy"
 msgstr "Conocer Connect Privacy"
