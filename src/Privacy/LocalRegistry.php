@@ -182,7 +182,8 @@ class LocalRegistry
         }
 
         $action = (string) $request->get_param('action');
-        if (!in_array($action, ['accept_all', 'refuse_all', 'custom'], true)) {
+        // `withdraw` : une catégorie accordée vient d'être refusée (E-70).
+        if (!in_array($action, ['accept_all', 'refuse_all', 'custom', 'withdraw'], true)) {
             return new \WP_REST_Response(['error' => 'invalid_action'], 400);
         }
 

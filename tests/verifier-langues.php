@@ -292,15 +292,22 @@ foreach (['fr_CA', 'fr_FR', 'en_US', 'en_CA', '', 'es_ES', 'es_MX'] as $locale) 
     $banner->maybe_enqueue();
     $attendu = [
         'config' => [
-            'version' => 1, 'texts' => (object) [],
+            'version' => 1,
+            'texts' => array_map(static fn($t) => ['categories' => ['statistics' => ['desc' => $t]]], [
+                'fr' => 'Nous aident à comprendre comment le site est utilisé afin de l’améliorer. Données agrégées.',
+                'en' => 'Help us understand how the site is used so we can improve it. Aggregated data.',
+                'es' => 'Nos ayudan a comprender cómo se utiliza el sitio para mejorarlo. Datos agregados.',
+            ]),
             'settings' => [
                 'categories' => ['statistics', 'marketing', 'preferences'],
                 'reconsentMonths' => 12, 'policyUrl' => '', 'defaultLang' => $historique,
+                'langues' => ['fr', 'en'],
             ],
-            'theme' => null, 'trackers' => [],
+            'theme' => null, 'trackers' => Presets::trackers_for_banner(),
             'showBadge' => ['privacy' => true, 'url' => 'https://pratcom.net/connect/'],
         ],
         'consentEndpoint' => 'https://exemple.test/wp-json/pratcom-connect/v1/consent',
+        'revisionStatistiques' => 1,
     ];
     verifier("banniere complete historique $locale", $GLOBALS['banc_inline'] === 'window.__pratcomPrivacyLocal = ' . wp_json_encode($attendu) . ';');
 }
