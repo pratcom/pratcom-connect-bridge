@@ -80,11 +80,12 @@ class Plugin
         // R2 (27/11) : purge du registre, independante de la connexion.
         Privacy\LocalRegistry::programmer_purge();
 
-        // Auto-creation des pages legales (idempotent : ne duplique jamais une
-        // page contenant deja le shortcode). L'utilisateur active le plugin :
-        // creation acceptable, conforme au modele Complianz / Cookiebot.
-        Privacy\PolicyPage::ensure_page();
-        Privacy\CookiePolicyPage::ensure_page();
+        // Pages legales : un site neuf n'en recoit plus d'office. Elles viennent
+        // avec Privacy Connect (HealthCheck::appliquer). Un site qui les avait
+        // deja les garde (idempotent : ne duplique jamais une page existante).
+        if (Privacy\Acces::ouvert()) {
+            Privacy\Acces::creer_pages_legales();
+        }
     }
 
     public static function on_uninstall(): void
@@ -113,6 +114,7 @@ class Plugin
             Privacy\CustomContent::OPTION_ENABLED,
             Privacy\CustomContent::OPTION_BLOCKS,
             Privacy\FreeBanner::OPTION_BADGE_ENABLED,
+            Privacy\Acces::OPTION_BANNIERE_ACQUISE,
             Privacy\PolicyPage::OPTION_PAGE_IDS_BY_LANG,
             Privacy\CookiePolicyPage::OPTION_PAGE_IDS_BY_LANG,
             Hotes::OPTION,

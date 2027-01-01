@@ -9,6 +9,7 @@ use Pratcom\Connect\Bridge\Http\ApiClient;
 use Pratcom\Connect\Bridge\Admin\OrgManagePanel;
 use Pratcom\Connect\Bridge\Admin\AdminShell;
 use Pratcom\Connect\Bridge\Admin\ModuleShowcase;
+use Pratcom\Connect\Bridge\Privacy\Acces;
 use Pratcom\Connect\Bridge\Privacy\FreeBanner;
 use Pratcom\Connect\Bridge\Privacy\LocalRegistry;
 use Pratcom\Connect\Bridge\Privacy\LocalPolicy;
@@ -20,15 +21,18 @@ use Pratcom\Connect\Bridge\Privacy\ConsentMode;
 use Pratcom\Connect\Bridge\Privacy\CustomContent;
 
 /**
- * Onglet Confidentialité, Privacy Free (spec .org §3-4, O3 + legal pages org).
+ * Onglet Confidentialité : outils locaux et module Privacy Connect.
  *
  * CONTENU : zone du chantier Privacy / Plugin .org.
  * DÉPENDANCES : FreeBanner, Presets, PolicyPage, CookiePolicyPage, CookieScan,
  *               LocalPolicy, LocalRegistry (tous mergés).
  * PATTERN : fichier neuf petit (leçon #4), jamais d'édition inline du monolithe.
  *
+ * La bannière locale sans compte n'est plus offerte (1er janvier 2027) : voir
+ * Acces. Site neuf sans Privacy Connect : la vitrine seule.
+ *
  * Sections :
- *   ① Toggle FreeBanner::OPTION_ENABLED + badge + avertissement module Connect.
+ *   ① Bannière locale + badge, seulement sur un site qui l'avait déjà.
  *   ② Bandeau de suggestions Presets::suggested() (détection passive locale).
  *   ③ Cases à cocher Presets::all() groupées par provenance (kind) puis catégorie.
  *   ④ Informations entreprise (LocalPolicy::OPTION_VARS), handler dédié.
@@ -37,7 +41,7 @@ use Pratcom\Connect\Bridge\Privacy\CustomContent;
  *   ⑦ Bouton « Créer la page » Politique relative aux témoins, CookiePolicyPage.
  *   ⑧ Export CSV consentements, LocalRegistry::EXPORT_ACTION.
  *   ⑨ (O5b) Section « Privacy Connect », iframe scan si pack privacy actif,
- *      sinon vitrine verrouillée animée (W4) en upsell. Privacy Free intacte.
+ *      sinon vitrine verrouillée animée (W4) en upsell.
  */
 class PrivacyTab extends AbstractTab
 {
@@ -103,13 +107,17 @@ class PrivacyTab extends AbstractTab
         }
         check_admin_referer(self::NONCE_SETTINGS);
 
-        // ① Toggle bannière Free.
-        $enabled = !empty($_POST['privacy_free_enabled']) ? '1' : '';
-        update_option(FreeBanner::OPTION_ENABLED, $enabled);
+        // ① Bannière locale et son badge : seulement si le site l'avait déjà.
+        // Ailleurs les cases ne sont pas affichées, rien n'est donc écrit.
+        if (Acces::banniere_locale()) {
+            Acces::noter_banniere();
+            $enabled = !empty($_POST['privacy_free_enabled']) ? '1' : '';
+            update_option(FreeBanner::OPTION_ENABLED, $enabled);
 
-        // ①b Badge « Propulsé par Pratcom Connect », défaut ON ; case décochée = retrait.
-        $badge = !empty($_POST['privacy_free_badge']) ? '1' : '0';
-        update_option(FreeBanner::OPTION_BADGE_ENABLED, $badge);
+            // ①b Badge « Propulsé par Pratcom Connect », défaut ON ; case décochée = retrait.
+            $badge = !empty($_POST['privacy_free_badge']) ? '1' : '0';
+            update_option(FreeBanner::OPTION_BADGE_ENABLED, $badge);
+        }
 
         // ①c Google Consent Mode v2 (Privacy v2), emet le `consent default`
         // inline avant GTM. OFF par defaut.
@@ -266,6 +274,18 @@ class PrivacyTab extends AbstractTab
             return;
         }
 
+        if (!Acces::ouvert()) {
+            ?>
+            <h1 class="pc-content__title"><?php esc_html_e('Confidentialité', 'pratcom-connect'); ?></h1>
+            <p class="pc-content__subtitle">
+                <?php esc_html_e('Bannière de consentement, registre de consentements et pages légales, avec le module Privacy Connect.', 'pratcom-connect'); ?>
+            </p>
+            <?php
+            $this->render_locked_upsell();
+            return;
+        }
+
+        $local_banner   = Acces::banniere_locale();
         $banner_enabled = (bool) get_option(FreeBanner::OPTION_ENABLED);
         $badge_enabled  = get_option(FreeBanner::OPTION_BADGE_ENABLED, '1') === '1';
         $consent_mode_enabled = get_option(ConsentMode::OPTION_ENABLED, '0') === '1';
@@ -309,7 +329,7 @@ class PrivacyTab extends AbstractTab
         ?>
         <h1 class="pc-content__title"><?php esc_html_e('Confidentialité', 'pratcom-connect'); ?></h1>
         <p class="pc-content__subtitle">
-            <?php esc_html_e('Privacy Free : bannière de consentement locale (Loi 25), presets de plugins populaires, registre de consentements et pages légales (politique + déclaration de témoins).', 'pratcom-connect'); ?>
+            <?php esc_html_e('Presets de plugins populaires, registre de consentements et pages légales (politique et déclaration de témoins).', 'pratcom-connect'); ?>
         </p>
 
         <?php
@@ -330,10 +350,11 @@ class PrivacyTab extends AbstractTab
             <input type="hidden" name="action" value="<?php echo esc_attr(self::ACTION_SAVE); ?>" />
             <?php wp_nonce_field(self::NONCE_SETTINGS); ?>
 
-            <!-- ① Bannière Free ------------------------------------------------->
+            <?php if ($local_banner): ?>
+            <!-- ① Bannière locale (sites qui l'avaient déjà) ------------------->
             <div class="pc-card">
                 <h2 class="pc-card__title">
-                    <?php esc_html_e('Bannière de consentement Free', 'pratcom-connect'); ?>
+                    <?php esc_html_e('Bannière de consentement locale', 'pratcom-connect'); ?>
                 </h2>
 
                 <?php if ($is_connected): ?>
@@ -345,11 +366,15 @@ class PrivacyTab extends AbstractTab
                 </div>
                 <?php endif; ?>
 
+                <p class="pc-form-help" style="margin:0 0 14px;">
+                    <?php esc_html_e('Cette bannière n\'est plus proposée aux nouveaux sites. Sur le vôtre, elle continue de fonctionner : vous pouvez la désactiver et la réactiver ici.', 'pratcom-connect'); ?>
+                </p>
+
                 <label class="pc-form-toggle" style="display:flex;align-items:center;gap:10px;cursor:pointer;">
                     <input type="checkbox" name="privacy_free_enabled" value="1"
                            <?php checked($banner_enabled); ?>
                            style="width:18px;height:18px;cursor:pointer;" />
-                    <span><?php esc_html_e('Activer la bannière Privacy Free (100 % locale, zéro appel serveur)', 'pratcom-connect'); ?></span>
+                    <span><?php esc_html_e('Activer la bannière locale (zéro appel serveur)', 'pratcom-connect'); ?></span>
                 </label>
                 <p class="pc-form-help">
                     <?php esc_html_e('La bannière utilise les presets cochés ci-dessous pour bloquer les scripts non essentiels avant le consentement du visiteur.', 'pratcom-connect'); ?>
@@ -365,6 +390,7 @@ class PrivacyTab extends AbstractTab
                     <?php esc_html_e('Crédit discret, affiché par défaut. Décochez pour le retirer. Les développeurs peuvent aussi le retirer par code via le filtre pratcom_connect_branding.', 'pratcom-connect'); ?>
                 </p>
             </div><!-- /.pc-card -->
+            <?php endif; ?>
 
             <!-- ①bis Google Consent Mode v2 ---------------------------------->
             <div class="pc-card">
@@ -678,7 +704,7 @@ class PrivacyTab extends AbstractTab
         // ⑨ O5b : section Privacy Connect.
         //   - Pack actif  : iframe scan signée (render_connected_section).
         //   - Sinon       : vitrine verrouillée animée (W4) en upsell.
-        // Privacy Free (sections ①-⑧) reste intouché dans les deux cas.
+        // Les sections ① à ⑧ restent affichées dans les deux cas.
         if ($privacy_pack_active) {
             $this->render_connected_section();
         } else {
@@ -689,10 +715,10 @@ class PrivacyTab extends AbstractTab
     // ─── W4 : vitrine verrouillée Privacy Connect (upsell animé) ───
 
     /**
-     * Vitrine verrouillée « Privacy Connect », affichée sous Privacy Free
-     * quand le module connecté n'est pas actif (non connecté OU pack privacy
-     * inactif). Démo animée de bannière de consentement + fonctions + CTA.
-     * N'altère JAMAIS Privacy Free (sections ①-⑧ ci-dessus).
+     * Vitrine verrouillée « Privacy Connect », affichée quand le module
+     * connecté n'est pas actif (non connecté OU pack privacy inactif) : seule
+     * sur un site neuf, sous les outils locaux sur une installation existante.
+     * Démo animée de bannière de consentement + fonctions + CTA.
      */
     private function render_locked_upsell(): void
     {
@@ -701,7 +727,7 @@ class PrivacyTab extends AbstractTab
         <?php
         ModuleShowcase::render([
             'title'    => __('Privacy Connect', 'pratcom-connect'),
-            'subtitle' => __('Vous aide à respecter vos obligations de la Loi 25 : consentement, blocage des traceurs, registre et tableau de bord, au-delà de Privacy Free.', 'pratcom-connect'),
+            'subtitle' => __('Vous aide à respecter vos obligations de la Loi 25 : consentement, blocage des traceurs, registre et tableau de bord.', 'pratcom-connect'),
             'demo'     => 'privacy',
             'tagline'  => __('Bannière de consentement, blocage automatique des traceurs et registre vérifiable, avec dossier self-service et tableau de bord des consentements.', 'pratcom-connect'),
             'features' => [
@@ -713,7 +739,7 @@ class PrivacyTab extends AbstractTab
                 __('Google Consent Mode v2', 'pratcom-connect'),
                 __('Alertes nouveau traceur', 'pratcom-connect'),
             ],
-            'note'     => __('Module fourni par le service Pratcom Connect (abonnement requis). Privacy Free ci-dessus reste disponible gratuitement.', 'pratcom-connect'),
+            'note'     => __('Module fourni par le service Pratcom Connect (abonnement requis).', 'pratcom-connect'),
             'cta_html' => $this->upsell_cta_html(),
         ]);
         ?>
@@ -749,7 +775,6 @@ class PrivacyTab extends AbstractTab
     /**
      * Section « Privacy Connect », scan de confidentialité dans une iframe signée.
      * Visible uniquement si le site est connecté ET le pack privacy est actif.
-     * Privacy Free (sections ①-⑧) reste intouché.
      */
     private function render_connected_section(): void
     {
@@ -759,7 +784,7 @@ class PrivacyTab extends AbstractTab
         }
 
         // Build .org : pas d'iframe de scan dans le wp-admin (revue WordPress.org).
-        // Privacy Free reste 100% local au-dessus ; le scan Privacy Connect se
+        // Les outils locaux restent au-dessus ; le scan Privacy Connect se
         // gere via un lien sortant. Le build premium garde l'iframe miroir.
         if (PRATCOM_CONNECT_BRIDGE_CHANNEL === 'org') {
             OrgManagePanel::render(

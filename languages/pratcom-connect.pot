@@ -524,10 +524,10 @@ msgstr ""
 msgid "Permission refusée."
 msgstr ""
 
-msgid ""
-"Privacy Free : bannière de consentement locale (Loi 25), presets de plugins "
-"populaires, registre de consentements et pages légales (politique + "
-"déclaration de témoins)."
+msgid "Bannière de consentement, registre de consentements et pages légales, avec le module Privacy Connect."
+msgstr ""
+
+msgid "Presets de plugins populaires, registre de consentements et pages légales (politique et déclaration de témoins)."
 msgstr ""
 
 msgid "Réglages de confidentialité enregistrés."
@@ -545,7 +545,7 @@ msgstr ""
 msgid "Témoins détectés ajoutés à la liste manuelle (à classer)."
 msgstr ""
 
-msgid "Bannière de consentement Free"
+msgid "Bannière de consentement locale"
 msgstr ""
 
 msgid ""
@@ -553,7 +553,10 @@ msgid ""
 " deux bannières ne doivent pas coexister."
 msgstr ""
 
-msgid "Activer la bannière Privacy Free (100 % locale, zéro appel serveur)"
+msgid "Cette bannière n'est plus proposée aux nouveaux sites. Sur le vôtre, elle continue de fonctionner : vous pouvez la désactiver et la réactiver ici."
+msgstr ""
+
+msgid "Activer la bannière locale (zéro appel serveur)"
 msgstr ""
 
 msgid ""
@@ -704,9 +707,7 @@ msgstr ""
 msgid "Privacy Connect"
 msgstr ""
 
-msgid ""
-"Vous aide à respecter vos obligations de la Loi 25 : consentement, blocage "
-"des traceurs, registre et tableau de bord, au-delà de Privacy Free."
+msgid "Vous aide à respecter vos obligations de la Loi 25 : consentement, blocage des traceurs, registre et tableau de bord."
 msgstr ""
 
 msgid ""
@@ -730,11 +731,6 @@ msgid "Google Consent Mode v2"
 msgstr ""
 
 msgid "Alertes nouveau traceur"
-msgstr ""
-
-msgid ""
-"Module fourni par le service Pratcom Connect (abonnement requis). Privacy "
-"Free ci-dessus reste disponible gratuitement."
 msgstr ""
 
 msgid "Découvrir Connect Privacy"

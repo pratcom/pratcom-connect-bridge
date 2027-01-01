@@ -62,12 +62,16 @@ class HealthCheck
      */
     public static function appliquer(array $res): void
     {
+        $privacy_avant = FeaturePacks::is_active('privacy');
         update_option(Plugin::OPTION_FEATURE_PACKS, $res['feature_packs'] ?? []);
         Hotes::enregistrer($res['hosts'] ?? null);
         Suspension::enregistrer($res['suspension'] ?? null, $res['next_check_at'] ?? null);
         update_option(Plugin::OPTION_LAST_HANDSHAKE, current_time('mysql'));
         update_option(Plugin::OPTION_STATUS, 'connected');
         delete_option(Plugin::OPTION_LAST_ERROR);
+        if (!$privacy_avant && FeaturePacks::is_active('privacy')) {
+            Privacy\Acces::a_l_activation_du_module();
+        }
     }
 
     /**

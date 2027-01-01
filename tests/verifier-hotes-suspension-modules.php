@@ -90,6 +90,9 @@ function wp_parse_url($u, $c = -1) { return parse_url($u, $c); }
 function get_bloginfo($k) { return '6.8'; }
 function current_time($t) { return '2026-11-04 12:00:00'; }
 function is_wp_error($r) { return false; }
+// Pages legales creees quand Privacy s'active : jouees par verifier-version-gratuite.php.
+function get_pages($a = []) { return []; }
+function wp_insert_post($p) { return 0; }
 function wp_remote_request($url, $args)
 {
     $GLOBALS['banc_requetes'][] = $url;

@@ -8,34 +8,36 @@ Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free, 100% local cookie consent banner compliant with Quebec's Law 25. Optional paid modules: smart forms, AI chat and job postings.
+Connects your site to Pratcom Connect: consent banner for Quebec's Law 25, smart forms, AI chat and job postings. Account required.
 
 == Description ==
 
-**Pratcom Connect** adds a cookie consent banner to your WordPress site, designed for compliance with Quebec's Law 25, free, with no account required and no calls to any external server.
+**Pratcom Connect** connects your WordPress site to your Pratcom Connect account. You enter one API key, and the modules of your subscription work on your site: consent banner, forms, AI chat and job postings.
 
 The plugin interface and the consent banner are fully bilingual (French and English).
 
-= Free (no account required) =
+= Modules (require a Pratcom Connect account and a subscription) =
 
-* **Law 25 consent banner**: cookie categories (necessary, analytics, marketing), editable FR/EN texts, design adaptable to your brand (primary color + rich palette, WCAG contrast computed automatically).
-* **Presets for popular plugins**: check the tools you use (Google Analytics 4, Meta Pixel, Hotjar, and more), the cookie declaration and blocking rules configure themselves. Automatic suggestions based on the plugins active on your site (local detection, no data transmitted).
-* **Google Consent Mode v2 (optional)**: when enabled, the banner emits Google's consent signals (analytics_storage, ad_storage, ad_user_data, ad_personalization) so Google Analytics 4 and Google Ads respect the visitor's choice, denied by default until consent. Off by default; no effect unless you use Google tags.
-* **Legal pages**: a privacy policy and a standalone cookie declaration, both bilingual and generated automatically. They are created on activation and kept up to date from your presets, your manual list and a local scan. Shortcodes: [pratcom_privacy_policy] and [pratcom_cookie_declaration].
-* **Local consent registry**: proof of consent stored in your WordPress database, with CSV export.
-
-= Paid modules (require a Pratcom Connect account) =
-
-* **Privacy Connect**: automatic scan of your site's cookies and trackers.
+* **Privacy Connect**: consent banner for Quebec's Law 25, with cookie categories (necessary, analytics, marketing), automatic scan of your site's cookies and trackers, consent registry and dashboard.
 * **Connect Forms**: smart forms with lead scoring and routing.
 * **Connect Chat**: multilingual AI chatbot, available 24/7, trained on your content.
 * **Connect Jobs**: your job postings published on your own pages, with a detail page per posting and JobPosting structured data for Google.
 
-Paid modules are provided by the Pratcom Connect service and are enabled by connecting your account (API key). Without an account, the plugin remains fully functional for Law 25 consent.
+Modules are provided by the Pratcom Connect service and are enabled by connecting your account (API key).
+
+= Included with Privacy Connect, in WordPress =
+
+* **Presets for popular plugins**: check the tools you use (Google Analytics 4, Meta Pixel, Hotjar, and more) and the cookie declaration fills itself in. Suggestions are based on the plugins active on your site (local detection, no data transmitted).
+* **Google Consent Mode v2 (optional)**: when enabled, Google's consent signals (analytics_storage, ad_storage, ad_user_data, ad_personalization) are denied by default until the visitor consents. Off by default; no effect unless you use Google tags.
+* **Legal pages**: a privacy policy and a standalone cookie declaration, created when Privacy Connect is activated and kept up to date from your presets, your manual list and a local scan. Shortcodes: [pratcom_privacy_policy] and [pratcom_cookie_declaration].
+
+= Sites that already use the local banner =
+
+Earlier versions offered a local consent banner that worked without an account. It is no longer offered to new sites. If your site already uses it, it keeps working after the update, with its settings, its registry and its CSV export.
 
 = External service (disclosure) =
 
-In the free version, **no data is sent to any external server**: the banner, presets, legal pages and registry run entirely on your site.
+As long as you do not connect an account, **no data is sent to the Pratcom Connect service**.
 
 If you connect a Pratcom Connect account (a voluntary action), the plugin communicates with the **api.connect.pratcom.net** service (operated by Pratcom Media, Canada):
 
@@ -45,13 +47,17 @@ If you connect a Pratcom Connect account (a voluntary action), the plugin commun
 
 == Frequently Asked Questions ==
 
-= Is the plugin really free? =
+= Do I need a Pratcom Connect account? =
 
-Yes. The Law 25 consent banner, presets, legal pages and local registry are free, with no account and no time limit. Paid modules are optional.
+Yes. The modules are provided by the Pratcom Connect service and require an account and a subscription.
 
-= Does my data leave my site in the free version? =
+= My site already uses the local consent banner. What happens when I update? =
 
-No. No external call is made as long as you do not connect a Pratcom Connect account.
+Nothing changes for your visitors: the banner stays in place with your settings, your registry and your legal pages. You can turn it off and back on in the Privacy tab.
+
+= Does my data leave my site if I do not connect an account? =
+
+No. The plugin does not call the Pratcom Connect service as long as you do not connect an account.
 
 = Is the banner compliant with Quebec's Law 25? =
 
@@ -63,18 +69,18 @@ Yes, French and English (banner texts are editable in both languages).
 
 = How do I remove the "Powered by Pratcom Connect" attribution? =
 
-The consent banner shows a small "Powered by Pratcom Connect" link by default (an attribution notice). You can remove it at any time: uncheck **"Show the Powered by Pratcom Connect badge"** in the Privacy tab. Developers can also remove it programmatically with the `pratcom_connect_branding` filter:
+On a site that already uses the local consent banner, the banner shows a small "Powered by Pratcom Connect" link by default (an attribution notice). You can remove it at any time: uncheck **"Show the Powered by Pratcom Connect badge"** in the Privacy tab. Developers can also remove it programmatically with the `pratcom_connect_branding` filter:
 
 `add_filter( 'pratcom_connect_branding', '__return_false' );`
 
-= How do I enable the Forms and Chat modules? =
+= How do I enable the modules? =
 
 Create an account at connect.pratcom.net, choose your modules, then paste your API key in the plugin's Account tab.
 
 == Screenshots ==
 
 1. Dashboard: connection overview (workspace, active modules and last handshake).
-2. Privacy tab: free Law 25 consent banner with popular plugin presets (GA4, Meta Pixel, WooCommerce and more), local consent registry and CSV export.
+2. Privacy tab: what the Privacy Connect module does, before you connect your account.
 3. Forms tab: your Connect Forms with copyable shortcodes.
 4. Appearance: brand palette with automatic WCAG-compliant contrast, shared by all modules.
 5. Modules: Connect Chat, Forms, Privacy and Jobs at a glance (activate them with your Pratcom Connect account).
@@ -84,7 +90,8 @@ Create an account at connect.pratcom.net, choose your modules, then paste your A
 == Changelog ==
 
 = 2.3.0 =
-* Local consent registry (free banner): a consent is now recorded only when the browser sends your own site's address as its origin (same scheme, host and port as the Site Address or WordPress Address in Settings, General). Otherwise the record is refused and not stored; the visitor sees nothing and keeps browsing. Check your setup if one of these applies: the site answers on both www and the bare domain without redirecting one to the other; the site address is http while the site is served over https; the site uses one domain per language that is not declared through the pratcom_connect_registre_origines filter; a proxy or firewall removes the Origin header. The fix is to redirect to a single address, set the site address to https, or declare the extra domains through the filter.
+* The local consent banner that worked without an account is no longer offered to new sites. Sites that already use it keep it, with their settings, registry and legal pages: nothing changes for their visitors. On a new site, the consent banner and the legal pages come with the Privacy Connect module.
+* Local consent registry (local banner): a consent is now recorded only when the browser sends your own site's address as its origin (same scheme, host and port as the Site Address or WordPress Address in Settings, General). Otherwise the record is refused and not stored; the visitor sees nothing and keeps browsing. Check your setup if one of these applies: the site answers on both www and the bare domain without redirecting one to the other; the site address is http while the site is served over https; the site uses one domain per language that is not declared through the pratcom_connect_registre_origines filter; a proxy or firewall removes the Origin header. The fix is to redirect to a single address, set the site address to https, or declare the extra domains through the filter.
 * Local consent registry: records older than 12 months are now deleted by a daily task, even on a site that was never connected to Pratcom Connect. On the first run after the update, records already older than 12 months are deleted for good: this cannot be undone. If you need to keep them, export the registry as CSV before updating.
 * Single source for the Pratcom Connect hosts: the connection response can provide them, with the previous addresses as defaults.
 * A suspended site no longer loads the Connect modules for visitors (loader and shortcodes), from the moment it connects; administrators see a short notice.
