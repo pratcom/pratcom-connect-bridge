@@ -134,14 +134,15 @@ const scenarios = {
     await o.cliquer('.ppc-manage');
     await o.cliquer('.ppc-btn', REFUSER);
     await o.jusqua('un rechargement', () => o.charges() > avant);
-    await pause(300);
+    await o.jusqua('une premiere relance, refusee elle aussi', () => registre.lignes.length === 3);
     assert.ok(!(await o.temoins()).includes('_fbp'));
     registre.code = 201;
     const n = registre.lignes.length;
     await o.aller(o.adresse);
     await o.jusqua('la preuve rejouee', () => registre.lignes.length > n);
     assert.equal(registre.lignes.at(-1).action, 'withdraw');
-    await pause(200);
+    // La page retire la preuve de sa file quand la reponse arrive, pas avant.
+    await o.jusqua('la file videe', () => o.evaluer("localStorage.getItem('pratcom_consent_attente_site-essai')===null"));
     await o.aller(o.adresse);
     await pause(400);
     assert.equal(registre.lignes.length, n + 1, 'une preuve recue n est pas rejouee');
